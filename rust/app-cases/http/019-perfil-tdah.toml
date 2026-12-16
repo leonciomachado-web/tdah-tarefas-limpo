@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/perfil-tdah"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch"

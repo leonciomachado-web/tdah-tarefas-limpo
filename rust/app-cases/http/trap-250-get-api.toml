@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/?view=concluidas"
+
+[response]
+status = 308
+optional_headers = []
+
+[response.headers]
+location = "/api?view=concluidas"
+refresh = "0;url=/api?view=concluidas"

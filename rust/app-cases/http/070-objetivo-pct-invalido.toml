@@ -1,0 +1,13 @@
+[request]
+method = "GET"
+path = "/api/objetivos/%FF"
+
+[response]
+status = 400
+optional_headers = []
+
+[response.headers]
+cache-control = "private, no-cache, no-store, max-age=0, must-revalidate"
+content-type = "text/html; charset=utf-8"
+etag = "[..]"
+vary = "Accept-Encoding"

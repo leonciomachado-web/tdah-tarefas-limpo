@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/?status=a+b"
+
+[response]
+status = 308
+optional_headers = []
+
+[response.headers]
+location = "/api?status=a%20b"
+refresh = "0;url=/api?status=a%20b"

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//tarefas//feed-saida//PT
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:[..]@tarefas.local
+SUMMARY:[financas] Revisar documento de exemplo
+DTSTART;VALUE=DATE:20261210
+END:VEVENT
+BEGIN:VEVENT
+UID:[..]@tarefas.local
+SUMMARY:[financas] Depende da primeira
+DTSTART;VALUE=DATE:20261215
+END:VEVENT
+BEGIN:VEVENT
+UID:[..]@tarefas.local
+SUMMARY:[atelier] Tarefa em espera de exemplo
+DTSTART;VALUE=DATE:20261205
+END:VEVENT
+END:VCALENDAR

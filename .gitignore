@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.claude/worktrees/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.tsbuildinfo
+.env*
+_iniciar-*.log
+.calendario-sync-estado.json
+.server-*.log
+versões/
+.rust-frente/
+.next-estatico/
+.next-estatico-bom*/

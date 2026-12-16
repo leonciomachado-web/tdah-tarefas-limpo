@@ -1,0 +1,16 @@
+[request]
+method = "POST"
+path = "/api/"
+body = '{"title":"x","workspace":"nao-existe"}'
+
+[request.headers]
+Content-Type = "application/json"
+Origin = "http://127.0.0.1:3110"
+
+[response]
+status = 308
+optional_headers = []
+
+[response.headers]
+location = "/api"
+refresh = "0;url=/api"

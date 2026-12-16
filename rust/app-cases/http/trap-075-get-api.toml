@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/tasks?view=h%C3%A9llo%20w%C3%B6rld&q=caf%C3%A9"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch"

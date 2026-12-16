@@ -1,0 +1,17 @@
+[request]
+method = "PATCH"
+path = "/api/settings/h%C3%A9llo%20w%C3%B6rld"
+body = '{"metaCusto7dUsd":5}'
+
+[request.headers]
+Content-Type = "application/json"
+Origin = "http://127.0.0.1:3110"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+cache-control = "private, no-cache, no-store, max-age=0, must-revalidate"
+content-type = "text/html; charset=utf-8"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding"

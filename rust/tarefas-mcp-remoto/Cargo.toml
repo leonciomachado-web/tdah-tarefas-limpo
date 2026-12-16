@@ -1,0 +1,47 @@
+[package]
+name = "tarefas-mcp-remoto"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Conector remoto (HTTP, so leitura) do MCP Tarefas em Rust: porte do mcp-remoto/ em TypeScript"
+
+[lib]
+name = "tarefas_mcp_remoto"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tarefas-mcp-remoto"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+base64 = "0.22"
+getrandom = "0.3"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite"] }
+subtle = "2"
+tarefas-dados = { path = "../tarefas-dados" }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "time"] }
+url = "2"
+jsonwebtoken = { version = "12", default-features = false, features = ["rust_crypto"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+tower-service = "0.3"
+
+[dev-dependencies]
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false }
+rsa = "0.9"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace]
+
+[profile.dev.package.rsa]
+opt-level = 3
+[profile.dev.package.num-bigint-dig]
+opt-level = 3

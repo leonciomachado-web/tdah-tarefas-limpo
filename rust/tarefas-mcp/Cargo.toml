@@ -1,0 +1,30 @@
+[package]
+name = "tarefas-mcp"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Servidor MCP local (stdio) do app Tarefas em Rust (F5)"
+
+[[bin]]
+name = "tarefas-mcp"
+path = "src/main.rs"
+
+[dependencies]
+rmcp = { version = "=3.12.1", features = ["server", "transport-io"] }
+getrandom = "0.3"
+regex-lite = "0.1"
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+tarefas-api = { path = "../tarefas-api" }
+tarefas-dados = { path = "../tarefas-dados" }
+tarefas-nucleo = { path = "../tarefas-nucleo" }
+tarefas-transcripts = { path = "../tarefas-transcripts" }
+tokio = { version = "1", features = ["io-std", "io-util", "macros", "rt"] }
+
+[dev-dependencies]
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace]

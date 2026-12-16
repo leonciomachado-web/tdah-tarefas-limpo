@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/feed.ics"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+content-type = "text/calendar; charset=utf-8"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch"

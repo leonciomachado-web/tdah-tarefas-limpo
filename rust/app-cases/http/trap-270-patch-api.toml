@@ -1,0 +1,16 @@
+[request]
+method = "PATCH"
+path = "/api/tasks/%F0%9F%91%8D%F0%9F%8F%BD%20thumbs"
+body = '{"ocorrencia":{"date":"2026-12-02","completed":true}}'
+
+[request.headers]
+Content-Type = "application/json"
+Origin = "http://127.0.0.1:3110"
+
+[response]
+status = 400
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch"

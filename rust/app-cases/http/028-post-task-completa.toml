@@ -1,0 +1,16 @@
+[request]
+method = "POST"
+path = "/api/tasks"
+body = '{"title":"Com todos os campos","workspace":"financas","description":"Descrição ç ã","plannedFor":"2026-12-04","plannedTime":"14:00","deadline":"2026-12-06","deadlineTime":"23:59","estimateMin":90,"priority":"alta","goalId":"cmx3cbymz0001mkiow7ffe8yy"}'
+
+[request.headers]
+Content-Type = "application/json"
+Origin = "http://127.0.0.1:3110"
+
+[response]
+status = 201
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch"

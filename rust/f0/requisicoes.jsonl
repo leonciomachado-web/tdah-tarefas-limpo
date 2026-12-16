@@ -1,0 +1,73 @@
+{"name":"001-tasks-padrao","method":"GET","path":"/api/tasks"}
+{"name":"002-tasks-hoje","method":"GET","path":"/api/tasks?view=hoje"}
+{"name":"003-tasks-agenda","method":"GET","path":"/api/tasks?view=agenda&from=2026-12-01&to=2026-12-14"}
+{"name":"004-tasks-concluidas","method":"GET","path":"/api/tasks?view=concluidas"}
+{"name":"005-tasks-busca","method":"GET","path":"/api/tasks?view=busca&q=exemplo"}
+{"name":"006-tasks-busca-acento","method":"GET","path":"/api/tasks?view=busca&q=caf%C3%A9"}
+{"name":"007-tasks-filtro","method":"GET","path":"/api/tasks?workspace=produtos&status=todo"}
+{"name":"008-tasks-filtro-prazo","method":"GET","path":"/api/tasks?dueBefore=2026-12-12"}
+{"name":"009-tasks-filtro-invalido","method":"GET","path":"/api/tasks?workspace=nao-existe"}
+{"name":"010-goals","method":"GET","path":"/api/goals"}
+{"name":"011-objetivo-raiz","method":"GET","path":"/api/objetivos/cmx3cbymz0001mkiow7ffe8yy"}
+{"name":"012-objetivo-inexistente","method":"GET","path":"/api/objetivos/nao-existe"}
+{"name":"013-suggestions-pendentes","method":"GET","path":"/api/suggestions"}
+{"name":"014-suggestions-aceitas","method":"GET","path":"/api/suggestions?status=accepted"}
+{"name":"015-suggestions-da-tarefa","method":"GET","path":"/api/suggestions?taskId=cmx3cbynj0007mkiohrvk2x8l"}
+{"name":"016-worklog","method":"GET","path":"/api/worklog"}
+{"name":"017-jobruns","method":"GET","path":"/api/jobruns"}
+{"name":"018-metricas","method":"GET","path":"/api/metricas"}
+{"name":"019-perfil-tdah","method":"GET","path":"/api/perfil-tdah"}
+{"name":"020-settings-metas","method":"GET","path":"/api/settings/metas"}
+{"name":"021-settings-ics","method":"GET","path":"/api/settings/ics"}
+{"name":"022-email-digest","method":"GET","path":"/api/email-digest"}
+{"name":"023-feed-ics","method":"GET","path":"/api/feed.ics"}
+{"name":"024-sessoes","method":"GET","path":"/api/sessoes"}
+{"name":"025-sessoes-contagem","method":"GET","path":"/api/sessoes?resumo=contagem"}
+{"name":"026-eventos-t1","method":"GET","path":"/api/tasks/cmx3cbynj0007mkiohrvk2x8l/eventos"}
+{"name":"027-post-task","method":"POST","path":"/api/tasks","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"title\":\"Criada pela gravação\",\"workspace\":\"pessoal\",\"plannedFor\":\"2026-12-03\",\"priority\":\"media\"}"}
+{"name":"028-post-task-completa","method":"POST","path":"/api/tasks","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"title\":\"Com todos os campos\",\"workspace\":\"financas\",\"description\":\"Descrição ç ã\",\"plannedFor\":\"2026-12-04\",\"plannedTime\":\"14:00\",\"deadline\":\"2026-12-06\",\"deadlineTime\":\"23:59\",\"estimateMin\":90,\"priority\":\"alta\",\"goalId\":\"cmx3cbymz0001mkiow7ffe8yy\"}"}
+{"name":"029-tasks-depois-post","method":"GET","path":"/api/tasks?view=busca&q=Criada"}
+{"name":"030-patch-task-titulo","method":"PATCH","path":"/api/tasks/cmx3cbynn000bmkioypxwkr4p","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"title\":\"Ajustar tela de exemplo (editada)\",\"priority\":\"alta\"}"}
+{"name":"031-patch-task-status","method":"PATCH","path":"/api/tasks/cmx3cbynn000bmkioypxwkr4p","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"status\":\"doing\"}"}
+{"name":"032-patch-task-adiar","method":"PATCH","path":"/api/tasks/cmx3cbynj0007mkiohrvk2x8l","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"adiar\":true}"}
+{"name":"033-patch-task-ocorrencia","method":"PATCH","path":"/api/tasks/cmx3cbynx000nmkio23rckd2h","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"ocorrencia\":{\"date\":\"2026-12-02\",\"completed\":true}}"}
+{"name":"034-patch-task-complete","method":"PATCH","path":"/api/tasks/cmx3cbynn000bmkioypxwkr4p","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"complete\":true}"}
+{"name":"035-eventos-t2","method":"GET","path":"/api/tasks/cmx3cbynn000bmkioypxwkr4p/eventos"}
+{"name":"036-post-goal","method":"POST","path":"/api/goals","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"title\":\"Objetivo criado na gravação\",\"parentGoalId\":\"cmx3cbymz0001mkiow7ffe8yy\"}"}
+{"name":"037-goals-depois","method":"GET","path":"/api/goals"}
+{"name":"038-patch-suggestion-aceita","method":"PATCH","path":"/api/suggestions/cmx3cbyov0018mkiof17tllpa","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"accept\":true}"}
+{"name":"039-patch-suggestion-rejeita","method":"PATCH","path":"/api/suggestions/cmx3cbyox0019mkiol2z4l9uj","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"accept\":false}"}
+{"name":"040-suggestions-depois","method":"GET","path":"/api/suggestions?status=accepted"}
+{"name":"041-patch-perfil","method":"PATCH","path":"/api/perfil-tdah","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"gatilhos\":\"Gatilho fictício\"}"}
+{"name":"042-patch-metas","method":"PATCH","path":"/api/settings/metas","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"metaCusto5hUsd\":12.5,\"metaTokens5h\":2000000}"}
+{"name":"043-metas-depois","method":"GET","path":"/api/settings/metas"}
+{"name":"044-tasks-final","method":"GET","path":"/api/tasks"}
+{"name":"045-post-task-sem-titulo","method":"POST","path":"/api/tasks","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"workspace\":\"pessoal\"}"}
+{"name":"046-post-task-workspace-ruim","method":"POST","path":"/api/tasks","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"title\":\"x\",\"workspace\":\"nao-existe\"}"}
+{"name":"047-post-task-data-ruim","method":"POST","path":"/api/tasks","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"title\":\"x\",\"workspace\":\"pessoal\",\"plannedFor\":\"2026-02-30\"}"}
+{"name":"048-post-task-json-quebrado","method":"POST","path":"/api/tasks","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{quebrado"}
+{"name":"049-patch-task-inexistente","method":"PATCH","path":"/api/tasks/nao-existe","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"title\":\"x\"}"}
+{"name":"050-patch-suggestion-inexistente","method":"PATCH","path":"/api/suggestions/nao-existe","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"accept\":true}"}
+{"name":"051-patch-email-inexistente","method":"PATCH","path":"/api/email-digest/nao-existe","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"status\":\"revisado\"}"}
+{"name":"052-put-ics-invalida","method":"PUT","path":"/api/settings/ics","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"url\":\"nao-e-uma-url\"}"}
+{"name":"053-put-ics-ftp","method":"PUT","path":"/api/settings/ics","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"url\":\"ftp://exemplo.invalid/a.ics\"}"}
+{"name":"054-post-goal-vazio","method":"POST","path":"/api/goals","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"title\":\"   \"}"}
+{"name":"055-patch-metas-ruim","method":"PATCH","path":"/api/settings/metas","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"[]"}
+{"name":"056-post-sem-origin","method":"POST","path":"/api/tasks","headers":{"Content-Type":"application/json"},"body":"{\"title\":\"sem origin\",\"workspace\":\"pessoal\"}"}
+{"name":"057-rota-inexistente","method":"GET","path":"/api/nao-existe"}
+{"name":"058-patch-metas-inteira","method":"PATCH","path":"/api/settings/metas","headers":{"Content-Type":"application/json","Origin":"http://127.0.0.1:3110"},"body":"{\"metaCusto7dUsd\":5}"}
+{"name":"059-metas-inteira-depois","method":"GET","path":"/api/settings/metas"}
+{"name":"060-suggestions-status-vazio","method":"GET","path":"/api/suggestions?status="}
+{"name":"061-suggestions-taskid-vazio","method":"GET","path":"/api/suggestions?taskId="}
+{"name":"062-suggestions-status-repetido","method":"GET","path":"/api/suggestions?status=rejected&status=accepted"}
+{"name":"063-suggestions-status-mais","method":"GET","path":"/api/suggestions?status=a+b"}
+{"name":"064-suggestions-rejeitadas-da-tarefa","method":"GET","path":"/api/suggestions?status=rejected&taskId=cmx3cbynj0007mkiohrvk2x8l"}
+{"name":"065-objetivo-caso-ficticio","method":"GET","path":"/api/objetivos/ccasoficticio000000000001"}
+{"name":"066-objetivo-intermediaria","method":"GET","path":"/api/objetivos/ccasoficticio000000000002"}
+{"name":"067-objetivo-ciclo","method":"GET","path":"/api/objetivos/ccasoficticio000000000005"}
+{"name":"068-objetivo-folha","method":"GET","path":"/api/objetivos/ccasoficticio000000000004"}
+{"name":"069-objetivo-caso-semeado","method":"GET","path":"/api/objetivos/cmx3cbynn000bmkioypxwkr4p"}
+{"name":"070-objetivo-pct-invalido","method":"GET","path":"/api/objetivos/%FF"}
+{"name":"071-objetivo-com-query","method":"GET","path":"/api/objetivos/ccasoficticio000000000001?x=1"}
+{"name":"072-metricas-final","method":"GET","path":"/api/metricas"}
+{"name":"073-metricas-com-query","method":"GET","path":"/api/metricas?x=1"}

@@ -1,0 +1,16 @@
+[request]
+method = "PATCH"
+path = "/api/settings/metas"
+body = '{"n":9007199254740993,"f":1e21,"t":0.1,"neg":-7}'
+
+[request.headers]
+Content-Type = "application/json"
+Origin = "http://127.0.0.1:3110"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch"

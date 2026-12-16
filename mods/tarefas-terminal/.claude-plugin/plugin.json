@@ -1,0 +1,6 @@
+{
+  "name": "tarefas-terminal",
+  "version": "0.1.0",
+  "description": "Mostra o estado do app Tarefas acima do prompt e oferece comandos /tarefas, /foco, /feito, /tarefa e /sugestoes",
+  "author": { "name": "Tarefas authors" }
+}

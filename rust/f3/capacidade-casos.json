@@ -1,0 +1,10011 @@
+{
+ "casos": [
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": null,
+     "status": "todo"
+    }
+   ],
+   "r": 450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "todo"
+    }
+   ],
+   "r": 450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 0,
+     "status": "todo"
+    }
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": -45,
+     "status": "todo"
+    }
+   ],
+   "r": 525
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 22.5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 0.1,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 0.2,
+     "status": "todo"
+    }
+   ],
+   "r": 457.2
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 45,
+     "status": "waiting"
+    }
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 45,
+     "status": "WAITING"
+    }
+   ],
+   "r": 435
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 45,
+     "status": "todo"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 45,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 45,
+     "status": "todo"
+    }
+   ],
+   "r": 435
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 45,
+     "status": "todo"
+    }
+   ],
+   "r": 435
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "lixo",
+     "estimateMin": 45,
+     "status": "todo"
+    }
+   ],
+   "r": 435
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": 0,
+     "estimateMin": 45,
+     "status": "todo"
+    },
+    {
+     "plannedTime": false,
+     "estimateMin": 15,
+     "status": "todo"
+    }
+   ],
+   "r": 420
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00"
+    }
+   ],
+   "r": 450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00"
+    }
+   ],
+   "r": 450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {}
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "estimateMin": 10,
+     "status": "waiting"
+    }
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    null
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "$undefined": true
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    5
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    "x"
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    []
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 10,
+     "status": "todo"
+    },
+    null
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 10,
+     "status": "todo"
+    },
+    null
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "10",
+     "status": "todo"
+    }
+   ],
+   "r": 470
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": "10",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": -4627
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "10",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 373
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "",
+     "status": "todo"
+    }
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": "",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 423
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 473
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "abc",
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": "abc",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "abc",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": " 7 ",
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": " 7 ",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": " 7 ",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "0x10",
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": "0x10",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "0x10",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": true,
+     "status": "todo"
+    }
+   ],
+   "r": 479
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": true,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 467
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": true,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 472
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": false,
+     "status": "todo"
+    }
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": false,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 468
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": false,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 473
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": [],
+     "status": "todo"
+    }
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": [],
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 423
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": [],
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 473
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": [
+      5
+     ],
+     "status": "todo"
+    }
+   ],
+   "r": 475
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": [
+      5
+     ],
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": -77
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": [
+      5
+     ],
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 423
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": [
+      1,
+      2
+     ],
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": [
+      1,
+      2
+     ],
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": [
+      1,
+      2
+     ],
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": {},
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": {},
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": {},
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "-Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "-Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "-Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": {
+      "$num": "-Infinity"
+     },
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": {
+      "$num": "-Infinity"
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": {
+      "$num": "-Infinity"
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": "todo"
+    }
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 468
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 473
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 1e+21,
+     "status": "todo"
+    }
+   ],
+   "r": -1e+21
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 1e+21,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": -1e+21
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 1e+21,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": -1e+21
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 1e-7,
+     "status": "todo"
+    }
+   ],
+   "r": 479.9999999
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 1e-7,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 467.9999999
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 1e-7,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 472.9999999
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 9007199254740992,
+     "status": "todo"
+    }
+   ],
+   "r": -9007199254740512
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 9007199254740992,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": -9007199254740524
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 9007199254740992,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": -9007199254740520
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 0.30000000000000004,
+     "status": "todo"
+    }
+   ],
+   "r": 479.7
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 0.30000000000000004,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 467.7
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 0.30000000000000004,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 472.7
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "1e3",
+     "status": "todo"
+    }
+   ],
+   "r": -520
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": "1e3",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": -5.1e+38
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "1e3",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": -1e+37
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": [
+      "a"
+     ],
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": [
+      "a"
+     ],
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": [
+      "a"
+     ],
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": [
+      null
+     ],
+     "status": "todo"
+    }
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": [
+      null
+     ],
+     "status": "todo"
+    },
+    {
+     "plannedTime": "12:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 423
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": [
+      null
+     ],
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 473
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "5",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 423
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 7,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": "5",
+     "status": "todo"
+    }
+   ],
+   "r": 405
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "5",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": "5",
+     "status": "todo"
+    }
+   ],
+   "r": 425
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "5",
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 3,
+     "status": "todo"
+    }
+   ],
+   "r": 477
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "09:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -60
+  },
+  {
+   "settings": {
+    "workStart": "18:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": -90
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "08:30",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "08:30",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -90
+  },
+  {
+   "settings": {
+    "workStart": "00:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 990
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "00:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -600
+  },
+  {
+   "settings": {
+    "workStart": "23:59",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": -449
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "23:59",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": 839
+  },
+  {
+   "settings": {
+    "workStart": "24:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": -450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "24:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": 840
+  },
+  {
+   "settings": {
+    "workStart": "7:5",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 565
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "7:5",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -175
+  },
+  {
+   "settings": {
+    "workStart": "9",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "9",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": ":",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 990
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": ":",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -600
+  },
+  {
+   "settings": {
+    "workStart": "09:",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "09:",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -60
+  },
+  {
+   "settings": {
+    "workStart": ":30",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 960
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": ":30",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -570
+  },
+  {
+   "settings": {
+    "workStart": "09:00:30",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "09:00:30",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -60
+  },
+  {
+   "settings": {
+    "workStart": "ab:cd",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "ab:cd",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": " 9 : 30 ",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 420
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": " 9 : 30 ",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -30
+  },
+  {
+   "settings": {
+    "workStart": "09:00 ",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "09:00 ",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -60
+  },
+  {
+   "settings": {
+    "workStart": "1e1:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 390
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "1e1:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": 0
+  },
+  {
+   "settings": {
+    "workStart": "0x10:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 30
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "0x10:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": 360
+  },
+  {
+   "settings": {
+    "workStart": "-1:30",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 1020
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "-1:30",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -630
+  },
+  {
+   "settings": {
+    "workStart": "-0:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 990
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "-0:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -600
+  },
+  {
+   "settings": {
+    "workStart": "+9:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "+9:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -60
+  },
+  {
+   "settings": {
+    "workStart": "9.5:30",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 390
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "9.5:30",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": 0
+  },
+  {
+   "settings": {
+    "workStart": "09-00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "09-00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "९:००",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "९:००",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "12:00:",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 270
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "12:00:",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": 120
+  },
+  {
+   "settings": {
+    "workStart": "::",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 990
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "::",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": -600
+  },
+  {
+   "settings": {
+    "workStart": "99:99",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": -5049
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "99:99",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": 5439
+  },
+  {
+   "settings": {
+    "workStart": "Infinity:0",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "-Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "Infinity:0",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "$num": "Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "0:Infinity",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "-Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "0:Infinity",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "$num": "Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": " 10:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 390
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": " 10:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": 0
+  },
+  {
+   "settings": {
+    "workStart": "10:00\n",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 390
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "10:00\n",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": 0
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 510
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 0
+   },
+   "tasks": [],
+   "r": 540
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 464.5
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [],
+   "r": 494.5
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": -30
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 540
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": -30
+   },
+   "tasks": [],
+   "r": 570
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 1000000000
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": -999999490
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 1000000000
+   },
+   "tasks": [],
+   "r": -999999460
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": {
+     "$num": "NaN"
+    }
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": {
+     "$num": "NaN"
+    }
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": {
+     "$num": "Infinity"
+    }
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "-Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": {
+     "$num": "Infinity"
+    }
+   },
+   "tasks": [],
+   "r": {
+    "$num": "-Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": {
+     "$num": "-Infinity"
+    }
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": {
+     "$num": "-Infinity"
+    }
+   },
+   "tasks": [],
+   "r": {
+    "$num": "Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": {
+     "$num": "-0"
+    }
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 510
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": {
+     "$num": "-0"
+    }
+   },
+   "tasks": [],
+   "r": 540
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": null
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 510
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": null
+   },
+   "tasks": [],
+   "r": 540
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": {
+     "$undefined": true
+    }
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": {
+     "$undefined": true
+    }
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00"
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00"
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": "60"
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 450
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": "60"
+   },
+   "tasks": [],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": ""
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 510
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": ""
+   },
+   "tasks": [],
+   "r": 540
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": "x"
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": "x"
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": " 15 "
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 495
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": " 15 "
+   },
+   "tasks": [],
+   "r": 525
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": "0x1f"
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 479
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": "0x1f"
+   },
+   "tasks": [],
+   "r": 509
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": true
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 509
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": true
+   },
+   "tasks": [],
+   "r": 539
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": false
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 510
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": false
+   },
+   "tasks": [],
+   "r": 540
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": []
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 510
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": []
+   },
+   "tasks": [],
+   "r": 540
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": [
+     30
+    ]
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": [
+     30
+    ]
+   },
+   "tasks": [],
+   "r": 510
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": [
+     1,
+     2
+    ]
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": [
+     1,
+     2
+    ]
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": {}
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": {}
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": "1e2"
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 410
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": "1e2"
+   },
+   "tasks": [],
+   "r": 440
+  },
+  {
+   "settings": {
+    "workStart": null,
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": null,
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": {
+     "$undefined": true
+    },
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": {
+     "$undefined": true
+    },
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": 5,
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": 5,
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "x",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "x",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": true,
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": true,
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": [],
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": [],
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": {},
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": {},
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "lunchMin": 60
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {},
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00"
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60,
+    "dayStartOffsetH": 3,
+    "metaCusto5hUsd": null
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 15,
+     "status": "todo"
+    }
+   ],
+   "r": 465
+  },
+  {
+   "settings": null,
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "$undefined": true
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": 5,
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": "x",
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": [],
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "18:00",
+    "workEnd": "09:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 15,
+     "status": "todo"
+    }
+   ],
+   "r": -615
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "09:00",
+    "lunchMin": 0
+   },
+   "tasks": [],
+   "r": 0
+  },
+  {
+   "settings": {
+    "workStart": null,
+    "workEnd": null,
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 45,
+     "status": 0
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": "x",
+     "estimateMin": 45
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": [
+      5
+     ],
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0,
+     "status": 0
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": null,
+     "status": 0
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "19:45",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 7
+    }
+   ],
+   "r": 668
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "17:30",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "estimateMin": -5,
+     "status": null
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 13.3,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 60,
+     "status": null
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 45,
+     "status": null
+    },
+    {
+     "estimateMin": 15,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 443
+  },
+  {
+   "settings": {
+    "workStart": {
+     "$undefined": true
+    },
+    "workEnd": "9",
+    "lunchMin": "60"
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 22.5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": 0,
+     "estimateMin": 22.5,
+     "status": "WAITING",
+     "id": 419
+    },
+    {
+     "estimateMin": -5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": 0,
+     "estimateMin": [
+      5
+     ]
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": 45
+    },
+    {
+     "plannedTime": null,
+     "status": "WAITING"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 15
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 45
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0
+    }
+   ],
+   "r": 434.5
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "17:30",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 15,
+     "id": 510
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0.2,
+     "status": null
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.2,
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 90,
+     "status": "doing"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": null,
+     "status": null
+    }
+   ],
+   "r": 449.6
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": 5,
+    "lunchMin": []
+   },
+   "tasks": [
+    {
+     "plannedTime": false,
+     "estimateMin": 0,
+     "status": "todo"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 45,
+     "status": {
+      "$undefined": true
+     },
+     "id": 542
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 60,
+     "status": "waiting",
+     "id": 900
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": 1,
+     "status": "doing",
+     "id": 721
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": -5,
+     "status": "doing"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "17:30",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 13.3,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 22.5
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.3333333333333333,
+     "status": null
+    }
+   ],
+   "r": 488.8666666666667
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.2,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 7,
+     "status": "todo"
+    },
+    {
+     "estimateMin": null,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.2,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.1,
+     "status": null
+    }
+   ],
+   "r": 487
+  },
+  {
+   "settings": {
+    "workStart": "1e1:00",
+    "workEnd": "09:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": 0,
+     "estimateMin": 15,
+     "status": "done"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": "done"
+    },
+    {
+     "plannedTime": "x",
+     "estimateMin": 30,
+     "status": " waiting",
+     "id": 262
+    },
+    {
+     "plannedTime": true,
+     "estimateMin": -5,
+     "status": null
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": 1e+21
+    }
+   ],
+   "r": -1e+21
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45
+   },
+   "tasks": [],
+   "r": 495
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "12:00",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.3333333333333333,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.3333333333333333,
+     "status": null
+    }
+   ],
+   "r": 59.333333333333336
+  },
+  {
+   "settings": {
+    "workStart": "10:",
+    "workEnd": " 8:30",
+    "lunchMin": "abc"
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 45,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": 1,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": 15,
+     "status": 0
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": [
+      5
+     ],
+     "status": "todo"
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": null,
+     "status": " waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": "10",
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "12:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 7,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 22.5
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 30,
+     "status": "waiting"
+    }
+   ],
+   "r": 90.5
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "19:45",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 22.5,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 1,
+     "status": null
+    }
+   ],
+   "r": 621.5
+  },
+  {
+   "settings": {
+    "workStart": " 8:30",
+    "workEnd": ":30",
+    "lunchMin": "abc"
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 45,
+     "status": 0
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": [
+      5
+     ],
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": "x",
+     "estimateMin": null,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "09:00",
+     "status": null
+    },
+    {
+     "plannedTime": "x",
+     "estimateMin": 45,
+     "status": ""
+    },
+    {
+     "plannedTime": false,
+     "estimateMin": 30,
+     "status": " waiting"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "12:00",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "estimateMin": 0.2,
+     "status": null
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0,
+     "status": null
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0.1,
+     "status": null
+    },
+    {
+     "estimateMin": 0,
+     "status": "waiting",
+     "id": 760
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 120,
+     "status": "doing"
+    },
+    {
+     "estimateMin": 13.3,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 15,
+     "status": "doing"
+    }
+   ],
+   "r": 135
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "estimateMin": 0.2,
+     "status": "doing"
+    }
+   ],
+   "r": 494.5
+  },
+  {
+   "settings": {
+    "workStart": "10:",
+    "workEnd": "09:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": [],
+     "estimateMin": 1e-9,
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": []
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": 0
+    },
+    {
+     "plannedTime": 0,
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": "WAITING"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "12:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 1,
+     "status": null
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0,
+     "status": null
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.1,
+     "status": null
+    },
+    {
+     "estimateMin": 60,
+     "status": "waiting",
+     "id": 661
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.1,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0,
+     "status": null
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.3333333333333333,
+     "status": "doing"
+    }
+   ],
+   "r": 149.56666666666666
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "19:45",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 0.1,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 1
+    }
+   ],
+   "r": 643.9
+  },
+  {
+   "settings": {
+    "workStart": "18:00"
+   },
+   "tasks": [
+    {
+     "plannedTime": "0",
+     "estimateMin": 90,
+     "status": "waiting",
+     "id": 929
+    },
+    {
+     "estimateMin": 0,
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": "x",
+     "estimateMin": {},
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": false,
+     "estimateMin": [
+      5
+     ],
+     "status": 0
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": 45,
+     "status": "WAITING"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 45.5
+   },
+   "tasks": [],
+   "r": 524.5
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.1,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 22.5,
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 30,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "",
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "waiting"
+    }
+   ],
+   "r": 584.5
+  },
+  {
+   "settings": {
+    "workStart": ":30",
+    "workEnd": "7:5",
+    "lunchMin": {}
+   },
+   "tasks": [
+    {
+     "plannedTime": "0",
+     "estimateMin": "abc",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": ""
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": {},
+     "status": " waiting"
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": 0.2,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 60,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": 0
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "18:00",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "estimateMin": 0.1
+    }
+   ],
+   "r": 465
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "12:00",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "estimateMin": 30,
+     "status": "todo",
+     "id": 902
+    }
+   ],
+   "r": 225
+  },
+  {
+   "settings": {
+    "workStart": "1e1:00",
+    "workEnd": "9",
+    "lunchMin": []
+   },
+   "tasks": [
+    {
+     "plannedTime": false,
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": " waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": [],
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 90,
+     "status": "waiting"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "18:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 45
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.3333333333333333,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.2,
+     "status": "doing"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 60,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 13.3,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 60,
+     "status": "doing"
+    }
+   ],
+   "r": 376.5
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "12:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.1,
+     "id": 523
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": null,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 90,
+     "status": null,
+     "id": 524
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 45,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 13.3
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 60,
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 60,
+     "status": "doing"
+    }
+   ],
+   "r": 1.0999999999999943
+  },
+  {
+   "settings": {
+    "workStart": "09:00:30",
+    "workEnd": "08:00",
+    "lunchMin": {
+     "$num": "NaN"
+    }
+   },
+   "tasks": [
+    {
+     "plannedTime": 1,
+     "estimateMin": 0.2,
+     "status": null
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": [],
+     "status": ""
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "id": 535
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": "done"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": {},
+     "status": null
+    },
+    {
+     "plannedTime": true,
+     "estimateMin": 45,
+     "status": {
+      "$undefined": true
+     },
+     "id": 513
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": 30,
+     "status": 0
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "17:30",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.2,
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 45,
+     "status": null
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 13.3,
+     "status": null,
+     "id": 83
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.3333333333333333,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 13.3,
+     "status": "waiting"
+    }
+   ],
+   "r": 331.3666666666667
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 0.3333333333333333,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 120,
+     "status": "doing"
+    }
+   ],
+   "r": 465
+  },
+  {
+   "settings": {
+    "workStart": null,
+    "workEnd": "12:15",
+    "lunchMin": 0
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "18:00",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 30,
+     "status": null,
+     "id": 377
+    },
+    {
+     "estimateMin": 0.2,
+     "status": "waiting"
+    }
+   ],
+   "r": 345
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "12:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 0.1
+    },
+    {
+     "plannedTime": "",
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 45,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 7,
+     "status": "doing"
+    }
+   ],
+   "r": 203
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 15,
+     "status": 0
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": {},
+     "status": " waiting"
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": "",
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "x",
+     "status": "doing"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "18:00",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 60,
+     "status": "todo"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0.2,
+     "status": "waiting"
+    }
+   ],
+   "r": 540
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "17:30",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 0.3333333333333333
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": null,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": null,
+     "status": "doing"
+    }
+   ],
+   "r": 479.6666666666667
+  },
+  {
+   "settings": {
+    "workStart": "17:30",
+    "workEnd": "12:15",
+    "lunchMin": "abc"
+   },
+   "tasks": [
+    {
+     "plannedTime": "x",
+     "estimateMin": 0,
+     "status": "done"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "17:30",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 90,
+     "status": "doing"
+    }
+   ],
+   "r": 554.5
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "18:00",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 0.3333333333333333,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.1,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 7
+    }
+   ],
+   "r": 367.56666666666666
+  },
+  {
+   "settings": {
+    "workStart": 5,
+    "workEnd": null,
+    "lunchMin": "60"
+   },
+   "tasks": [
+    {
+     "estimateMin": 90,
+     "status": 0
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": {
+      "$undefined": true
+     }
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "17:30",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 120,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 13.3,
+     "status": "doing"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 30,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 120,
+     "status": null
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "",
+     "status": "waiting"
+    }
+   ],
+   "r": 256.7
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "19:45",
+    "lunchMin": 90
+   },
+   "tasks": [],
+   "r": 645
+  },
+  {
+   "settings": {
+    "workStart": 5,
+    "workEnd": "0x9:00",
+    "lunchMin": {
+     "$undefined": true
+    }
+   },
+   "tasks": [
+    {
+     "plannedTime": 1,
+     "estimateMin": 1,
+     "status": ""
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "status": "doing"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": null
+    },
+    {
+     "estimateMin": 0.1,
+     "status": null
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 60,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 22.5,
+     "status": "doing"
+    }
+   ],
+   "r": 472
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "17:30",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 30,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "doing"
+    },
+    {
+     "estimateMin": 45,
+     "status": "doing"
+    },
+    {
+     "estimateMin": 7,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.1,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 15,
+     "status": null
+    }
+   ],
+   "r": 390
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "0x9:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 22.5,
+     "status": "waiting",
+     "id": 299
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": 30
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": "abc",
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": " waiting"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "12:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 0.3333333333333333,
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.1,
+     "status": "todo"
+    }
+   ],
+   "r": 210
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 30,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 120,
+     "status": "doing"
+    }
+   ],
+   "r": 434.5
+  },
+  {
+   "settings": {
+    "workStart": {
+     "$undefined": true
+    },
+    "workEnd": "08:00",
+    "lunchMin": "abc"
+   },
+   "tasks": [
+    {
+     "plannedTime": {},
+     "estimateMin": 0,
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": 30,
+     "status": "waiting"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "17:30",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 60,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.3333333333333333,
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 120,
+     "status": null
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.2,
+     "status": "doing",
+     "id": 87
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 15,
+     "status": null
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 22.5,
+     "status": "waiting"
+    }
+   ],
+   "r": 435
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": null,
+     "status": "waiting",
+     "id": 121
+    },
+    {
+     "plannedTime": "10:30",
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.3333333333333333,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 13.3,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 90,
+     "status": "todo"
+    }
+   ],
+   "r": 404.6666666666667
+  },
+  {
+   "settings": {
+    "workStart": "x:y",
+    "workEnd": " 8:30",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "estimateMin": 15
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": "",
+     "status": {
+      "$undefined": true
+     }
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "17:30",
+    "lunchMin": 45.5
+   },
+   "tasks": [],
+   "r": 524.5
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "12:00",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 120,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "doing"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": -5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.2,
+     "status": "waiting"
+    }
+   ],
+   "r": 5
+  },
+  {
+   "settings": {
+    "workStart": "23:59",
+    "workEnd": "10:",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "x",
+     "estimateMin": 60,
+     "status": "done"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 90
+    },
+    {
+     "plannedTime": 0,
+     "estimateMin": true,
+     "status": {
+      "$undefined": true
+     }
+    }
+   ],
+   "r": -930
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "18:00",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 120,
+     "status": "waiting"
+    }
+   ],
+   "r": 375
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "17:30",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 90,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0.2
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "doing"
+    },
+    {
+     "plannedTime": "09:00",
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 1,
+     "status": "todo"
+    },
+    {
+     "status": "todo"
+    }
+   ],
+   "r": 268.3
+  },
+  {
+   "settings": {
+    "workEnd": "23:59"
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 15,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 90,
+     "status": "todo"
+    },
+    {
+     "estimateMin": {
+      "$undefined": true
+     },
+     "id": 947
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 1,
+     "status": null
+    }
+   ],
+   "r": 479.5
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "17:30",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": null
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 30,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.2,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 90,
+     "status": null,
+     "id": 19
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 60,
+     "status": null
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "doing"
+    }
+   ],
+   "r": 194.8
+  },
+  {
+   "settings": {
+    "workStart": {
+     "$undefined": true
+    },
+    "workEnd": ":30",
+    "lunchMin": null
+   },
+   "tasks": [
+    {
+     "plannedTime": true,
+     "estimateMin": 0,
+     "status": "done"
+    },
+    {
+     "plannedTime": "10:30",
+     "status": " waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": "10",
+     "status": "WAITING",
+     "id": 886
+    },
+    {
+     "plannedTime": true,
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": " waiting"
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": 22.5,
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 1,
+     "status": "done"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "18:00",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "estimateMin": 120,
+     "status": "doing"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 1,
+     "status": "todo"
+    }
+   ],
+   "r": 600
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "12:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.3333333333333333,
+     "id": 742
+    }
+   ],
+   "r": 149.66666666666666
+  },
+  {
+   "settings": {
+    "workEnd": "09:00",
+    "lunchMin": 1000000
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0,
+     "status": ""
+    },
+    {
+     "estimateMin": 30,
+     "status": {
+      "$undefined": true
+     },
+     "id": 622
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": "doing"
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": -5,
+     "status": "done"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "19:45",
+    "lunchMin": 45
+   },
+   "tasks": [],
+   "r": 660
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "19:45",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.2,
+     "status": null
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.2,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 45,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.2,
+     "status": "doing"
+    }
+   ],
+   "r": 674.8
+  },
+  {
+   "settings": {
+    "workStart": "7:5",
+    "workEnd": "",
+    "lunchMin": []
+   },
+   "tasks": [
+    {
+     "plannedTime": "0",
+     "estimateMin": [
+      5
+     ]
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 1e+21,
+     "status": ""
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": [],
+     "status": "waiting"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "17:30",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 90,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": -5,
+     "status": null
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 22.5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": -5,
+     "status": "todo"
+    }
+   ],
+   "r": 452.5
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 0
+   },
+   "tasks": [],
+   "r": 570
+  },
+  {
+   "settings": {
+    "workEnd": "09:00:30",
+    "lunchMin": true
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": null,
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 90
+    }
+   ],
+   "r": 570
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 45,
+     "status": "todo"
+    }
+   ],
+   "r": 540
+  },
+  {
+   "settings": {
+    "workStart": ":30",
+    "workEnd": 5,
+    "lunchMin": {
+     "$undefined": true
+    }
+   },
+   "tasks": [
+    {
+     "plannedTime": "x",
+     "estimateMin": [
+      5
+     ],
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": "WAITING"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "19:45",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.2,
+     "status": null
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 7,
+     "status": null
+    },
+    {
+     "estimateMin": 7,
+     "id": 631
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 22.5,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": -5,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 22.5,
+     "status": null,
+     "id": 672
+    }
+   ],
+   "r": 645.3
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "18:00",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.2,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0.3333333333333333,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "",
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.3333333333333333,
+     "status": "doing"
+    }
+   ],
+   "r": 554.4666666666667
+  },
+  {
+   "settings": {
+    "workEnd": "-1:30",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": true,
+     "estimateMin": {},
+     "status": "todo"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 1,
+     "status": null
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "17:30",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 15,
+     "status": "todo"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.3333333333333333,
+     "status": "doing"
+    }
+   ],
+   "r": 374.5
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "17:30",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.1,
+     "status": "doing"
+    }
+   ],
+   "r": 509.9
+  },
+  {
+   "settings": {
+    "workStart": null,
+    "workEnd": "17:30",
+    "lunchMin": true
+   },
+   "tasks": [
+    {
+     "plannedTime": false,
+     "status": "todo"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 15
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": 30,
+     "status": 0
+    },
+    {
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": 0.1,
+     "status": "doing"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "18:00",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "estimateMin": -5,
+     "status": null
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.1
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 7,
+     "status": "doing"
+    }
+   ],
+   "r": 600
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "12:00",
+    "lunchMin": 30
+   },
+   "tasks": [],
+   "r": 240
+  },
+  {
+   "settings": {
+    "workStart": "17:30",
+    "workEnd": "17:30",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": 0,
+     "estimateMin": [],
+     "status": "doing"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": 45,
+     "status": null
+    },
+    {
+     "plannedTime": false,
+     "estimateMin": 30,
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": 45,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": "",
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 30,
+     "status": {
+      "$undefined": true
+     }
+    }
+   ],
+   "r": -453090
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "17:30",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 90
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.3333333333333333,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0.3333333333333333,
+     "status": "todo"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.2,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 1,
+     "status": null
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.3333333333333333,
+     "id": 459
+    }
+   ],
+   "r": 478
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 7,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0,
+     "status": "todo",
+     "id": 111
+    }
+   ],
+   "r": 517.5
+  },
+  {
+   "settings": {
+    "workStart": "0x9:00",
+    "workEnd": {
+     "$undefined": true
+    },
+    "lunchMin": "abc"
+   },
+   "tasks": [
+    {
+     "plannedTime": [],
+     "estimateMin": 0,
+     "status": " waiting"
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": 90,
+     "status": "waiting",
+     "id": 103
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": "10",
+     "status": "doing"
+    },
+    {
+     "plannedTime": 0,
+     "estimateMin": null,
+     "status": "WAITING",
+     "id": 427
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": null,
+     "status": "todo"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0.1,
+     "status": "todo"
+    }
+   ],
+   "r": 540
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "17:30",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 0.1,
+     "status": "todo"
+    },
+    {
+     "estimateMin": 15,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 120,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0.2,
+     "status": null
+    }
+   ],
+   "r": 539.7
+  },
+  {
+   "settings": {
+    "workStart": ":30",
+    "workEnd": "12:15",
+    "lunchMin": "abc"
+   },
+   "tasks": [
+    {
+     "plannedTime": "0",
+     "estimateMin": 30,
+     "status": "waiting"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": -5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0.1,
+     "status": "doing"
+    }
+   ],
+   "r": 559.5
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "17:30",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 60,
+     "status": null
+    },
+    {
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": null
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.2,
+     "status": "waiting",
+     "id": 275
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 1,
+     "status": null
+    }
+   ],
+   "r": 330
+  },
+  {
+   "settings": {
+    "workStart": "7:5",
+    "workEnd": ":30",
+    "lunchMin": {}
+   },
+   "tasks": [
+    {
+     "plannedTime": false,
+     "estimateMin": 0.1,
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.2,
+     "status": "done"
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": null
+    },
+    {
+     "plannedTime": "x",
+     "estimateMin": "",
+     "status": "done"
+    },
+    {
+     "plannedTime": false,
+     "estimateMin": {},
+     "status": 0
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 120,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0.2,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 120
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "doing",
+     "id": 557
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": -5,
+     "status": "todo"
+    }
+   ],
+   "r": 419.8
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 0.1
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 15,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 7,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 15
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0,
+     "status": "todo"
+    }
+   ],
+   "r": 465
+  },
+  {
+   "settings": {
+    "workStart": 5,
+    "workEnd": "00:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": true,
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": " waiting"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": [],
+     "status": null
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "17:30",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 60
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0,
+     "status": "doing",
+     "id": 773
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 15,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 22.5,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 15
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 120
+    }
+   ],
+   "r": 525
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "19:45",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 30,
+     "status": "todo",
+     "id": 353
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 22.5,
+     "id": 792
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 120,
+     "status": "waiting"
+    }
+   ],
+   "r": 592.5
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "08:00",
+    "lunchMin": null
+   },
+   "tasks": [
+    {
+     "plannedTime": false,
+     "estimateMin": 0,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": 0,
+     "estimateMin": {},
+     "status": "done"
+    },
+    {
+     "plannedTime": false,
+     "estimateMin": {},
+     "status": "doing"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "12:00",
+    "lunchMin": 0
+   },
+   "tasks": [],
+   "r": 180
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "17:30",
+    "lunchMin": 90
+   },
+   "tasks": [],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "10:",
+    "workEnd": " 8:30",
+    "lunchMin": -10
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 22.5,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "x",
+     "estimateMin": 1e-9,
+     "status": "WAITING",
+     "id": 968
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": 1e-9,
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": 0,
+     "estimateMin": 45,
+     "status": "doing"
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": null,
+     "status": {
+      "$undefined": true
+     }
+    }
+   ],
+   "r": -155.000000002
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "19:45",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "estimateMin": 30,
+     "status": "todo"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": -5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0.2,
+     "status": "waiting",
+     "id": 16
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 15,
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 0,
+     "status": "todo"
+    },
+    {
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "waiting"
+    }
+   ],
+   "r": 690
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "17:30",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "estimateMin": 22.5
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0.3333333333333333
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 45,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 60,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0,
+     "status": "todo"
+    }
+   ],
+   "r": 374.6666666666667
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "x:y",
+    "lunchMin": null
+   },
+   "tasks": [
+    {
+     "estimateMin": 15,
+     "status": "doing"
+    },
+    {
+     "plannedTime": false,
+     "estimateMin": 45,
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 90
+   },
+   "tasks": [],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "12:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.1,
+     "status": "doing"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 1,
+     "status": null
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 7,
+     "id": 996
+    }
+   ],
+   "r": 58.4
+  },
+  {
+   "settings": {
+    "workStart": "18:00",
+    "workEnd": {
+     "$undefined": true
+    },
+    "lunchMin": null
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 1,
+     "status": 0
+    },
+    {
+     "estimateMin": "abc",
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0.2,
+     "status": "todo"
+    },
+    {
+     "plannedTime": true,
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": "waiting"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "19:45",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "estimateMin": 1,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 120,
+     "status": "todo"
+    }
+   ],
+   "r": 465
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "19:45",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 60,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 60,
+     "status": "todo"
+    }
+   ],
+   "r": 495
+  },
+  {
+   "settings": {
+    "workStart": "12:15",
+    "workEnd": "12:15",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 45,
+     "status": "todo"
+    }
+   ],
+   "r": -105
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "estimateMin": 0
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 13.3,
+     "status": "waiting"
+    }
+   ],
+   "r": 419.5
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [],
+   "r": 584.5
+  },
+  {
+   "settings": {
+    "workStart": "17:30",
+    "workEnd": "7:5",
+    "lunchMin": [
+     20
+    ]
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": "waiting",
+     "id": 843
+    }
+   ],
+   "r": -645
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "12:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0
+    }
+   ],
+   "r": 194.5
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "estimateMin": 30,
+     "status": null
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": -5,
+     "status": null
+    }
+   ],
+   "r": 455
+  },
+  {
+   "settings": {
+    "workStart": "-1:30",
+    "workEnd": "09:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": 0,
+     "estimateMin": 15,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": 90,
+     "status": "WAITING",
+     "id": 325
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 1e-9,
+     "status": "done"
+    },
+    {
+     "estimateMin": true,
+     "status": "todo"
+    }
+   ],
+   "r": 434.499999999
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "12:00",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 13.3,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 7,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 90,
+     "status": "waiting"
+    }
+   ],
+   "r": 195
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 1,
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 30,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.3333333333333333,
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 13.3,
+     "status": null
+    }
+   ],
+   "r": 539.6666666666666
+  },
+  {
+   "settings": {
+    "workStart": "10:",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "0",
+     "estimateMin": "abc"
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": {}
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 1e-9,
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": true,
+     "status": 0
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": ""
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "12:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [],
+   "r": 134.5
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "17:30",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 30,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 60,
+     "status": "todo"
+    }
+   ],
+   "r": 555
+  },
+  {
+   "settings": {
+    "workStart": "x:y",
+    "workEnd": "08:00",
+    "lunchMin": {}
+   },
+   "tasks": [
+    {
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": null,
+     "status": "done"
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": 1e+21,
+     "status": " waiting"
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": 0.1,
+     "status": "doing"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 30,
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": 0.1,
+     "status": {
+      "$undefined": true
+     }
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 30,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 15,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 13.3,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 22.5
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 45,
+     "status": "doing"
+    }
+   ],
+   "r": 489.2
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "19:45",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 15,
+     "status": "doing",
+     "id": 21
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 1,
+     "status": "doing"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": null
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 60,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 13.3
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0,
+     "status": null
+    }
+   ],
+   "r": 556.7
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "0x9:00",
+    "lunchMin": "abc"
+   },
+   "tasks": [
+    {
+     "plannedTime": "0",
+     "estimateMin": 90,
+     "status": ""
+    },
+    {
+     "estimateMin": null,
+     "status": "done"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 60,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": false,
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": "WAITING"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 120,
+     "status": "doing"
+    }
+   ],
+   "r": 420
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "18:00",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": -5,
+     "status": "todo",
+     "id": 899
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0.1,
+     "status": null
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 7,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.1,
+     "id": 36
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": null,
+     "status": "waiting",
+     "id": 843
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 22.5,
+     "status": "waiting"
+    }
+   ],
+   "r": 507.9
+  },
+  {
+   "settings": {
+    "workStart": "10:",
+    "workEnd": "08:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "23:59",
+     "estimateMin": {},
+     "status": ""
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "19:45",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 15,
+     "status": "todo",
+     "id": 466
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 45,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 120,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 7,
+     "status": null
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.3333333333333333,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.3333333333333333,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 30,
+     "status": "doing"
+    }
+   ],
+   "r": 517.3333333333334
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45
+   },
+   "tasks": [],
+   "r": 495
+  },
+  {
+   "settings": {
+    "workStart": "00:00",
+    "workEnd": "12:15",
+    "lunchMin": [
+     20
+    ]
+   },
+   "tasks": [
+    {
+     "plannedTime": [],
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "id": 787
+    },
+    {
+     "plannedTime": false,
+     "estimateMin": null,
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": {},
+     "status": "done"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": "done"
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": "",
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": "doing"
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": {},
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 120
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": -5,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 15,
+     "status": "doing"
+    }
+   ],
+   "r": 479.5
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "19:45",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.3333333333333333,
+     "status": "waiting"
+    }
+   ],
+   "r": 675
+  },
+  {
+   "settings": {
+    "workStart": "0x9:00",
+    "workEnd": "17:30",
+    "lunchMin": {
+     "$undefined": true
+    }
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": null,
+     "status": " waiting"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": ""
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "17:30",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0,
+     "status": null
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 45,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 1,
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": null,
+     "status": "todo"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 13.3,
+     "status": null
+    }
+   ],
+   "r": 509
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 22.5,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 13.3,
+     "id": 90
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 120
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 22.5,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "status": "doing"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 60,
+     "status": null
+    }
+   ],
+   "r": 361.2
+  },
+  {
+   "settings": {
+    "workEnd": "00:00",
+    "lunchMin": "abc"
+   },
+   "tasks": [
+    {
+     "plannedTime": "23:59",
+     "estimateMin": 60,
+     "status": " waiting",
+     "id": 731
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": " waiting"
+    },
+    {
+     "plannedTime": "x",
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": " waiting",
+     "id": 904
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": {},
+     "status": null
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": 1e-9,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": "doing"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "12:00",
+    "lunchMin": 45
+   },
+   "tasks": [],
+   "r": 225
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 45,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 90,
+     "status": "waiting"
+    }
+   ],
+   "r": 479.5
+  },
+  {
+   "settings": {
+    "workStart": "10:",
+    "workEnd": "1e1:00",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": [],
+     "estimateMin": 30
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": 1,
+     "status": ""
+    }
+   ],
+   "r": -31
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "17:30",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 120,
+     "status": null
+    }
+   ],
+   "r": 554.5
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "18:00",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 7,
+     "status": "todo"
+    }
+   ],
+   "r": 533
+  },
+  {
+   "settings": {
+    "workStart": "9",
+    "workEnd": "1e1:00",
+    "lunchMin": {}
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "19:45",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "estimateMin": 0,
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 45,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 22.5
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 22.5
+    }
+   ],
+   "r": 660
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "19:45",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "status": "todo"
+    },
+    {
+     "estimateMin": 0.3333333333333333,
+     "id": 756
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 1,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 7,
+     "status": "doing"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 7,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 1,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": -5,
+     "status": "waiting"
+    }
+   ],
+   "r": 637
+  },
+  {
+   "settings": {
+    "workStart": "17:30",
+    "lunchMin": ""
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 60,
+     "status": null
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 30,
+     "status": "doing"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.3333333333333333,
+     "status": "doing"
+    }
+   ],
+   "r": 449.6666666666667
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "12:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "estimateMin": 15,
+     "status": null
+    }
+   ],
+   "r": 134.5
+  },
+  {
+   "settings": {
+    "workEnd": "08:00",
+    "lunchMin": {}
+   },
+   "tasks": [],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 15,
+     "status": null
+    }
+   ],
+   "r": 525
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "12:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.1,
+     "status": "waiting"
+    }
+   ],
+   "r": 45
+  },
+  {
+   "settings": {
+    "workStart": "09:00:30",
+    "workEnd": {
+     "$undefined": true
+    },
+    "lunchMin": {
+     "$num": "NaN"
+    }
+   },
+   "tasks": [
+    {
+     "plannedTime": true,
+     "estimateMin": 1,
+     "status": "todo"
+    },
+    {
+     "plannedTime": 0,
+     "estimateMin": 0
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 22.5,
+     "status": ""
+    },
+    {
+     "plannedTime": false,
+     "estimateMin": 1,
+     "status": " waiting"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "19:45",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": null,
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 7,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.1,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.1
+    },
+    {
+     "estimateMin": 0.1,
+     "status": "doing"
+    }
+   ],
+   "r": 599.3
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 120,
+     "status": null
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": null
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 30,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": null,
+     "status": null,
+     "id": 683
+    },
+    {
+     "estimateMin": 0.1
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": -5,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 7,
+     "status": "doing"
+    }
+   ],
+   "r": 343
+  },
+  {
+   "settings": {
+    "workStart": "09:00:30",
+    "workEnd": "18:00",
+    "lunchMin": 1000000
+   },
+   "tasks": [
+    {
+     "plannedTime": 1,
+     "estimateMin": 0.2,
+     "status": " waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": "10",
+     "status": "done"
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": true,
+     "estimateMin": 0.1,
+     "status": "done"
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": {},
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": null,
+     "status": "doing"
+    },
+    {
+     "status": "todo"
+    }
+   ],
+   "r": 510
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "17:30",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": null,
+     "status": "doing",
+     "id": 730
+    }
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "0x9:00",
+    "workEnd": "18:00",
+    "lunchMin": {
+     "$num": "NaN"
+    }
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 1,
+     "status": null,
+     "id": 12
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0,
+     "status": "doing"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": -5,
+     "status": "todo"
+    }
+   ],
+   "r": 494
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "17:30",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 13.3,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0,
+     "status": "todo"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 13.3,
+     "status": "waiting",
+     "id": 236
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 90,
+     "status": "doing"
+    },
+    {
+     "estimateMin": 0.2,
+     "status": "doing"
+    }
+   ],
+   "r": 436.7
+  },
+  {
+   "settings": {
+    "workStart": "18:00",
+    "workEnd": "08:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "0",
+     "estimateMin": -5,
+     "status": "done"
+    },
+    {
+     "estimateMin": 15,
+     "status": " waiting",
+     "id": 857
+    }
+   ],
+   "r": -640.5
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "17:30",
+    "lunchMin": 45
+   },
+   "tasks": [],
+   "r": 525
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "19:45",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 60,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 45,
+     "status": null
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": null,
+     "status": null
+    },
+    {
+     "estimateMin": 22.5,
+     "status": "doing",
+     "id": 13
+    }
+   ],
+   "r": 570
+  },
+  {
+   "settings": {
+    "workStart": "7:5",
+    "workEnd": "00:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0
+    },
+    {
+     "plannedTime": true,
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": "todo"
+    }
+   ],
+   "r": {
+    "$num": "-Infinity"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "12:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 7,
+     "status": "doing"
+    },
+    {
+     "estimateMin": 0.3333333333333333,
+     "status": "todo"
+    }
+   ],
+   "r": 217.5
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "18:00",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 13.3
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": null,
+     "status": "todo"
+    }
+   ],
+   "r": 465
+  },
+  {
+   "settings": {
+    "workStart": "12:15",
+    "workEnd": {
+     "$undefined": true
+    },
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 45,
+     "status": null
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": 1e+21,
+     "status": ""
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": true,
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": "abc",
+     "status": " waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 45
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": false,
+     "estimateMin": 0,
+     "status": "doing"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "19:45",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 30,
+     "status": "doing"
+    }
+   ],
+   "r": 615
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "18:00",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": -5,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 120,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0.3333333333333333,
+     "status": "doing"
+    },
+    {
+     "estimateMin": 0.2
+    }
+   ],
+   "r": 419.6666666666667
+  },
+  {
+   "settings": {
+    "workStart": ":30",
+    "workEnd": ":30",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "0",
+     "status": "done"
+    },
+    {
+     "estimateMin": 90,
+     "status": " waiting"
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": 22.5,
+     "status": "done",
+     "id": 839
+    }
+   ],
+   "r": -112.5
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "12:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 30,
+     "status": "todo"
+    },
+    {
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 60,
+     "status": "doing"
+    }
+   ],
+   "r": 210
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "17:30",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 1,
+     "status": "todo"
+    }
+   ],
+   "r": 540
+  },
+  {
+   "settings": {
+    "workStart": "09:00:30",
+    "workEnd": "17:30",
+    "lunchMin": [
+     20
+    ]
+   },
+   "tasks": [],
+   "r": 490
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "17:30",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "estimateMin": 60,
+     "status": "todo"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": null,
+     "status": "waiting"
+    }
+   ],
+   "r": 540
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 90
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 13.3,
+     "status": "doing"
+    },
+    {
+     "estimateMin": 120,
+     "status": null
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 13.3,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.2,
+     "status": "doing"
+    },
+    {
+     "estimateMin": 120
+    },
+    {
+     "plannedTime": null,
+     "status": "waiting"
+    }
+   ],
+   "r": 483.2
+  },
+  {
+   "settings": {
+    "workStart": "12:15",
+    "workEnd": "00:00",
+    "lunchMin": -10
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": null,
+     "status": "todo"
+    },
+    {
+     "estimateMin": 15,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": 0.2,
+     "status": "done"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": "abc",
+     "id": 469
+    },
+    {
+     "estimateMin": null,
+     "status": " waiting"
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": 30,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "x",
+     "estimateMin": 90,
+     "status": "done"
+    }
+   ],
+   "r": -815.2
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "12:00",
+    "lunchMin": 90
+   },
+   "tasks": [],
+   "r": 180
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "12:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 7,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 45,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 90,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 30
+    }
+   ],
+   "r": -52
+  },
+  {
+   "settings": {
+    "workStart": {
+     "$undefined": true
+    },
+    "workEnd": "10:",
+    "lunchMin": {
+     "$num": "NaN"
+    }
+   },
+   "tasks": [
+    {
+     "plannedTime": [],
+     "estimateMin": 1,
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": "x",
+     "estimateMin": 30,
+     "status": ""
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": null,
+     "status": "doing"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0.2,
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 45,
+     "status": null
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 1,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": null,
+     "status": null
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0
+    },
+    {
+     "estimateMin": 15,
+     "status": "todo"
+    }
+   ],
+   "r": 494
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "12:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 15
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 1,
+     "status": "todo"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": -5
+    }
+   ],
+   "r": 45
+  },
+  {
+   "settings": {
+    "workStart": "09:00:30",
+    "workEnd": "7:5",
+    "lunchMin": []
+   },
+   "tasks": [
+    {
+     "estimateMin": 1e-9,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": null,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "x",
+     "estimateMin": 1e-9
+    },
+    {
+     "plannedTime": true,
+     "estimateMin": 1e+21,
+     "status": "waiting"
+    }
+   ],
+   "r": -115.000000001
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "18:00",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 7,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": null,
+     "id": 699
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 22.5,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "status": "todo"
+    }
+   ],
+   "r": 510
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "17:30",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 15,
+     "status": "doing"
+    }
+   ],
+   "r": 570
+  },
+  {
+   "settings": {
+    "workStart": "23:59",
+    "workEnd": "9",
+    "lunchMin": -10
+   },
+   "tasks": [
+    {
+     "estimateMin": 22.5,
+     "status": " waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": null,
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 15,
+     "status": "done"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [],
+   "r": 494.5
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "17:30",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 0
+    }
+   ],
+   "r": 465
+  },
+  {
+   "settings": {
+    "workStart": " 8:30",
+    "workEnd": "09:00",
+    "lunchMin": []
+   },
+   "tasks": [
+    {
+     "plannedTime": [],
+     "estimateMin": 22.5,
+     "status": " waiting"
+    },
+    {
+     "plannedTime": true,
+     "estimateMin": null,
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": 0,
+     "estimateMin": 90,
+     "status": "todo"
+    }
+   ],
+   "r": -112.5
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "12:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0,
+     "status": null
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 45,
+     "status": null
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 60,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.2,
+     "status": "todo"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 0.3333333333333333,
+     "status": null
+    }
+   ],
+   "r": 74.8
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "12:00",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 0.1,
+     "status": "todo",
+     "id": 225
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 90,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 45,
+     "status": "todo"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.2,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 60,
+     "status": null
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 45,
+     "status": "todo"
+    }
+   ],
+   "r": 135
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "09:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 22.5,
+     "status": "done",
+     "id": 687
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": 1e-9,
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 1,
+     "status": "",
+     "id": 225
+    }
+   ],
+   "r": -22.500000001
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "12:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 0.2
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 45,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 120,
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 13.3,
+     "status": null
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 13.3,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 120,
+     "status": "doing"
+    }
+   ],
+   "r": -60.7
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "17:30",
+    "lunchMin": 30
+   },
+   "tasks": [],
+   "r": 570
+  },
+  {
+   "settings": {
+    "workStart": 5,
+    "workEnd": "7:5",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": true,
+     "estimateMin": 90,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": 0
+    },
+    {
+     "plannedTime": [],
+     "estimateMin": 0.1,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": [],
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 1e+21,
+     "status": "done"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": {},
+     "status": 0,
+     "id": 228
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": {
+      "$undefined": true
+     }
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 1,
+     "status": "doing"
+    },
+    {
+     "estimateMin": 0,
+     "status": "doing"
+    }
+   ],
+   "r": 583.5
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "17:30",
+    "lunchMin": 30
+   },
+   "tasks": [],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": " 8:30",
+    "workEnd": " 8:30",
+    "lunchMin": true
+   },
+   "tasks": [
+    {
+     "plannedTime": "x",
+     "estimateMin": null,
+     "status": "done"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": "",
+     "status": "todo"
+    },
+    {
+     "plannedTime": 0,
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": "WAITING"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "12:00",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "estimateMin": 45
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 7,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 15,
+     "id": 149
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.1
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 22.5,
+     "status": null
+    }
+   ],
+   "r": -29.5
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 15,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 22.5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 22.5,
+     "status": "todo"
+    }
+   ],
+   "r": 420
+  },
+  {
+   "settings": {
+    "workStart": "9",
+    "workEnd": ":30",
+    "lunchMin": null
+   },
+   "tasks": [
+    {
+     "plannedTime": "23:59",
+     "estimateMin": {
+      "$num": "NaN"
+     },
+     "status": "WAITING"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "19:45",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 120,
+     "status": null
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 30,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 45,
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 30,
+     "status": "waiting"
+    }
+   ],
+   "r": 480
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "12:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0,
+     "status": "waiting"
+    }
+   ],
+   "r": 210
+  },
+  {
+   "settings": {
+    "workStart": "23:59",
+    "workEnd": null,
+    "lunchMin": {
+     "$num": "NaN"
+    }
+   },
+   "tasks": [
+    {
+     "plannedTime": "0",
+     "estimateMin": 0.1,
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": "10:30",
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": "23:59",
+     "estimateMin": null
+    },
+    {
+     "estimateMin": true,
+     "status": "WAITING"
+    },
+    {
+     "plannedTime": false,
+     "estimateMin": 0.1,
+     "status": "done"
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": {
+      "$num": "-0"
+     },
+     "status": 0,
+     "id": 27
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 7,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 90,
+     "status": "waiting"
+    }
+   ],
+   "r": 405
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "17:30",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 22.5,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": -5,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 1,
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 22.5,
+     "status": "doing"
+    }
+   ],
+   "r": 405
+  },
+  {
+   "settings": {
+    "workStart": 5,
+    "workEnd": "00:00",
+    "lunchMin": "abc"
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 0,
+     "status": "done"
+    },
+    {
+     "plannedTime": {},
+     "estimateMin": 0,
+     "status": {
+      "$undefined": true
+     }
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": {}
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": {
+      "$num": "Infinity"
+     },
+     "status": "waiting",
+     "id": 998
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": 90,
+     "status": "done",
+     "id": 77
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "12:00",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 15,
+     "status": "waiting"
+    }
+   ],
+   "r": 180
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "12:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 0,
+     "status": "todo",
+     "id": 655
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0.3333333333333333,
+     "status": null,
+     "id": 911
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 120,
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 0.3333333333333333,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0.2,
+     "status": "doing"
+    }
+   ],
+   "r": 119.46666666666667
+  },
+  {
+   "settings": {
+    "workStart": "",
+    "workEnd": "09:00:30",
+    "lunchMin": 0
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "17:30",
+    "lunchMin": 30
+   },
+   "tasks": [],
+   "r": 570
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "19:45",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 7,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 15,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 120,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": -5,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 22.5,
+     "status": "waiting"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 45,
+     "status": "waiting"
+    }
+   ],
+   "r": 525
+  },
+  {
+   "settings": {
+    "workStart": "09:00:30",
+    "workEnd": "17:30",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "0",
+     "estimateMin": {},
+     "status": "done"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": {},
+     "status": {
+      "$undefined": true
+     }
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "08:00",
+    "workEnd": "12:00",
+    "lunchMin": 90
+   },
+   "tasks": [
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 60,
+     "status": "doing"
+    },
+    {
+     "estimateMin": 0.1
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 30,
+     "status": "todo"
+    }
+   ],
+   "r": 150
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "19:45",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "estimateMin": 120,
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 45
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": {
+      "$undefined": true
+     },
+     "status": "todo"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 0.3333333333333333,
+     "status": "doing"
+    }
+   ],
+   "r": 659.1666666666666
+  },
+  {
+   "settings": {
+    "workStart": "18:00",
+    "workEnd": "x:y",
+    "lunchMin": 30
+   },
+   "tasks": [],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "17:30",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "estimateMin": 1,
+     "status": "todo"
+    }
+   ],
+   "r": 389.5
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "19:45",
+    "lunchMin": 45
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 0,
+     "status": "doing"
+    }
+   ],
+   "r": 525
+  },
+  {
+   "settings": {
+    "workStart": "23:59",
+    "workEnd": "23:59",
+    "lunchMin": -10
+   },
+   "tasks": [
+    {
+     "plannedTime": "23:59",
+     "estimateMin": 30,
+     "status": "waiting"
+    }
+   ],
+   "r": 10
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "19:45",
+    "lunchMin": 0
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 120,
+     "status": "waiting"
+    }
+   ],
+   "r": 645
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "12:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "",
+     "estimateMin": 0.1,
+     "status": "waiting",
+     "id": 398
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.1
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 13.3,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 15,
+     "status": "todo"
+    }
+   ],
+   "r": 60
+  },
+  {
+   "settings": {
+    "workStart": {
+     "$undefined": true
+    },
+    "workEnd": "9"
+   },
+   "tasks": [
+    {
+     "plannedTime": {},
+     "status": null
+    },
+    {
+     "plannedTime": 1,
+     "estimateMin": 60,
+     "status": ""
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 1,
+     "status": " waiting"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "estimateMin": 1
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 120
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.3333333333333333,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 22.5,
+     "status": null
+    },
+    {}
+   ],
+   "r": 472
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "12:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": null,
+     "status": null
+    },
+    {
+     "plannedTime": "14:00",
+     "status": null
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 0,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 13.3,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": null,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": -5
+    },
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 90,
+     "status": null
+    }
+   ],
+   "r": 81.69999999999999
+  },
+  {
+   "settings": {
+    "workStart": "12:15",
+    "workEnd": "9",
+    "lunchMin": ""
+   },
+   "tasks": [
+    {
+     "plannedTime": {},
+     "estimateMin": 1,
+     "status": 0
+    },
+    {
+     "estimateMin": null,
+     "status": ""
+    },
+    {
+     "estimateMin": "10",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 1e+21,
+     "status": "todo"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": {},
+     "status": "waiting"
+    }
+   ],
+   "r": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "12:00",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 15,
+     "status": null
+    },
+    {
+     "estimateMin": 0.1,
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "status": "waiting"
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 1,
+     "status": "waiting"
+    }
+   ],
+   "r": 135
+  },
+  {
+   "settings": {
+    "workStart": "07:30",
+    "workEnd": "12:00",
+    "lunchMin": 45.5
+   },
+   "tasks": [
+    {
+     "estimateMin": 22.5,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 15
+    },
+    {
+     "plannedTime": "09:00",
+     "estimateMin": 30
+    },
+    {
+     "plannedTime": null,
+     "estimateMin": 1
+    }
+   ],
+   "r": 179.5
+  },
+  {
+   "settings": {
+    "workStart": null,
+    "workEnd": "09:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": false,
+     "estimateMin": 30,
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 90,
+     "status": "doing"
+    },
+    {
+     "plannedTime": "0",
+     "estimateMin": 1e-9,
+     "status": "doing"
+    }
+   ],
+   "r": {
+    "erro": true
+   }
+  },
+  {
+   "settings": {
+    "workStart": "10:15",
+    "workEnd": "17:30",
+    "lunchMin": 30
+   },
+   "tasks": [
+    {
+     "plannedTime": "14:00",
+     "estimateMin": 0.2,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "estimateMin": 15
+    },
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 45,
+     "status": null
+    },
+    {
+     "plannedTime": "",
+     "status": "waiting"
+    },
+    {
+     "estimateMin": 0.2,
+     "status": "doing"
+    },
+    {
+     "plannedTime": {
+      "$undefined": true
+     },
+     "estimateMin": 0.1,
+     "status": "doing"
+    }
+   ],
+   "r": 344.8
+  }
+ ]
+}

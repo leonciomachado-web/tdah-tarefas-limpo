@@ -1,0 +1,145 @@
+/* Tema claro/escuro — troca via atributo data-tema no <html> (ver
+   ThemeInit em layout.tsx, script inline que roda antes do paint pra não
+   piscar). Claro é o default (:root sem atributo já cai nesses valores);
+   escuro sobrescreve tudo via [data-tema="escuro"]. `CORES` em
+   agendaUtils.ts referencia essas variáveis (var(--cor-*)), então nenhum
+   componente precisa saber qual tema está ativo — só troca o atributo. */
+:root {
+  --cor-roxo: #7c3aed;
+  --cor-roxo-escuro: #6d28d9;
+  --cor-roxo-borda-clara: #ddd6fe;
+  --cor-roxo-fundo-claro: #faf5ff;
+  --cor-roxo-divisor: #ede9fe;
+
+  --cor-vermelho: #b83227;
+  --cor-verde: #3f7a5c;
+  --cor-ambar: #c9821f;
+  --cor-azul: #3a6ea8;
+  --cor-azul-fundo-claro: #fbeed9;
+  --cor-rosa: #db2777;
+  --cor-esmeralda: #059669;
+
+  --cor-texto: #161a20;
+  --cor-texto-secundario: #55524a;
+  --cor-texto-muted: #7a766c;
+  --cor-texto-mais-claro: #a29d90;
+  --cor-borda: #e4e0d6;
+  --cor-fundo-neutro: #f1efe8;
+  --cor-branco: #fffdf8;
+  --cor-fundo-prazo: #f7e6df;
+
+  --cor-ink: #161a20;
+  --cor-ink-suave: #262b35;
+  --cor-ink-borda: #383e4a;
+  --cor-papel: #f8f6f0;
+  --cor-fundo-pagina: #f8f6f0;
+
+  --cor-scrollbar: #d8d3c5;
+  --cor-scrollbar-hover: #c2bcaa;
+}
+
+:root[data-tema="escuro"] {
+  --cor-roxo: #a78bfa;
+  --cor-roxo-escuro: #c4b5fd;
+  --cor-roxo-borda-clara: #4c3d78;
+  --cor-roxo-fundo-claro: #241d38;
+  --cor-roxo-divisor: #382c54;
+
+  --cor-vermelho: #e2725b;
+  --cor-verde: #5fb98a;
+  --cor-ambar: #e0a83f;
+  --cor-azul: #6fa2d8;
+  --cor-azul-fundo-claro: #3d3018;
+  --cor-rosa: #f472b6;
+  --cor-esmeralda: #34d399;
+
+  --cor-texto: #f1efe8;
+  --cor-texto-secundario: #c9c4b8;
+  --cor-texto-muted: #96917f;
+  --cor-texto-mais-claro: #5b5748;
+  --cor-borda: #3a362c;
+  --cor-fundo-neutro: #211f1a;
+  --cor-branco: #221f1a;
+  --cor-fundo-prazo: #3a2620;
+
+  --cor-ink: #0b0d11;
+  --cor-ink-suave: #171a21;
+  --cor-ink-borda: #2b2f3a;
+  --cor-papel: #f8f6f0;
+  --cor-fundo-pagina: #17150f;
+
+  --cor-scrollbar: #423e33;
+  --cor-scrollbar-hover: #524d3f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-ambar);
+  outline-offset: 2px;
+}
+
+::selection {
+  /* texto fixo escuro (não var(--cor-texto)) — o fundo âmbar é sempre um
+     tom médio nos dois temas, texto escuro contrasta bem nos dois. */
+  background: var(--cor-ambar);
+  color: #161a20;
+}
+
+/* scrollbar fina — a agenda em modo semana rola horizontal com frequência */
+::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cor-scrollbar);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cor-scrollbar-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

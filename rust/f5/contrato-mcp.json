@@ -1,0 +1,824 @@
+{
+  "initialize": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {
+      "tools": {
+        "listChanged": true
+      }
+    },
+    "serverInfo": {
+      "name": "tarefas",
+      "version": "0.1.0"
+    }
+  },
+  "tools": [
+    {
+      "name": "create_task",
+      "description": "Cria uma tarefa pessoal. Infira `workspace` pelo diretório da sessão atual usando o roteamento do CLAUDE.md raiz (financas/atelier/musica/produtos/comercial); se a sessão não estiver em nenhum workspace conhecido, pergunte antes de criar — nunca assuma `pessoal` como default silencioso. Preencha `sourcePath` com o caminho absoluto completo sempre que a tarefa estiver ligada a uma pasta real (um caso em financas/casos/, um projeto em produtos/, etc.) — isso liga o ícone de pasta e o botão 'retomar no Claude Code' no card; nunca deixe um caminho relativo ou parcial. Use `parentId` para criar esta tarefa já como filha de outra na árvore de decomposição, `dependsOnId` para já nascer dependente de outra tarefa, e `estimateMin` para estimar a duração em minutos — útil para criar um caso completo (raiz + descendentes amarrados) num só passo. Use `goalId` para vincular esta tarefa a um Goal existente (list_goals primeiro) APENAS quando isso for pedido explícito do usuário na conversa ou parte de uma decomposição de um Goal já aceito por ele (mesma norma de parentId/dependsOnId acima) — se a ideia de vincular uma tarefa JÁ EXISTENTE a um Goal for iniciativa sua, sem pedido explícito, use propose_link_goal em vez de goalId aqui, que exige aceite humano antes de aplicar.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "workspace": {
+            "type": "string",
+            "enum": [
+              "financas",
+              "atelier",
+              "musica",
+              "produtos",
+              "comercial",
+              "pessoal"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "plannedFor": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "plannedTime": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$"
+          },
+          "deadline": {
+            "$ref": "#/properties/plannedFor"
+          },
+          "deadlineTime": {
+            "$ref": "#/properties/plannedTime"
+          },
+          "sourcePath": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dependsOnId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estimateMin": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "goalId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "title",
+          "workspace"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_tasks",
+      "description": "Lista tarefas em PÁGINAS, com filtros opcionais de workspace, status e data-limite (dueBefore, sobre a data planejada). Sem `status`, devolve só tarefas NÃO concluídas; para concluídas peça status=done. Resposta: { total, retornadas, truncado, aviso?, proximoCursor?, tarefas }. Até `limite` tarefas por página (padrão 50, máximo 200) e no máximo 60.000 caracteres. Se `truncado` vier true, peça a próxima página repetindo os mesmos filtros com `cursor` = `proximoCursor`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspace": {
+            "type": "string",
+            "enum": [
+              "financas",
+              "atelier",
+              "musica",
+              "produtos",
+              "comercial",
+              "pessoal"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "todo",
+              "doing",
+              "waiting",
+              "done"
+            ]
+          },
+          "dueBefore": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "limite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "complete_task",
+      "description": "Marca uma tarefa como concluída pelo id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "update_task",
+      "description": "Atualiza campos parciais de uma tarefa existente pelo id. Use para edição pedida explicitamente pelo usuário na conversa (ex.: \"muda o prazo pra sexta\", \"marca prioridade alta\", \"isso depende daquela outra\"). Para sugerir plannedFor, deadline, parentId ou dependsOnId por iniciativa própria da IA (sem pedido explícito), use propose_planned_for/propose_deadline/propose_parent/propose_dependency — essas exigem aceite humano antes de aplicar.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workspace": {
+            "type": "string",
+            "enum": [
+              "financas",
+              "atelier",
+              "musica",
+              "produtos",
+              "comercial",
+              "pessoal"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "todo",
+              "doing",
+              "waiting",
+              "done"
+            ]
+          },
+          "plannedFor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "plannedTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deadline": {
+            "$ref": "#/properties/plannedFor"
+          },
+          "deadlineTime": {
+            "$ref": "#/properties/plannedTime"
+          },
+          "order": {
+            "type": "integer"
+          },
+          "sourcePath": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "alta",
+                  "media",
+                  "baixa"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parentId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dependsOnId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "propose_planned_for",
+      "description": "Propõe uma data para trabalhar a tarefa (plannedFor). NUNCA escreve na tarefa diretamente — cria uma sugestão pendente que só é aplicada quando um humano aceita (ver Task 16/UI). Antes de propor, chame list_suggestions com status='rejected' para este taskId e não repita um valor já rejeitado para o mesmo kind.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "plannedFor": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "taskId",
+          "plannedFor",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "propose_deadline",
+      "description": "Propõe um prazo-limite para a tarefa (deadline). NUNCA escreve na tarefa diretamente — cria uma sugestão pendente que só é aplicada quando um humano aceita (ver Task 16/UI). Antes de propor, chame list_suggestions com status='rejected' para este taskId e não repita um valor já rejeitado para o mesmo kind.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "deadline": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "taskId",
+          "deadline",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "propose_dependency",
+      "description": "Propõe que a tarefa dependa de outra (dependsOnId) — ou seja, que só possa avançar depois que a outra for concluída. NUNCA escreve na tarefa diretamente — cria uma sugestão pendente que só é aplicada quando um humano aceita (ver Task 16/UI). Antes de propor, chame list_suggestions com status='rejected' para este taskId e não repita um valor já rejeitado para o mesmo kind.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dependsOnId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "taskId",
+          "dependsOnId",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "propose_parent",
+      "description": "Propõe uma tarefa-pai (parentId) para esta tarefa na árvore de decomposição. NUNCA escreve na tarefa diretamente — cria uma sugestão pendente que só é aplicada quando um humano aceita (ver Task 16/UI). Antes de propor, chame list_suggestions com status='rejected' para este taskId e não repita um valor já rejeitado para o mesmo kind.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parentId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "taskId",
+          "parentId",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "propose_breakdown",
+      "description": "Propõe quebrar a tarefa em subtarefas, uma lista de títulos. NUNCA cria tarefas nem escreve na tarefa diretamente — cria uma única sugestão pendente (kind=breakdown, value = JSON dos títulos) que só é aplicada quando um humano aceita (ver Task 16/UI). Antes de propor, chame list_suggestions com status='rejected' para este taskId e não repita um valor já rejeitado para o mesmo kind.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "titles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "taskId",
+          "titles",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "propose_plan",
+      "description": "Propõe um lote de sugestões relacionadas (várias tarefas e/ou vários kinds de uma vez), agrupadas sob um mesmo batchId para revisão conjunta. NUNCA escreve em Task diretamente — cada item do lote vira uma sugestão pendente própria, aplicada individualmente só quando um humano aceita (ver Task 16/UI). Antes de propor, chame list_suggestions com status='rejected' para este taskId e não repita um valor já rejeitado para o mesmo kind.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "taskId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "plannedFor",
+                    "deadline",
+                    "dependsOn",
+                    "parent",
+                    "priority",
+                    "order",
+                    "breakdown",
+                    "newTask",
+                    "newGoal",
+                    "linkGoal"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "value",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_suggestions",
+      "description": "Lista sugestões (propostas de plannedFor/deadline/dependsOn/parent/breakdown/etc.), com filtros opcionais de taskId e status. Só leitura — não decide nem altera nada. Use com status='rejected' antes de qualquer propose_* para não repropor um valor já recusado.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "accepted",
+              "rejected",
+              "stale"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "propose_new_task",
+      "description": "Propõe uma tarefa NOVA (que ainda não existe no app) a partir de algo encontrado fora do app (e-mail, calendário, conversa). NUNCA chama create_task diretamente — cria uma sugestão pendente (kind=newTask) que só vira Task de verdade quando um humano aceita. Antes de propor, chame list_tasks e list_suggestions (status='pending' e 'rejected') para não duplicar algo já rastreado ou já recusado. Se não tiver confiança sobre o workspace certo, use 'pessoal' e explique a incerteza em rationale — errar o workspace aqui só custa uma rejeição, não polui dado real.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "workspace": {
+            "type": "string",
+            "enum": [
+              "financas",
+              "atelier",
+              "musica",
+              "produtos",
+              "comercial",
+              "pessoal"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "plannedFor": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "deadline": {
+            "$ref": "#/properties/plannedFor"
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "title",
+          "workspace",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_goals",
+      "description": "Lista a arvore de Goals (objetivos de longo prazo, cross-workspace) com progresso calculado (tasks concluidas / total, somado recursivamente dos subGoals). Só leitura.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "propose_new_goal",
+      "description": "Propoe um Goal NOVO (objetivo de longo prazo, cross-workspace). NUNCA cria o Goal diretamente - cria uma sugestao pendente (kind=newGoal) que so vira Goal de verdade quando um humano aceita. Use parentGoalId para propor como subGoal de um Goal ja existente (list_goals primeiro).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "parentGoalId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "title",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "propose_link_goal",
+      "description": "Propoe vincular uma Task existente a um Goal. NUNCA escreve na Task diretamente - cria uma sugestao pendente (kind=linkGoal) que so e aplicada quando um humano aceita. Antes de propor, chame list_suggestions com status='rejected' para este taskId e não repita um valor já rejeitado para o mesmo kind.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "goalId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "taskId",
+          "goalId",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "mark_session_dirty",
+      "description": "Uso interno — chamada automaticamente por um hook PostToolUse após Write/Edit. Não chamar manualmente.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "log_work",
+      "description": "Uso interno — chamada automaticamente pelo hook Stop ao fim de cada turno. Não chamar manualmente.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string"
+          },
+          "promptId": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "stopHookActive": {
+            "type": [
+              "boolean",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "sessionId",
+          "cwd",
+          "summary"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_perfil_observacoes",
+      "description": "Lista o histórico do Perfil TDAH (observações auto-alimentadas pelos check-ins e outras automações), com filtros opcionais de origem e data. Só leitura. Use pra checar o modo do check-in de manhã do dia (origem='check-in-manha') antes de decidir se age em modo disfunção.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origem": {
+            "type": "string",
+            "enum": [
+              "check-in-manha",
+              "check-in-noite",
+              "despejo-voz",
+              "manual"
+            ]
+          },
+          "desde": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_perfil_tdah",
+      "description": "Devolve os três campos curados do Perfil TDAH: diagnosticos, gatilhos e regulacao (texto livre, ou null se ainda vazio). Só leitura. Use ANTES de propor passos, quebras de tarefa ou reprioridades (check-in de manhã em modo disfunção, despejo de voz), pra respeitar o que trava e o que ajuda na regulação. Conteúdo sensível: nunca copie estes campos pro corpo de notificação ntfy nem pra fora do app.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "propose_email_digest_item",
+      "description": "Registra um item do digest diário de e-mail (rotina externa digestao-email, mailbox MCP) para revisão humana na tela /email do app. Faz upsert por [account, messageId]: se o item já existir (pendente ou já revisado), NÃO sobrescreve nada, só devolve a linha existente, evitando duplicar o mesmo e-mail em execuções sucessivas e ressuscitar um item já revisado. Nunca aplica nada no e-mail além de um rascunho (create_draft do mailbox MCP) já criado ANTES desta chamada, passe o id do rascunho em rascunhoId quando houver.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "enum": [
+              "trabalho",
+              "pessoal"
+            ]
+          },
+          "messageId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "remetente": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assunto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recebidoEm": {
+            "type": "string"
+          },
+          "classificacao": {
+            "type": "string",
+            "enum": [
+              "responder",
+              "ignorar"
+            ]
+          },
+          "resumo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rascunhoId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "account",
+          "messageId",
+          "remetente",
+          "assunto",
+          "recebidoEm",
+          "classificacao",
+          "resumo"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_email_digest_items",
+      "description": "Lista os itens já registrados do digest de e-mail, com filtro opcional de status ('pendente' ou 'revisado'). Só leitura — não decide nem altera nada. Use ANTES de buscar e-mail na rotina externa digestao-email para descobrir quais [account, messageId] já foram processados em execuções anteriores (pendente OU revisado) e pular essas mensagens inteiramente: sem esse filtro prévio, o mesmo e-mail não-lido reaparece em toda execução (a busca não tem limite de data e não marca a mensagem como lida) e um rascunho novo seria criado a cada dia para a mesma mensagem. A lista completa passa de 400 mil caracteres: a rotina deve passar somenteIds=true (devolve só {account, messageId}) e recebidoDesde (YYYY-MM-DD, data de 8 dias atrás, maior que a janela de 7 dias da busca) para a resposta caber.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pendente",
+              "revisado"
+            ]
+          },
+          "recebidoDesde": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "somenteIds": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "true",
+                  "false"
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}

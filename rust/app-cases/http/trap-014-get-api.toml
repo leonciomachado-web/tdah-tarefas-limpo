@@ -1,0 +1,12 @@
+[request]
+method = "GET"
+path = "/api/%E6%97%A5%E6%9C%AC%E8%AA%9E"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+cache-control = "private, no-cache, no-store, max-age=0, must-revalidate"
+content-type = "text/html; charset=utf-8"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding"

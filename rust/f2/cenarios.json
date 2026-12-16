@@ -1,0 +1,3489 @@
+[
+ {
+  "nome": "settings/get-cria",
+  "ops": [
+   {
+    "op": "settings.get"
+   }
+  ]
+ },
+ {
+  "nome": "settings/get-duas-vezes",
+  "ops": [
+   {
+    "op": "settings.get"
+   },
+   {
+    "op": "settings.get"
+   }
+  ]
+ },
+ {
+  "nome": "settings/update-sem-linha",
+  "ops": [
+   {
+    "op": "settings.update",
+    "args": {
+     "workStart": "08:30",
+     "metaCusto5hUsd": 5
+    }
+   }
+  ]
+ },
+ {
+  "nome": "settings/update-parcial-e-null",
+  "ops": [
+   {
+    "op": "settings.get"
+   },
+   {
+    "op": "settings.update",
+    "args": {
+     "metaCusto5hUsd": 2.5,
+     "metaTokens5h": 100000,
+     "pausedUntil": "2026-12-24"
+    }
+   },
+   {
+    "op": "settings.update",
+    "args": {
+     "metaCusto5hUsd": null,
+     "lunchMin": 45
+    }
+   },
+   {
+    "op": "settings.update",
+    "args": {
+     "pausedUntil": null,
+     "dayStartOffsetH": 3,
+     "workEnd": "19:00",
+     "metaCusto7dUsd": 0.1
+    }
+   },
+   {
+    "op": "settings.update",
+    "args": {}
+   }
+  ]
+ },
+ {
+  "nome": "perfil/get-update",
+  "ops": [
+   {
+    "op": "perfil.get"
+   },
+   {
+    "op": "perfil.update",
+    "args": {
+     "diagnosticos": "Texto fictício com acento e \"aspas\""
+    }
+   },
+   {
+    "op": "perfil.update",
+    "args": {
+     "gatilhos": "g",
+     "regulacao": "r"
+    }
+   },
+   {
+    "op": "perfil.update",
+    "args": {
+     "diagnosticos": null
+    }
+   },
+   {
+    "op": "perfil.get"
+   }
+  ]
+ },
+ {
+  "nome": "perfil/update-sem-linha",
+  "ops": [
+   {
+    "op": "perfil.update",
+    "args": {
+     "regulacao": ""
+    }
+   }
+  ]
+ },
+ {
+  "nome": "observacao/criar-e-listar",
+  "ops": [
+   {
+    "op": "observacao.criar",
+    "args": {
+     "texto": "primeira",
+     "origem": "manual"
+    }
+   },
+   {
+    "op": "observacao.criar",
+    "args": {
+     "texto": "segunda ção",
+     "origem": "check-in-manha"
+    }
+   },
+   {
+    "op": "observacao.criar",
+    "args": {
+     "texto": "terceira",
+     "origem": "manual"
+    }
+   },
+   {
+    "op": "observacao.listar",
+    "args": {
+     "origem": "manual"
+    }
+   },
+   {
+    "op": "observacao.listar",
+    "args": {
+     "desde": "2020-01-01T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "observacao.listar",
+    "args": {
+     "desde": "2099-01-01T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "observacao.listar",
+    "args": {
+     "origem": "despejo-voz"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "observacao/listar-vazio",
+  "ops": [
+   {
+    "op": "observacao.listar"
+   }
+  ]
+ },
+ {
+  "nome": "task/criar-minima-e-buscar",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Nova tarefa fictícia",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.buscar",
+    "args": {
+     "id": "$0.id"
+    }
+   },
+   {
+    "op": "task.buscarOuErro",
+    "args": {
+     "id": "$0.id"
+    }
+   },
+   {
+    "op": "task.listar",
+    "args": {
+     "workspace": "pessoal"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "task/criar-completa",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Completa",
+     "workspace": "financas",
+     "description": "linha 1\nlinha 2",
+     "plannedFor": "2026-12-03",
+     "plannedTime": "14:30",
+     "deadline": "2026-12-05",
+     "deadlineTime": "23:59",
+     "estimateMin": 90,
+     "sourcePath": "E:\\exemplo\\financas\\caso",
+     "priority": "alta",
+     "parentId": "cmx3cbynj0007mkiohrvk2x8l",
+     "dependsOnId": "cmx3cbynu000jmkiocuync8jw",
+     "goalId": "cmx3cbymz0001mkiow7ffe8yy",
+     "frequency": "weekly",
+     "everyX": 2,
+     "startDate": "2026-12-01",
+     "repeatDays": "[\"seg\",\"qua\"]"
+    }
+   },
+   {
+    "op": "task.listar",
+    "args": {
+     "workspace": "financas"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "task/criar-com-nulls-e-status",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Nulls",
+     "workspace": "musica",
+     "description": null,
+     "priority": null,
+     "status": "waiting",
+     "order": 3
+    }
+   },
+   {
+    "op": "task.listar",
+    "args": {
+     "status": "waiting"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "task/criar-goal-inexistente",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "X",
+     "workspace": "pessoal",
+     "goalId": "cnaoexiste000000000000000"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "task/criar-parent-inexistente",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "X",
+     "workspace": "pessoal",
+     "parentId": "cnaoexiste000000000000000"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "task/buscar-inexistente",
+  "ops": [
+   {
+    "op": "task.buscar",
+    "args": {
+     "id": "cnaoexiste000000000000000"
+    }
+   },
+   {
+    "op": "task.buscarOuErro",
+    "args": {
+     "id": "cnaoexiste000000000000000"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "task/listar-filtros",
+  "ops": [
+   {
+    "op": "task.listar"
+   },
+   {
+    "op": "task.listar",
+    "args": {
+     "workspace": "financas"
+    }
+   },
+   {
+    "op": "task.listar",
+    "args": {
+     "status": "todo"
+    }
+   },
+   {
+    "op": "task.listar",
+    "args": {
+     "status": "done"
+    }
+   },
+   {
+    "op": "task.listar",
+    "args": {
+     "dueBefore": "2026-12-02"
+    }
+   },
+   {
+    "op": "task.listar",
+    "args": {
+     "dueBefore": "2026-12-09",
+     "status": "todo",
+     "workspace": "produtos"
+    }
+   },
+   {
+    "op": "task.listar",
+    "args": {
+     "workspace": "nenhum"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "task/listar-ordem-com-order",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Primeiro pela ordem",
+     "workspace": "pessoal",
+     "order": -1
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Depois",
+     "workspace": "pessoal",
+     "order": 5
+    }
+   },
+   {
+    "op": "task.listar"
+   }
+  ]
+ },
+ {
+  "nome": "evento/criar-e-listar",
+  "ops": [
+   {
+    "op": "evento.criar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "campo": "status",
+     "valorAntigo": "todo",
+     "valorNovo": "done",
+     "origem": "mcp"
+    }
+   },
+   {
+    "op": "evento.criar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "campo": "criada",
+     "valorNovo": "Título"
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "evento/task-inexistente",
+  "ops": [
+   {
+    "op": "evento.criar",
+    "args": {
+     "taskId": "cnaoexiste000000000000000",
+     "campo": "x"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "task/criar-e-evento-como-createTask",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Via createTask",
+     "workspace": "comercial"
+    }
+   },
+   {
+    "op": "evento.criar",
+    "args": {
+     "taskId": "$0.id",
+     "campo": "criada",
+     "valorNovo": "Via createTask",
+     "origem": "ui"
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "$0.id"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "update/status-done-completedAt",
+  "ops": [
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "cmx3cbynj0007mkiohrvk2x8l",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-11-30T15:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "task.buscar",
+    "args": {
+     "id": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "update/varios-campos-e-nulls",
+  "ops": [
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "cmx3cbynj0007mkiohrvk2x8l",
+     "data": {
+      "title": "Novo título",
+      "description": null,
+      "plannedFor": "2026-12-15",
+      "priority": null,
+      "order": 7,
+      "estimateMin": null,
+      "goalId": null,
+      "parentId": "cmx3cbynn000bmkioypxwkr4p"
+     }
+    }
+   },
+   {
+    "op": "task.listar"
+   }
+  ]
+ },
+ {
+  "nome": "update/reabrir-completedAt-null",
+  "ops": [
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f",
+     "data": {
+      "status": "todo",
+      "completedAt": null
+     }
+    }
+   }
+  ]
+ },
+ {
+  "nome": "update/vazio",
+  "ops": [
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "cmx3cbynj0007mkiohrvk2x8l",
+     "data": {}
+    }
+   }
+  ]
+ },
+ {
+  "nome": "update/inexistente",
+  "ops": [
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "cnaoexiste000000000000000",
+     "data": {
+      "title": "x"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "nome": "update/fk-invalida",
+  "ops": [
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "cmx3cbynj0007mkiohrvk2x8l",
+     "data": {
+      "dependsOnId": "cnaoexiste000000000000000"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "nome": "update/criada-e-atualizada",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Nova",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$0.id",
+     "data": {
+      "workspace": "financas",
+      "deadline": "2026-12-20",
+      "deadlineTime": "18:00"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "nome": "ocorrencia/registrar-upsert",
+  "ops": [
+   {
+    "op": "ocorrencia.registrar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "date": "2026-12-01",
+     "isDue": true
+    }
+   },
+   {
+    "op": "ocorrencia.registrar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "date": "2026-12-01",
+     "isDue": false,
+     "completed": true
+    }
+   },
+   {
+    "op": "ocorrencia.registrar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "date": "2026-12-01",
+     "isDue": true,
+     "pausado": true
+    }
+   },
+   {
+    "op": "ocorrencia.registrar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "date": "2026-12-01",
+     "isDue": true
+    }
+   },
+   {
+    "op": "ocorrencia.buscar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "date": "2026-12-01"
+    }
+   },
+   {
+    "op": "ocorrencia.buscar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "date": "2026-12-02"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "ocorrencia/listar-intervalo",
+  "ops": [
+   {
+    "op": "ocorrencia.registrar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p",
+     "date": "2026-12-03",
+     "isDue": true,
+     "completed": true
+    }
+   },
+   {
+    "op": "ocorrencia.registrar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "date": "2026-12-05",
+     "isDue": true
+    }
+   },
+   {
+    "op": "ocorrencia.registrar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "date": "2026-12-01",
+     "isDue": true,
+     "pausado": true
+    }
+   },
+   {
+    "op": "ocorrencia.registrar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p",
+     "date": "2026-12-01",
+     "isDue": false
+    }
+   },
+   {
+    "op": "ocorrencia.registrar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "date": "2026-11-30",
+     "isDue": true
+    }
+   },
+   {
+    "op": "ocorrencia.listarIntervalo",
+    "args": {
+     "taskIds": [
+      "cmx3cbynj0007mkiohrvk2x8l",
+      "cmx3cbynn000bmkioypxwkr4p"
+     ],
+     "de": "2026-12-01",
+     "ate": "2026-12-05"
+    }
+   },
+   {
+    "op": "ocorrencia.listarIntervalo",
+    "args": {
+     "taskIds": [
+      "cmx3cbynn000bmkioypxwkr4p"
+     ],
+     "de": "2026-11-01",
+     "ate": "2026-12-31"
+    }
+   },
+   {
+    "op": "ocorrencia.listarIntervalo",
+    "args": {
+     "taskIds": [],
+     "de": "2026-11-01",
+     "ate": "2026-12-31"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "ocorrencia/task-inexistente",
+  "ops": [
+   {
+    "op": "ocorrencia.registrar",
+    "args": {
+     "taskId": "cnaoexiste000000000000000",
+     "date": "2026-12-01",
+     "isDue": true
+    }
+   }
+  ]
+ },
+ {
+  "nome": "goal/listar-buscar",
+  "ops": [
+   {
+    "op": "goal.listar"
+   },
+   {
+    "op": "goal.buscar",
+    "args": {
+     "id": "cmx3cbynf0003mkios78btyb8"
+    }
+   },
+   {
+    "op": "goal.buscar",
+    "args": {
+     "id": "cnaoexiste000000000000000"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "goal/criar-e-sub",
+  "ops": [
+   {
+    "op": "goal.criar",
+    "args": {
+     "title": "Meta nova"
+    }
+   },
+   {
+    "op": "goal.criar",
+    "args": {
+     "title": "Sub",
+     "description": "d",
+     "parentGoalId": "$0.id"
+    }
+   },
+   {
+    "op": "goal.listar"
+   }
+  ]
+ },
+ {
+  "nome": "goal/criar-pai-inexistente",
+  "ops": [
+   {
+    "op": "goal.criar",
+    "args": {
+     "title": "x",
+     "parentGoalId": "cnaoexiste000000000000000"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "goal/atualizar-concluir-e-reabrir",
+  "ops": [
+   {
+    "op": "goal.atualizar",
+    "args": {
+     "id": "cmx3cbymz0001mkiow7ffe8yy",
+     "data": {
+      "status": "concluido",
+      "completedAt": "$agora"
+     }
+    }
+   },
+   {
+    "op": "goal.atualizar",
+    "args": {
+     "id": "cmx3cbymz0001mkiow7ffe8yy",
+     "data": {
+      "status": "ativo",
+      "completedAt": null,
+      "description": null,
+      "title": "T2"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "nome": "goal/atualizar-mover-e-vazio",
+  "ops": [
+   {
+    "op": "goal.atualizar",
+    "args": {
+     "id": "cmx3cbynf0003mkios78btyb8",
+     "data": {
+      "parentGoalId": null
+     }
+    }
+   },
+   {
+    "op": "goal.atualizar",
+    "args": {
+     "id": "cmx3cbynf0003mkios78btyb8",
+     "data": {}
+    }
+   },
+   {
+    "op": "goal.atualizar",
+    "args": {
+     "id": "cnaoexiste000000000000000",
+     "data": {
+      "title": "z"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "nome": "goal/atualizar-pai-inexistente",
+  "ops": [
+   {
+    "op": "goal.atualizar",
+    "args": {
+     "id": "cmx3cbynf0003mkios78btyb8",
+     "data": {
+      "parentGoalId": "cnaoexiste000000000000000"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "nome": "task/listar-com-goal-e-eventos",
+  "ops": [
+   {
+    "op": "task.listarComGoal"
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "cmx3cbynn000bmkioypxwkr4p",
+     "data": {
+      "goalId": "cmx3cbymz0001mkiow7ffe8yy"
+     }
+    }
+   },
+   {
+    "op": "task.listarComGoal"
+   },
+   {
+    "op": "evento.listarCriacao",
+    "args": {
+     "taskIds": [
+      "cmx3cbynj0007mkiohrvk2x8l",
+      "cmx3cbynn000bmkioypxwkr4p",
+      "cnaoexiste000000000000000"
+     ]
+    }
+   },
+   {
+    "op": "evento.listarCriacao",
+    "args": {
+     "taskIds": []
+    }
+   }
+  ]
+ },
+ {
+  "nome": "worklog/criar-dedup-listar",
+  "ops": [
+   {
+    "op": "worklog.criar",
+    "args": {
+     "sessionId": "00000000-0000-4000-8000-000000000003",
+     "promptId": "p1",
+     "cwd": "E:\\exemplo\\financas",
+     "workspace": "financas",
+     "summary": "resumo"
+    }
+   },
+   {
+    "op": "worklog.buscarPorPrompt",
+    "args": {
+     "promptId": "p1"
+    }
+   },
+   {
+    "op": "worklog.buscarPorPrompt",
+    "args": {
+     "promptId": "nao"
+    }
+   },
+   {
+    "op": "worklog.criar",
+    "args": {
+     "sessionId": "s",
+     "promptId": "p1",
+     "cwd": "c"
+    }
+   },
+   {
+    "op": "worklog.criar",
+    "args": {
+     "sessionId": "00000000-0000-4000-8000-000000000001",
+     "cwd": "c",
+     "summary": null,
+     "source": "backstop"
+    }
+   },
+   {
+    "op": "worklog.listar"
+   }
+  ]
+ },
+ {
+  "nome": "worklog/sessao-contar-lote-apagar",
+  "ops": [
+   {
+    "op": "worklog.primeiroDaSessao",
+    "args": {
+     "sessionId": "00000000-0000-4000-8000-000000000002"
+    }
+   },
+   {
+    "op": "worklog.primeiroDaSessao",
+    "args": {
+     "sessionId": "nada"
+    }
+   },
+   {
+    "op": "worklog.contarAntesDe",
+    "args": {
+     "corte": "2099-01-01T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "worklog.contarAntesDe",
+    "args": {
+     "corte": "2000-01-01T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "worklog.loteAntesDe",
+    "args": {
+     "corte": "2099-01-01T00:00:00.000Z",
+     "take": 1
+    }
+   },
+   {
+    "op": "worklog.apagar",
+    "args": {
+     "ids": [
+      "$4.0.id",
+      "cnaoexiste000000000000000"
+     ]
+    }
+   },
+   {
+    "op": "worklog.apagar",
+    "args": {
+     "ids": []
+    }
+   },
+   {
+    "op": "worklog.listar"
+   }
+  ]
+ },
+ {
+  "nome": "job/ciclo",
+  "ops": [
+   {
+    "op": "job.iniciar",
+    "args": {
+     "jobName": "digest",
+     "scheduledFor": "2026-11-29"
+    }
+   },
+   {
+    "op": "job.finalizar",
+    "args": {
+     "id": "$0.id",
+     "status": "ok",
+     "detail": "feito chave-ABC"
+    }
+   },
+   {
+    "op": "job.iniciar",
+    "args": {
+     "jobName": "digest",
+     "scheduledFor": "2026-11-30"
+    }
+   },
+   {
+    "op": "job.buscar",
+    "args": {
+     "jobName": "digest",
+     "scheduledFor": "2026-11-29"
+    }
+   },
+   {
+    "op": "job.algumOk",
+    "args": {
+     "jobName": "digest",
+     "scheduledFor": "2026-11-29"
+    }
+   },
+   {
+    "op": "job.algumOk",
+    "args": {
+     "jobName": "digest",
+     "scheduledFor": "2026-11-30"
+    }
+   },
+   {
+    "op": "job.primeiroOk",
+    "args": {
+     "jobName": "digest",
+     "scheduledFor": "2026-11-29"
+    }
+   },
+   {
+    "op": "job.okAnteriorDigest",
+    "args": {
+     "hoje": "2026-11-30"
+    }
+   },
+   {
+    "op": "job.okAnteriorDigest",
+    "args": {
+     "hoje": "2026-11-29"
+    }
+   },
+   {
+    "op": "job.okComDetalhe",
+    "args": {
+     "jobName": "digest",
+     "trecho": "chave-abc"
+    }
+   },
+   {
+    "op": "job.okComDetalhe",
+    "args": {
+     "jobName": "digest",
+     "trecho": "chave_ABC"
+    }
+   },
+   {
+    "op": "job.okComDetalhe",
+    "args": {
+     "jobName": "digest",
+     "trecho": "zzz"
+    }
+   },
+   {
+    "op": "job.finalizar",
+    "args": {
+     "id": "cnaoexiste000000000000000",
+     "status": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "job/alertas",
+  "ops": [
+   {
+    "op": "job.alertas"
+   },
+   {
+    "op": "job.iniciar",
+    "args": {
+     "jobName": "backstop",
+     "scheduledFor": "2026-11-30"
+    }
+   },
+   {
+    "op": "job.iniciar",
+    "args": {
+     "jobName": "digest",
+     "scheduledFor": "2026-11-30"
+    }
+   },
+   {
+    "op": "job.iniciar",
+    "args": {
+     "jobName": "backstop",
+     "scheduledFor": "2026-11-30"
+    }
+   },
+   {
+    "op": "job.finalizar",
+    "args": {
+     "id": "$3.id",
+     "status": "ok"
+    }
+   },
+   {
+    "op": "job.iniciar",
+    "args": {
+     "jobName": "verificacao",
+     "scheduledFor": "2026-11-30"
+    }
+   },
+   {
+    "op": "job.finalizar",
+    "args": {
+     "id": "$5.id",
+     "status": "error",
+     "detail": "falhou"
+    }
+   },
+   {
+    "op": "job.alertas"
+   }
+  ]
+ },
+ {
+  "nome": "ics/vazio-definir-gravar",
+  "ops": [
+   {
+    "op": "ics.buscar"
+   },
+   {
+    "op": "ics.gravarEventos",
+    "args": {
+     "eventosJson": "[]"
+    }
+   },
+   {
+    "op": "ics.definirUrl",
+    "args": {
+     "url": "https://exemplo.invalid/a.ics"
+    }
+   },
+   {
+    "op": "ics.buscar"
+   },
+   {
+    "op": "ics.gravarEventos",
+    "args": {
+     "eventosJson": "[{\"t\":1}]"
+    }
+   },
+   {
+    "op": "ics.buscar"
+   },
+   {
+    "op": "ics.definirUrl",
+    "args": {
+     "url": "https://exemplo.invalid/b.ics"
+    }
+   },
+   {
+    "op": "ics.buscar"
+   }
+  ]
+ },
+ {
+  "nome": "sug/listar-filtros-e-include",
+  "ops": [
+   {
+    "op": "sug.listar"
+   },
+   {
+    "op": "sug.listar",
+    "args": {
+     "status": "pending"
+    }
+   },
+   {
+    "op": "sug.listar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   },
+   {
+    "op": "sug.listar",
+    "args": {
+     "status": "accepted"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "sug/pending-obsoleta-some",
+  "ops": [
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "cmx3cbynj0007mkiohrvk2x8l",
+     "data": {
+      "title": "mudou"
+     }
+    }
+   },
+   {
+    "op": "sug.listar",
+    "args": {
+     "status": "pending"
+    }
+   },
+   {
+    "op": "sug.listar",
+    "args": {}
+   }
+  ]
+ },
+ {
+  "nome": "sug/criar-e-buscar",
+  "ops": [
+   {
+    "op": "sug.criar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p",
+     "kind": "priority",
+     "value": "alta",
+     "rationale": "r",
+     "batchId": "b1"
+    }
+   },
+   {
+    "op": "sug.criar",
+    "args": {
+     "kind": "newGoal",
+     "value": "{\"title\":\"g\"}",
+     "rationale": "r2"
+    }
+   },
+   {
+    "op": "sug.buscarComTask",
+    "args": {
+     "id": "$0.id"
+    }
+   },
+   {
+    "op": "sug.buscarComTask",
+    "args": {
+     "id": "$1.id"
+    }
+   },
+   {
+    "op": "sug.buscarComTask",
+    "args": {
+     "id": "cnaoexiste000000000000000"
+    }
+   },
+   {
+    "op": "sug.listar",
+    "args": {
+     "status": "pending"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "sug/criar-task-inexistente",
+  "ops": [
+   {
+    "op": "sug.criar",
+    "args": {
+     "taskId": "cnaoexiste000000000000000",
+     "kind": "deadline",
+     "value": "2026-12-01",
+     "rationale": "r"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "sug/decidir",
+  "ops": [
+   {
+    "op": "sug.decidir",
+    "args": {
+     "id": "cmx3cbyov0018mkiof17tllpa",
+     "status": "accepted"
+    }
+   },
+   {
+    "op": "sug.decidir",
+    "args": {
+     "id": "cmx3cbyox0019mkiol2z4l9uj",
+     "status": "accepted",
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "sug.decidir",
+    "args": {
+     "id": "cnaoexiste000000000000000",
+     "status": "rejected"
+    }
+   },
+   {
+    "op": "sug.pendentesDasTasks",
+    "args": {
+     "taskIds": [
+      "cmx3cbynj0007mkiohrvk2x8l",
+      "cmx3cbynn000bmkioypxwkr4p"
+     ]
+    }
+   },
+   {
+    "op": "sug.listarDaTask",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "sug/pendentes-e-da-task",
+  "ops": [
+   {
+    "op": "sug.pendentesDasTasks",
+    "args": {
+     "taskIds": [
+      "cmx3cbynj0007mkiohrvk2x8l",
+      "cmx3cbynn000bmkioypxwkr4p",
+      "cnaoexiste000000000000000"
+     ]
+    }
+   },
+   {
+    "op": "sug.pendentesDasTasks",
+    "args": {
+     "taskIds": []
+    }
+   },
+   {
+    "op": "sug.listarDaTask",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   },
+   {
+    "op": "sug.listarDaTask",
+    "args": {
+     "taskId": "cnaoexiste000000000000000"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "sessao/ciclo",
+  "ops": [
+   {
+    "op": "sessao.criar",
+    "args": {
+     "claudeSessionId": "00000000-0000-4000-8000-0000000000a1",
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "tituloJanela": "Janela 1",
+     "cwd": "E:\\exemplo"
+    }
+   },
+   {
+    "op": "sessao.criar",
+    "args": {
+     "claudeSessionId": "00000000-0000-4000-8000-0000000000a2",
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "tituloJanela": "Janela 2",
+     "cwd": "E:\\exemplo",
+     "spawnPid": 1234,
+     "bootAt": "2026-11-30T08:00:00.000Z"
+    }
+   },
+   {
+    "op": "sessao.gravarPid",
+    "args": {
+     "claudeSessionId": "00000000-0000-4000-8000-0000000000a1",
+     "spawnPid": 42,
+     "bootAt": "2026-11-30T09:00:00.000Z"
+    }
+   },
+   {
+    "op": "sessao.abertasDaTask",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   },
+   {
+    "op": "sessao.encerrar",
+    "args": {
+     "claudeSessionId": "00000000-0000-4000-8000-0000000000a2",
+     "quando": "2026-11-30T10:00:00.000Z"
+    }
+   },
+   {
+    "op": "sessao.abertasDaTask",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   },
+   {
+    "op": "sessao.listar"
+   },
+   {
+    "op": "sessao.buscarPorClaudeId",
+    "args": {
+     "claudeSessionId": "00000000-0000-4000-8000-0000000000a1"
+    }
+   },
+   {
+    "op": "sessao.buscarPorClaudeId",
+    "args": {
+     "claudeSessionId": "nada"
+    }
+   },
+   {
+    "op": "sessao.idsDaTask",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "sessao/erros",
+  "ops": [
+   {
+    "op": "sessao.criar",
+    "args": {
+     "claudeSessionId": "00000000-0000-4000-8000-0000000000a1",
+     "taskId": null,
+     "tituloJanela": "J",
+     "cwd": "c"
+    }
+   },
+   {
+    "op": "sessao.criar",
+    "args": {
+     "claudeSessionId": "00000000-0000-4000-8000-0000000000a1",
+     "taskId": null,
+     "tituloJanela": "J",
+     "cwd": "c"
+    }
+   },
+   {
+    "op": "sessao.criar",
+    "args": {
+     "claudeSessionId": "00000000-0000-4000-8000-0000000000a2",
+     "taskId": "cnaoexiste000000000000000",
+     "tituloJanela": "J",
+     "cwd": "c"
+    }
+   },
+   {
+    "op": "sessao.encerrar",
+    "args": {
+     "claudeSessionId": "nada",
+     "quando": "2026-11-30T10:00:00.000Z"
+    }
+   },
+   {
+    "op": "sessao.gravarPid",
+    "args": {
+     "claudeSessionId": "nada",
+     "spawnPid": 1,
+     "bootAt": "2026-11-30T10:00:00.000Z"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "email/propor-idempotente-listar",
+  "ops": [
+   {
+    "op": "email.propor",
+    "args": {
+     "account": "trabalho",
+     "messageId": "m1",
+     "remetente": "a@exemplo.invalid",
+     "assunto": "A",
+     "recebidoEm": "2026-11-20T10:00:00.000Z",
+     "classificacao": "responder",
+     "resumo": "r1"
+    }
+   },
+   {
+    "op": "email.propor",
+    "args": {
+     "account": "pessoal",
+     "messageId": "m2",
+     "remetente": "b@exemplo.invalid",
+     "assunto": "B",
+     "recebidoEm": "2026-11-29T10:00:00.000Z",
+     "classificacao": "ignorar",
+     "resumo": "r2",
+     "rascunhoId": "d1"
+    }
+   },
+   {
+    "op": "email.propor",
+    "args": {
+     "account": "trabalho",
+     "messageId": "m1",
+     "remetente": "outro",
+     "assunto": "outro",
+     "recebidoEm": "2026-11-21T10:00:00.000Z",
+     "classificacao": "ignorar",
+     "resumo": "outro"
+    }
+   },
+   {
+    "op": "email.listar"
+   },
+   {
+    "op": "email.listar",
+    "args": {
+     "somenteIds": true
+    }
+   },
+   {
+    "op": "email.listar",
+    "args": {
+     "recebidoDesde": "2026-11-25T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "email.marcarRevisado",
+    "args": {
+     "id": "$0.id"
+    }
+   },
+   {
+    "op": "email.listar",
+    "args": {
+     "status": "pendente"
+    }
+   },
+   {
+    "op": "email.buscar",
+    "args": {
+     "id": "$0.id"
+    }
+   },
+   {
+    "op": "email.buscar",
+    "args": {
+     "id": "cnaoexiste000000000000000"
+    }
+   },
+   {
+    "op": "email.marcarRevisado",
+    "args": {
+     "id": "cnaoexiste000000000000000"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "timer/iniciar-reabrir-fechar",
+  "ops": [
+   {
+    "op": "timer.iniciar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   },
+   {
+    "op": "timer.iniciar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   },
+   {
+    "op": "timer.fecharDaTask",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p",
+     "reason": "executada"
+    }
+   },
+   {
+    "op": "timer.fecharDaTask",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "reason": "executada"
+    }
+   },
+   {
+    "op": "timer.fecharDaTask",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "reason": "executada"
+    }
+   },
+   {
+    "op": "caso.entradas",
+    "args": {
+     "taskIds": [
+      "cmx3cbynj0007mkiohrvk2x8l"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "nome": "timer/troca-de-task-e-marco",
+  "ops": [
+   {
+    "op": "timer.iniciar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   },
+   {
+    "op": "timer.iniciar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "timer.fecharQualquer",
+    "args": {
+     "reason": "adiada"
+    }
+   },
+   {
+    "op": "timer.fecharQualquer",
+    "args": {
+     "reason": "adiada"
+    }
+   },
+   {
+    "op": "caso.entradas",
+    "args": {
+     "taskIds": [
+      "cmx3cbynj0007mkiohrvk2x8l",
+      "cmx3cbynn000bmkioypxwkr4p"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "nome": "timer/marco-so-na-primeira-do-caso",
+  "ops": [
+   {
+    "op": "timer.iniciar",
+    "args": {
+     "taskId": "cmx3cbynr000fmkiop3m36w9c"
+    }
+   },
+   {
+    "op": "timer.iniciar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "timer.iniciar",
+    "args": {
+     "taskId": "cmx3cbynr000fmkiop3m36w9c"
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "cmx3cbynr000fmkiop3m36w9c"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "timer/corte-6h-e-soma",
+  "ops": [
+   {
+    "op": "timer.semear",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "startedAt": "2026-11-01T10:00:00.000Z"
+    }
+   },
+   {
+    "op": "timer.semear",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p",
+     "startedAt": "2026-11-01T12:00:00.000Z",
+     "endedAt": "2026-11-01T13:00:00.000Z",
+     "endReason": "executada"
+    }
+   },
+   {
+    "op": "timer.semear",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "startedAt": "2026-10-01T08:00:00.000Z",
+     "endedAt": "2026-10-01T08:30:00.000Z",
+     "endReason": "adiada"
+    }
+   },
+   {
+    "op": "timer.cortar",
+    "args": {
+     "agora": "$agora"
+    }
+   },
+   {
+    "op": "timer.cortar",
+    "args": {
+     "agora": "$agora"
+    }
+   },
+   {
+    "op": "timer.somar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   },
+   {
+    "op": "timer.somar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "timer.somar",
+    "args": {
+     "taskId": "cmx3cbynu000jmkiocuync8jw"
+    }
+   },
+   {
+    "op": "caso.entradas",
+    "args": {
+     "taskIds": [
+      "cmx3cbynn000bmkioypxwkr4p",
+      "cmx3cbynj0007mkiohrvk2x8l"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "nome": "timer/corte-no-limite",
+  "ops": [
+   {
+    "op": "timer.semear",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "startedAt": "2026-11-01T10:00:00.000Z"
+    }
+   },
+   {
+    "op": "timer.cortar",
+    "args": {
+     "agora": "2026-11-01T16:00:00.000Z"
+    }
+   },
+   {
+    "op": "timer.cortar",
+    "args": {
+     "agora": "2026-11-01T16:00:00.001Z"
+    }
+   },
+   {
+    "op": "caso.entradas",
+    "args": {
+     "taskIds": [
+      "cmx3cbynj0007mkiohrvk2x8l"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "nome": "timer/iniciar-corta-vencida-antes",
+  "ops": [
+   {
+    "op": "timer.semear",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "startedAt": "2026-11-01T10:00:00.000Z"
+    }
+   },
+   {
+    "op": "timer.iniciar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "caso.entradas",
+    "args": {
+     "taskIds": [
+      "cmx3cbynj0007mkiohrvk2x8l",
+      "cmx3cbynn000bmkioypxwkr4p"
+     ]
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "timer/inexistente",
+  "ops": [
+   {
+    "op": "timer.iniciar",
+    "args": {
+     "taskId": "cnaoexiste000000000000000"
+    }
+   },
+   {
+    "op": "timer.fecharDaTask",
+    "args": {
+     "taskId": "cnaoexiste000000000000000",
+     "reason": "executada"
+    }
+   },
+   {
+    "op": "timer.fecharQualquer",
+    "args": {
+     "reason": "executada"
+    }
+   },
+   {
+    "op": "timer.somar",
+    "args": {
+     "taskId": "cnaoexiste000000000000000"
+    }
+   },
+   {
+    "op": "timer.semear",
+    "args": {
+     "taskId": "cnaoexiste000000000000000",
+     "startedAt": "2026-11-01T10:00:00.000Z"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "caso/raiz-tarefas-consultas",
+  "ops": [
+   {
+    "op": "caso.raiz",
+    "args": {
+     "taskId": "cmx3cbynr000fmkiop3m36w9c"
+    }
+   },
+   {
+    "op": "caso.raiz",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "caso.raiz",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   },
+   {
+    "op": "caso.raiz",
+    "args": {
+     "taskId": "cmx3cbynu000jmkiocuync8jw"
+    }
+   },
+   {
+    "op": "caso.raiz",
+    "args": {
+     "taskId": "cnaoexiste000000000000000"
+    }
+   },
+   {
+    "op": "caso.tarefas",
+    "args": {
+     "raizId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "caso.tarefas",
+    "args": {
+     "raizId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   },
+   {
+    "op": "caso.tarefas",
+    "args": {
+     "raizId": "cnaoexiste000000000000000"
+    }
+   },
+   {
+    "op": "caso.candidatas"
+   },
+   {
+    "op": "caso.contarFilhos",
+    "args": {
+     "id": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "caso.contarFilhos",
+    "args": {
+     "id": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   },
+   {
+    "op": "caso.entradas",
+    "args": {
+     "taskIds": []
+    }
+   }
+  ]
+ },
+ {
+  "nome": "caso/arvore-profunda-e-ordem",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Neta fictícia",
+     "workspace": "pessoal",
+     "parentId": "cmx3cbynr000fmkiop3m36w9c"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Segunda filha fictícia",
+     "workspace": "pessoal",
+     "parentId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Bisneta fictícia",
+     "workspace": "pessoal",
+     "parentId": "$0.id"
+    }
+   },
+   {
+    "op": "caso.raiz",
+    "args": {
+     "taskId": "$2.id"
+    }
+   },
+   {
+    "op": "caso.tarefas",
+    "args": {
+     "raizId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "caso.tarefas",
+    "args": {
+     "raizId": "cmx3cbynr000fmkiop3m36w9c"
+    }
+   },
+   {
+    "op": "timer.iniciar",
+    "args": {
+     "taskId": "$2.id"
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "caso/ciclo-em-parentId",
+  "ops": [
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "cmx3cbynn000bmkioypxwkr4p",
+     "data": {
+      "parentId": "cmx3cbynr000fmkiop3m36w9c"
+     }
+    }
+   },
+   {
+    "op": "caso.raiz",
+    "args": {
+     "taskId": "cmx3cbynr000fmkiop3m36w9c"
+    }
+   },
+   {
+    "op": "caso.raiz",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "caso.tarefas",
+    "args": {
+     "raizId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "timer.iniciar",
+    "args": {
+     "taskId": "cmx3cbynr000fmkiop3m36w9c"
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "cmx3cbynr000fmkiop3m36w9c"
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "caso/registrar-marco-idempotente",
+  "ops": [
+   {
+    "op": "caso.registrarMarco",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "marco": "entregou",
+     "quando": "2026-11-20T15:30:00.000Z"
+    }
+   },
+   {
+    "op": "caso.registrarMarco",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "marco": "entregou",
+     "quando": "2026-11-21T15:30:00.000Z"
+    }
+   },
+   {
+    "op": "caso.registrarMarco",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "marco": "comecou",
+     "quando": "2026-11-19T09:00:00.000Z"
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l"
+    }
+   },
+   {
+    "op": "caso.registrarMarco",
+    "args": {
+     "taskId": "cnaoexiste000000000000000",
+     "marco": "entregou",
+     "quando": "2026-11-20T15:30:00.000Z"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "timer/caso-com-entrada-previa-nao-ganha-marco",
+  "ops": [
+   {
+    "op": "timer.semear",
+    "args": {
+     "taskId": "cmx3cbynr000fmkiop3m36w9c",
+     "startedAt": "2026-11-02T10:00:00.000Z",
+     "endedAt": "2026-11-02T11:00:00.000Z",
+     "endReason": "executada"
+    }
+   },
+   {
+    "op": "timer.iniciar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "arq/planejar-e-simular-nao-cria-arquivo",
+  "ops": [
+   {
+    "op": "arq.temColuna"
+   },
+   {
+    "op": "arq.planejar",
+    "args": {
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "arq.planejar",
+    "args": {
+     "agora": "2026-12-31T00:00:00.000Z",
+     "dias": 60
+    }
+   },
+   {
+    "op": "arq.rodar",
+    "args": {
+     "agora": "2026-12-31T00:00:00.000Z",
+     "executar": false
+    }
+   },
+   {
+    "op": "arq.sessoes"
+   }
+  ]
+ },
+ {
+  "nome": "arq/rodar-listar-restaurar-com-contador",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Concluída com objetivo fictícia",
+     "workspace": "pessoal",
+     "goalId": "cmx3cbymz0001mkiow7ffe8yy"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$0.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-01T09:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "goal.buscar",
+    "args": {
+     "id": "cmx3cbymz0001mkiow7ffe8yy"
+    }
+   },
+   {
+    "op": "arq.rodar",
+    "args": {
+     "agora": "2026-12-31T00:00:00.000Z",
+     "executar": true
+    }
+   },
+   {
+    "op": "task.buscar",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f"
+    }
+   },
+   {
+    "op": "goal.buscar",
+    "args": {
+     "id": "cmx3cbymz0001mkiow7ffe8yy"
+    }
+   },
+   {
+    "op": "arq.listar"
+   },
+   {
+    "op": "arq.listar",
+    "args": {
+     "busca": "objetivo",
+     "limite": 1
+    }
+   },
+   {
+    "op": "arq.sessoes"
+   },
+   {
+    "op": "worklog.listar"
+   },
+   {
+    "op": "arq.restaurar",
+    "args": {
+     "id": "$0.id"
+    }
+   },
+   {
+    "op": "goal.buscar",
+    "args": {
+     "id": "cmx3cbymz0001mkiow7ffe8yy"
+    }
+   },
+   {
+    "op": "task.buscar",
+    "args": {
+     "id": "$0.id"
+    }
+   },
+   {
+    "op": "arq.restaurar",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f"
+    }
+   },
+   {
+    "op": "task.buscar",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f"
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "cmx3cbyo6000vmkiojd81bt5f"
+    }
+   },
+   {
+    "op": "arq.listar"
+   }
+  ]
+ },
+ {
+  "nome": "arq/puladas-cascata-e-ordem",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "A fictícia",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$0.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-10T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "sug.criar",
+    "args": {
+     "taskId": "$0.id",
+     "kind": "deadline",
+     "value": "2027-01-10",
+     "rationale": "r"
+    }
+   },
+   {
+    "op": "timer.semear",
+    "args": {
+     "taskId": "$0.id",
+     "startedAt": "2026-12-30T23:00:00.000Z"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "B fictícia",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$4.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-09T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "timer.semear",
+    "args": {
+     "taskId": "$4.id",
+     "startedAt": "2026-12-30T22:00:00.000Z"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "L fictícia",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$7.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-02T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "M fictícia",
+     "workspace": "pessoal",
+     "parentId": "$7.id"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$9.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-08T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "N fictícia",
+     "workspace": "pessoal",
+     "parentId": "$9.id"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "K fictícia",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$12.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-03T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "J fictícia",
+     "workspace": "pessoal",
+     "dependsOnId": "$12.id"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$14.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-07T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "H fictícia",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$16.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-04T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "I fictícia",
+     "workspace": "pessoal",
+     "parentId": "$16.id"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$18.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-06T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "E fictícia",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$20.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-05T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "F fictícia",
+     "workspace": "pessoal",
+     "dependsOnId": "$20.id"
+    }
+   },
+   {
+    "op": "arq.planejar",
+    "args": {
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "arq.rodar",
+    "args": {
+     "agora": "2026-12-31T00:00:00.000Z",
+     "executar": true,
+     "incluirWorkLog": false
+    }
+   },
+   {
+    "op": "arq.listar"
+   },
+   {
+    "op": "worklog.listar"
+   },
+   {
+    "op": "task.buscar",
+    "args": {
+     "id": "$18.id"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "arq/tarefa-direta-e-recusas",
+  "ops": [
+   {
+    "op": "arq.restaurar",
+    "args": {
+     "id": "cnaoexiste000000000000000"
+    }
+   },
+   {
+    "op": "arq.tarefa",
+    "args": {
+     "id": "cmx3cbynj0007mkiohrvk2x8l",
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "arq.tarefa",
+    "args": {
+     "id": "cnaoexiste000000000000000",
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "arq.tarefa",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f",
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "arq.tarefa",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f",
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "arq.restaurar",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f"
+    }
+   },
+   {
+    "op": "arq.restaurar",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f"
+    }
+   },
+   {
+    "op": "arq.listar"
+   }
+  ]
+ },
+ {
+  "nome": "arq/restaurar-falha-desfaz-tudo",
+  "ops": [
+   {
+    "op": "arq.tarefa",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f",
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "evento.semearComId",
+    "args": {
+     "id": "cmx3cbyo7000xmkio7wwfsozf",
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "campo": "colide",
+     "createdAt": "2026-11-01T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "arq.restaurar",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f"
+    }
+   },
+   {
+    "op": "task.buscar",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f"
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "cmx3cbyo6000vmkiojd81bt5f"
+    }
+   },
+   {
+    "op": "arq.listar"
+   }
+  ]
+ },
+ {
+  "nome": "arq/vinculos-limpos-e-historico-completo",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Pai fictício",
+     "workspace": "pessoal",
+     "goalId": "cmx3cbymz0001mkiow7ffe8yy"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$0.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-01T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Filha fictícia",
+     "workspace": "pessoal",
+     "parentId": "$0.id",
+     "dependsOnId": "cmx3cbynn000bmkioypxwkr4p"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$2.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-02T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "timer.semear",
+    "args": {
+     "taskId": "$2.id",
+     "startedAt": "2026-12-01T10:00:00.000Z",
+     "endedAt": "2026-12-01T11:00:00.000Z",
+     "endReason": "executada"
+    }
+   },
+   {
+    "op": "sug.criar",
+    "args": {
+     "taskId": "$2.id",
+     "kind": "deadline",
+     "value": "2027-01-10",
+     "rationale": "r"
+    }
+   },
+   {
+    "op": "sug.decidir",
+    "args": {
+     "id": "$5.id",
+     "status": "rejected"
+    }
+   },
+   {
+    "op": "ocorrencia.registrar",
+    "args": {
+     "taskId": "$2.id",
+     "date": "2026-12-02",
+     "isDue": true,
+     "completed": true
+    }
+   },
+   {
+    "op": "sessao.criar",
+    "args": {
+     "claudeSessionId": "sessao-ficticia-1",
+     "taskId": "$2.id",
+     "tituloJanela": "janela",
+     "cwd": "c:/ficticio"
+    }
+   },
+   {
+    "op": "arq.tarefa",
+    "args": {
+     "id": "$2.id",
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "arq.tarefa",
+    "args": {
+     "id": "$0.id",
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "goal.buscar",
+    "args": {
+     "id": "cmx3cbymz0001mkiow7ffe8yy"
+    }
+   },
+   {
+    "op": "sessao.buscarPorClaudeId",
+    "args": {
+     "claudeSessionId": "sessao-ficticia-1"
+    }
+   },
+   {
+    "op": "arq.restaurar",
+    "args": {
+     "id": "$2.id"
+    }
+   },
+   {
+    "op": "goal.buscar",
+    "args": {
+     "id": "cmx3cbymz0001mkiow7ffe8yy"
+    }
+   },
+   {
+    "op": "task.buscar",
+    "args": {
+     "id": "$2.id"
+    }
+   },
+   {
+    "op": "sessao.buscarPorClaudeId",
+    "args": {
+     "claudeSessionId": "sessao-ficticia-1"
+    }
+   },
+   {
+    "op": "sug.listarDaTask",
+    "args": {
+     "taskId": "$2.id"
+    }
+   },
+   {
+    "op": "ocorrencia.buscar",
+    "args": {
+     "taskId": "$2.id",
+     "date": "2026-12-02"
+    }
+   },
+   {
+    "op": "caso.entradas",
+    "args": {
+     "taskIds": [
+      "$2.id"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "nome": "arq/worklogs-por-corte",
+  "ops": [
+   {
+    "op": "worklog.semear",
+    "args": {
+     "sessionId": "sessao-a",
+     "cwd": "c:/ficticio",
+     "createdAt": "2026-12-01T00:00:00.000Z",
+     "summary": "texto com \"aspas\" e acentuação"
+    }
+   },
+   {
+    "op": "worklog.semear",
+    "args": {
+     "sessionId": "sessao-b",
+     "cwd": "c:/ficticio",
+     "createdAt": "2026-12-30T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "arq.sessoes"
+   },
+   {
+    "op": "arq.worklogs",
+    "args": {
+     "corte": "2026-12-24T00:00:00.000Z",
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "arq.worklogs",
+    "args": {
+     "corte": "2026-12-24T00:00:00.000Z",
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "worklog.listar"
+   },
+   {
+    "op": "arq.sessoes"
+   }
+  ]
+ },
+ {
+  "nome": "arq/contador-com-piso",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Com objetivo G2 fictícia",
+     "workspace": "pessoal",
+     "goalId": "cmx3cbynf0003mkios78btyb8"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$0.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-01T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "arq.tarefa",
+    "args": {
+     "id": "$0.id",
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "goal.buscar",
+    "args": {
+     "id": "cmx3cbynf0003mkios78btyb8"
+    }
+   },
+   {
+    "op": "goal.semearContador",
+    "args": {
+     "id": "cmx3cbynf0003mkios78btyb8",
+     "valor": 0
+    }
+   },
+   {
+    "op": "arq.restaurar",
+    "args": {
+     "id": "$0.id"
+    }
+   },
+   {
+    "op": "goal.buscar",
+    "args": {
+     "id": "cmx3cbynf0003mkios78btyb8"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "arq/duas-puladas-por-causa",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "S1 fictícia",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$0.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-05T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "sug.criar",
+    "args": {
+     "taskId": "$0.id",
+     "kind": "deadline",
+     "value": "2027-01-10",
+     "rationale": "r"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "S2 fictícia",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$3.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-02T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "sug.criar",
+    "args": {
+     "taskId": "$3.id",
+     "kind": "deadline",
+     "value": "2027-01-11",
+     "rationale": "r"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "R1 fictícia",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$6.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-04T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "timer.semear",
+    "args": {
+     "taskId": "$6.id",
+     "startedAt": "2026-12-30T23:00:00.000Z"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "R2 fictícia",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$9.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-03T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "timer.semear",
+    "args": {
+     "taskId": "$9.id",
+     "startedAt": "2026-12-30T22:00:00.000Z"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "P1 fictícia",
+     "workspace": "pessoal"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$12.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-06T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Aberta 1 fictícia",
+     "workspace": "pessoal",
+     "parentId": "$12.id"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Aberta 2 fictícia",
+     "workspace": "pessoal",
+     "parentId": "$12.id"
+    }
+   },
+   {
+    "op": "arq.planejar",
+    "args": {
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "arq/payload-texto-dificil",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Título com \"aspas\", barra \\ e emoji ✓",
+     "workspace": "pessoal",
+     "description": "linha 1\nlinha 2\tcom tab, \"aspas\", barra \\ e controle \u0001 fim",
+     "sourcePath": "C:\\ficticio\\pasta com espaço\\nota.md",
+     "estimateMin": 45,
+     "order": 7,
+     "priority": "alta",
+     "plannedFor": "2026-12-01",
+     "plannedTime": "09:30",
+     "deadline": "2026-12-02",
+     "deadlineTime": "18:00",
+     "startDate": "2026-11-01",
+     "repeatDays": "1,3,5",
+     "everyX": 2,
+     "sourceSessionId": "sessao-ficticia-x",
+     "googleEventId": "evento-ficticio-y"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$0.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-01T12:34:56.789Z"
+     }
+    }
+   },
+   {
+    "op": "evento.criar",
+    "args": {
+     "taskId": "$0.id",
+     "campo": "title",
+     "valorAntigo": "antes \"x\"",
+     "valorNovo": "depois \\ y\n"
+    }
+   },
+   {
+    "op": "arq.tarefa",
+    "args": {
+     "id": "$0.id",
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "arq.listar",
+    "args": {
+     "busca": "aspas"
+    }
+   },
+   {
+    "op": "arq.restaurar",
+    "args": {
+     "id": "$0.id"
+    }
+   },
+   {
+    "op": "task.buscar",
+    "args": {
+     "id": "$0.id"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "arq/payload-texto-dificil-guardado",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Título com \"aspas\", barra \\ e emoji ✓",
+     "workspace": "pessoal",
+     "description": "linha 1\nlinha 2\tcom tab, \"aspas\", barra \\ e controle \u0001 fim",
+     "sourcePath": "C:\\ficticio\\pasta com espaço\\nota.md",
+     "estimateMin": 45,
+     "order": 7,
+     "priority": "alta",
+     "plannedFor": "2026-12-01",
+     "plannedTime": "09:30",
+     "deadline": "2026-12-02",
+     "deadlineTime": "18:00",
+     "startDate": "2026-11-01",
+     "repeatDays": "1,3,5",
+     "everyX": 2,
+     "sourceSessionId": "sessao-ficticia-x",
+     "googleEventId": "evento-ficticio-y"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$0.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-01T12:34:56.789Z"
+     }
+    }
+   },
+   {
+    "op": "evento.criar",
+    "args": {
+     "taskId": "$0.id",
+     "campo": "title",
+     "valorAntigo": "antes \"x\"",
+     "valorNovo": "depois \\ y\n"
+    }
+   },
+   {
+    "op": "arq.tarefa",
+    "args": {
+     "id": "$0.id",
+     "agora": "2026-12-31T00:00:00.000Z"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "c5/busca-estagnadas-vigias",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Aguardando fictícia",
+     "workspace": "pessoal",
+     "status": "waiting"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Aguardando recorrente fictícia",
+     "workspace": "pessoal",
+     "status": "waiting",
+     "frequency": "weekly"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Prazo aberto fictício",
+     "workspace": "trabalho",
+     "deadline": "2027-01-05",
+     "deadlineTime": "18:00",
+     "description": "fatal fictício"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Prazo concluído fictício",
+     "workspace": "trabalho",
+     "deadline": "2027-01-06"
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "$3.id",
+     "data": {
+      "status": "done",
+      "completedAt": "2026-12-01T00:00:00.000Z"
+     }
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Recorrente ativa fictícia",
+     "workspace": "pessoal",
+     "frequency": "daily"
+    }
+   },
+   {
+    "op": "evento.semearComId",
+    "args": {
+     "id": "cevento0000000000000000a1",
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "campo": "title",
+     "createdAt": "2026-10-01T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "evento.semearComId",
+    "args": {
+     "id": "cevento0000000000000000a2",
+     "taskId": "cmx3cbynj0007mkiohrvk2x8l",
+     "campo": "status",
+     "createdAt": "2026-10-05T00:00:00.000Z"
+    }
+   },
+   {
+    "op": "task.todasPorAtualizacao"
+   },
+   {
+    "op": "task.estagnadas"
+   },
+   {
+    "op": "task.waitingSemData"
+   },
+   {
+    "op": "task.abertasComPrazo"
+   }
+  ]
+ },
+ {
+  "nome": "c5/mcp-remoto-filtros",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Comercial fictícia",
+     "workspace": "comercial",
+     "plannedFor": "2026-12-10"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Com objetivo fictícia",
+     "workspace": "pessoal",
+     "goalId": "cmx3cbymz0001mkiow7ffe8yy",
+     "plannedFor": "2026-12-20"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Objetivo em outro espaço fictícia",
+     "workspace": "comercial",
+     "goalId": "cmx3cbymz0001mkiow7ffe8yy"
+    }
+   },
+   {
+    "op": "remoto.leves",
+    "args": {
+     "permitidos": [
+      "financas",
+      "produtos"
+     ]
+    }
+   },
+   {
+    "op": "remoto.leves",
+    "args": {
+     "permitidos": [
+      "pessoal"
+     ],
+     "workspace": "financas"
+    }
+   },
+   {
+    "op": "remoto.leves",
+    "args": {
+     "permitidos": [
+      "financas",
+      "produtos"
+     ],
+     "workspace": ""
+    }
+   },
+   {
+    "op": "remoto.leves",
+    "args": {
+     "permitidos": [
+      "musica",
+      "financas"
+     ],
+     "status": "done"
+    }
+   },
+   {
+    "op": "remoto.leves",
+    "args": {
+     "permitidos": [
+      "financas",
+      "produtos",
+      "pessoal",
+      "comercial"
+     ],
+     "dueBefore": "2026-12-09"
+    }
+   },
+   {
+    "op": "remoto.leves",
+    "args": {
+     "permitidos": []
+    }
+   },
+   {
+    "op": "remoto.completas",
+    "args": {
+     "ids": [
+      "cmx3cbynn000bmkioypxwkr4p",
+      "cmx3cbynj0007mkiohrvk2x8l",
+      "$1.id",
+      "cnaoexiste000000000000000"
+     ]
+    }
+   },
+   {
+    "op": "remoto.completas",
+    "args": {
+     "ids": []
+    }
+   },
+   {
+    "op": "remoto.verTarefa",
+    "args": {
+     "id": "cmx3cbynj0007mkiohrvk2x8l",
+     "permitidos": [
+      "financas",
+      "produtos"
+     ]
+    }
+   },
+   {
+    "op": "remoto.verTarefa",
+    "args": {
+     "id": "cmx3cbynj0007mkiohrvk2x8l",
+     "permitidos": [
+      "produtos"
+     ]
+    }
+   },
+   {
+    "op": "remoto.verTarefa",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f",
+     "permitidos": [
+      "musica"
+     ]
+    }
+   },
+   {
+    "op": "remoto.verTarefa",
+    "args": {
+     "id": "cmx3cbynj0007mkiohrvk2x8l",
+     "permitidos": []
+    }
+   },
+   {
+    "op": "remoto.verTarefa",
+    "args": {
+     "id": "cnaoexiste000000000000000",
+     "permitidos": [
+      "financas"
+     ]
+    }
+   },
+   {
+    "op": "goal.listar"
+   },
+   {
+    "op": "remoto.tasksDeObjetivos",
+    "args": {
+     "permitidos": [
+      "financas",
+      "pessoal"
+     ]
+    }
+   },
+   {
+    "op": "remoto.tasksDeObjetivos",
+    "args": {
+     "permitidos": []
+    }
+   }
+  ]
+ },
+ {
+  "nome": "c5d/breakdown-atomico",
+  "ops": [
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Alvo do breakdown fictícia",
+     "workspace": "comercial"
+    }
+   },
+   {
+    "op": "sug.criar",
+    "args": {
+     "taskId": "$0.id",
+     "kind": "breakdown",
+     "value": "[\"Primeira\",\"Segunda\"]",
+     "rationale": "fictícia"
+    }
+   },
+   {
+    "op": "sug.aceitarBreakdown",
+    "args": {
+     "id": "$1.id",
+     "titulos": [
+      "  Primeira fictícia  ",
+      "Segunda fictícia"
+     ]
+    }
+   },
+   {
+    "op": "evento.listar",
+    "args": {
+     "taskId": "$2.1.id"
+    }
+   },
+   {
+    "op": "sug.buscarComTask",
+    "args": {
+     "id": "$1.id"
+    }
+   },
+   {
+    "op": "sug.criar",
+    "args": {
+     "taskId": "$0.id",
+     "kind": "breakdown",
+     "value": "[\"Terceira\",\"  \",\"Quarta\"]",
+     "rationale": "fictícia"
+    }
+   },
+   {
+    "op": "sug.aceitarBreakdown",
+    "args": {
+     "id": "$5.id",
+     "titulos": [
+      "Terceira fictícia",
+      "   ",
+      "Quarta fictícia"
+     ]
+    }
+   },
+   {
+    "op": "sug.buscarComTask",
+    "args": {
+     "id": "$5.id"
+    }
+   },
+   {
+    "op": "task.listar",
+    "args": {
+     "workspace": "comercial"
+    }
+   },
+   {
+    "op": "sug.aceitarBreakdown",
+    "args": {
+     "id": "cnaoexiste000000000000000",
+     "titulos": [
+      "Nunca fictícia"
+     ]
+    }
+   },
+   {
+    "op": "sug.criar",
+    "args": {
+     "taskId": "$0.id",
+     "kind": "breakdown",
+     "value": "[]",
+     "rationale": "fictícia"
+    }
+   },
+   {
+    "op": "sug.aceitarBreakdown",
+    "args": {
+     "id": "$10.id",
+     "titulos": []
+    }
+   },
+   {
+    "op": "sug.buscarComTask",
+    "args": {
+     "id": "$10.id"
+    }
+   }
+  ]
+ },
+ {
+  "nome": "c5d/calendario-diff",
+  "ops": [
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "cmx3cbynn000bmkioypxwkr4p",
+     "data": {
+      "deadline": "2026-12-15",
+      "googleEventId": "evt-ficticio-1"
+     }
+    }
+   },
+   {
+    "op": "task.atualizar",
+    "args": {
+     "id": "cmx3cbyo6000vmkiojd81bt5f",
+     "data": {
+      "deadline": "2026-12-01",
+      "googleEventId": "evt-ficticio-2"
+     }
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Sem prazo com evento fictícia",
+     "workspace": "pessoal",
+     "googleEventId": "evt-ficticio-3"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Com prazo e hora fictícia",
+     "workspace": "financas",
+     "deadline": "2026-12-20",
+     "deadlineTime": "14:00"
+    }
+   },
+   {
+    "op": "task.criar",
+    "args": {
+     "title": "Concluída sem evento fictícia",
+     "workspace": "financas",
+     "deadline": "2026-12-02",
+     "status": "done"
+    }
+   },
+   {
+    "op": "cal.paraCriar"
+   },
+   {
+    "op": "cal.comEvento"
+   },
+   {
+    "op": "cal.paraApagar"
+   }
+  ]
+ }
+]

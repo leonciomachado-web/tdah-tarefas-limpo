@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api//ics"
+
+[response]
+status = 308
+optional_headers = []
+
+[response.headers]
+location = "/api/ics"
+refresh = "0;url=/api/ics"

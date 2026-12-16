@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/metricas?x=0"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch"

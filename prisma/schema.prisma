@@ -1,0 +1,302 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  workspace   String
+  status      String    @default("todo")
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now()) @updatedAt
+  completedAt DateTime?
+
+  plannedFor   String?
+  plannedTime  String?
+  deadline     String?
+  deadlineTime String?
+  estimateMin  Int?
+  sourcePath   String?
+
+  priority        String?
+  // parentId também significa 'outra etapa do mesmo caso' (pipeline início→entrega), não só decomposição de uma tarefa — ver `lib/casos.ts` (design §5.1).
+  parentId        String?
+  parent          Task?   @relation("Subtasks", fields: [parentId], references: [id], onDelete: SetNull)
+  children        Task[]  @relation("Subtasks")
+  dependsOnId     String?
+  dependsOn       Task?   @relation("Dependencies", fields: [dependsOnId], references: [id], onDelete: SetNull)
+  blockers        Task[]  @relation("Dependencies")
+
+  sourceSessionId String?
+  googleEventId   String?
+
+  goalId String?
+  goal   Goal?   @relation(fields: [goalId], references: [id], onDelete: SetNull)
+
+  // --- Recorrência (Fase F2) ---
+  // null = tarefa comum. Com frequency != null, `status` deixa de significar
+  // "fiz isto" e passa a significar o ciclo de vida da REGRA ("todo" = ativa,
+  // "done" = arquivada) — "fiz hoje" mora só em TaskOcorrencia (ver abaixo).
+  frequency  String? // "daily" | "weekly" | "monthly" | "yearly"
+  everyX     Int? // intervalo, 1..9999
+  startDate  String? // "YYYY-MM-DD" — âncora; também define dia-do-mês/mês-do-ano
+  repeatDays String? // JSON tipo ["seg","qua"] — só quando frequency:"weekly"
+
+  suggestions   Suggestion[]
+  eventos       TaskEvento[]
+  ocorrencias   TaskOcorrencia[]
+  timeEntries   TimeEntry[]
+  sessoesClaude SessaoClaude[]
+
+  @@index([goalId])
+  @@index([status, order, createdAt])
+  @@index([workspace, status])
+  @@index([plannedFor])
+  @@index([parentId])
+  @@index([dependsOnId])
+  @@index([completedAt])
+}
+
+// Objetivo de longo prazo, hierarquico e cross-workspace (design
+// 2026-08-26, "Goal/Roadmap/Blueprint"). Independente de Task de proposito:
+// nao carrega workspace nenhum (cada Task vinculada carrega o seu proprio),
+// e parentGoalId e um relacionamento auto-referenciado igual a Task.parentId,
+// mas numa arvore separada (Goal-de-Goal, nunca misturado com decomposicao
+// de Task). Progresso NUNCA e campo salvo aqui: e sempre calculado na
+// leitura por lib/goals.ts::montarArvoreGoals, somando recursivamente as
+// Tasks vinculadas de todos os subGoals, independente do status de cada
+// subGoal.
+model Goal {
+  id           String    @id @default(cuid())
+  title        String
+  description  String?
+  status       String    @default("ativo") // "ativo" | "pausado" | "concluido" | "arquivado"
+  parentGoalId String?
+  parentGoal   Goal?     @relation("SubGoals", fields: [parentGoalId], references: [id], onDelete: SetNull)
+  subGoals     Goal[]    @relation("SubGoals")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @default(now()) @updatedAt
+  completedAt  DateTime?
+  concluidasArquivadas Int @default(0)
+  tasks        Task[]
+
+  @@index([parentGoalId])
+}
+
+// Auditoria/histórico persistente — 1 linha por campo alterado (não por
+// chamada de update: um PATCH que muda 3 campos gera 3 eventos, cada um
+// comparável e listável isoladamente). `origem` distingue quem mexeu:
+// "ui" (o usuário direto no painel), "mcp" (ferramenta MCP tipo update_task/
+// complete_task) — sugestão aceita conta como "ui" porque quem decide é o
+// the user clicando Aceitar, mesmo o valor tendo vindo de uma Suggestion.
+model TaskEvento {
+  id          String   @id @default(cuid())
+  taskId      String
+  task        Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  campo       String
+  valorAntigo String?
+  valorNovo   String?
+  origem      String   @default("ui")
+  createdAt   DateTime @default(now())
+
+  @@index([taskId])
+  @@index([createdAt])
+}
+
+model WorkLog {
+  id             String   @id @default(cuid())
+  sessionId      String
+  promptId       String?  @unique
+  cwd            String
+  workspace      String?
+  summary        String?
+  source         String   @default("stop-hook")
+  createdAt      DateTime @default(now())
+  promotedTaskId String?
+
+  @@index([sessionId])
+  @@index([createdAt])
+}
+
+model Suggestion {
+  id        String    @id @default(cuid())
+  // Nullable desde a Fase "varredura email/calendário" (kind="newTask"): uma
+  // sugestão de tarefa NOVA propõe algo que ainda não existe no app, então
+  // logicamente não tem taskId ainda. Para todo outro kind (plannedFor/
+  // deadline/dependsOn/parent/priority/order/breakdown), taskId continua
+  // sempre preenchido — a guarda fica em createSuggestion (lib/suggestions.ts),
+  // não no schema. onDelete: Cascade continua correto: quando taskId é null
+  // não há FK pra violar; quando preenchido, apagar a Task apaga a Suggestion.
+  taskId    String?
+  task      Task?     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  kind      String
+  value     String
+  rationale String
+  batchId   String?
+  status    String    @default("pending")
+  createdAt DateTime  @default(now())
+  decidedAt DateTime?
+
+  @@index([status])
+  @@index([taskId])
+}
+
+model Settings {
+  id              Int     @id @default(1)
+  workStart       String  @default("09:00")
+  workEnd         String  @default("18:00")
+  lunchMin        Int     @default(60)
+  dayStartOffsetH Int     @default(0)
+  pausedUntil     String? // "YYYY-MM-DD" — pausa de conta inteira (recorrência), não por tarefa
+
+  // Metas de consumo do dashboard de sessões do Claude Code (Fase 6, design
+  // §4.1/§7). Todas nulas por default e calibradas pelo usuário: nulo significa
+  // "sem meta definida", nunca 0 nem um default "sugerido" (design §7.3).
+  metaCusto5hUsd Float?
+  metaCusto7dUsd Float?
+  metaTokens5h   Int?
+}
+
+// Log append-only da recorrência — 1 linha por (taskId, date) em que a regra
+// pediu a tarefa (isDue:true); dias em que a regra NÃO pede não geram linha
+// (diferente do Habitica, que grava todo dia inclusive isDue:false e empurra
+// o filtro pra leitura). completed distingue "fiz"/"não fiz"; pausado marca
+// um dia coberto por Settings.pausedUntil (não conta como falha).
+model TaskOcorrencia {
+  id        String   @id @default(cuid())
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  date      String
+  isDue     Boolean
+  completed Boolean  @default(false)
+  pausado   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([taskId, date])
+  @@index([taskId])
+}
+
+// Cache do ICS de entrada — linha única (id=1), nunca modelo de domínio.
+// eventosJson é sempre substituído por inteiro a cada refetch (nunca patch
+// campo a campo) — ver lib/icsCache.ts.
+model IcsCacheExterno {
+  id          Int      @id @default(1)
+  url         String
+  fetchedAt   DateTime
+  eventosJson String
+}
+
+// Uma janela de sessão do Claude Code aberta PELO APP (app/api/abrir-claude).
+// Existe porque TimeEntry NÃO serve pra isso: a invariante "no máximo 1 entrada
+// aberta no banco inteiro" (schema.prisma:192, decisão de 05/08/2026) é
+// deliberada e correta pro tempo de trabalho do usuário, que é serial, mas as
+// JANELAS são paralelas (3-5 ao mesmo tempo é o caso que motivou esta fase).
+// Ver design 2026-08-23 §3.1. Sessão aberta à mão no terminal NÃO tem linha
+// aqui: aparece no painel só via transcript/WorkLog, e o painel diz isso.
+model SessaoClaude {
+  id              String    @id @default(cuid())
+  // UUID que o app GERA e impõe via `claude --session-id`. É o nome do
+  // arquivo <sessionId>.jsonl e o WorkLog.sessionId do hook Stop (§3.2).
+  claudeSessionId String    @unique
+  taskId          String?
+  task            Task?     @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  // Snapshot no instante do spawn, de propósito: se a tarefa for renomeada ou
+  // apagada depois, o painel ainda diz o que estava escrito naquela janela.
+  tituloJanela    String
+  cwd             String
+  spawnedAt       DateTime  @default(now())
+  // Liveness nível A (§3.3). PID do powershell.exe hospedeiro. bootAt é o
+  // instante do último boot no momento do spawn: se ele mudou, houve reboot
+  // e o PID não vale mais nada (reciclagem).
+  spawnPid        Int?
+  bootAt          DateTime?
+  encerradaEm     DateTime?
+
+  @@index([taskId])
+  @@index([spawnedAt])
+}
+
+// Timer de trabalho ativo — 1 linha por par retomar→(executada|adiada|corte).
+// N linhas por tarefa: o total é a SOMA dos intervalos (design §2.2), porque
+// uma tarefa grande leva dias com vários ciclos.
+// Invariante: no máximo UMA linha com endedAt=null no banco inteiro.
+// endReason: "executada" | "adiada" | "corte_automatico" (lib/validation.ts).
+// Corte automático = silencioso, 6h, decisão do usuário 05/08/2026 — mesmo
+// idioma do backstop do auto-log (lib/jobBackstop.ts:6, SEIS_HORAS_MS).
+model TimeEntry {
+  id        String    @id @default(cuid())
+  taskId    String
+  task      Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  startedAt DateTime  @default(now())
+  endedAt   DateTime?
+  endReason String?
+
+  @@index([taskId])
+  @@index([taskId, endedAt])
+  @@index([endedAt])
+}
+
+// Marcador de execução dos jobs agendados. Sem @@unique de propósito: rodar
+// o mesmo job 2x no mesmo dia grava 2 linhas (idempotência de EFEITO vem de
+// TaskOcorrencia/JobRun.status, não de impedir a segunda linha de existir).
+model JobRun {
+  id           String    @id @default(cuid())
+  jobName      String // "digest" | "backstop" | "verificacao" | "timer-cutoff"
+  scheduledFor String // "YYYY-MM-DD" — data LÓGICA, sempre via logicalDateForJob()
+  startedAt    DateTime
+  finishedAt   DateTime?
+  status       String // "ok" | "error" | "skipped_stale"
+  detail       String?
+
+  @@index([jobName, scheduledFor])
+}
+
+// Perfil TDAH (design 2026-08-25-perfil-tdah-design.md §3): campos curados,
+// editados pelo usuário direto (sem tela dedicada neste ciclo — endpoint
+// PATCH simples, igual Settings).
+model PerfilTdah {
+  id           Int     @id @default(1)
+  diagnosticos String?
+  gatilhos     String?
+  regulacao    String?
+}
+
+// Histórico auto-alimentado do Perfil TDAH — cada check-in ou despejo de
+// voz que produz uma leitura sobre o usuário grava 1 linha aqui. Nunca editado
+// à mão, só inserts (design §3).
+model PerfilObservacao {
+  id        String   @id @default(cuid())
+  texto     String
+  origem    String // "check-in-manha" | "check-in-noite" | "despejo-voz" | "manual"
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// Digestão de e-mail (item 3 do Perfil TDAH, design
+// 2026-09-18-digestao-email-design.md §3): 1 linha por e-mail não-lido
+// classificado pela rotina externa `digestao-email` (mailbox MCP). Nunca
+// editado à mão além do campo `status` (marcar revisado no app).
+model EmailDigestItem {
+  id            String   @id @default(cuid())
+  account       String // "trabalho" | "pessoal"
+  messageId     String // id da mensagem no Gmail, chave de idempotência
+  remetente     String
+  assunto       String
+  recebidoEm    DateTime
+  classificacao String // "responder" | "ignorar"
+  resumo        String
+  rascunhoId    String?
+  status        String   @default("pendente") // "pendente" | "revisado"
+  createdAt     DateTime @default(now())
+
+  @@unique([account, messageId])
+  @@index([status, createdAt])
+}

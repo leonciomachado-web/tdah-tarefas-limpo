@@ -1,0 +1,17 @@
+[request]
+method = "PUT"
+path = "/api/%F0%9F%91%8D%F0%9F%8F%BD%20thumbs/ics"
+body = '{"url":"ftp://exemplo.invalid/a.ics"}'
+
+[request.headers]
+Content-Type = "application/json"
+Origin = "http://127.0.0.1:3110"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+cache-control = "private, no-cache, no-store, max-age=0, must-revalidate"
+content-type = "text/html; charset=utf-8"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding"

@@ -1,0 +1,16 @@
+[request]
+method = "PUT"
+path = "/api/settings/ics"
+body = '{"url":"nao-e-uma-url"}'
+
+[request.headers]
+Content-Type = "application/json"
+Origin = "http://127.0.0.1:3110"
+
+[response]
+status = 400
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch"

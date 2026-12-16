@@ -1,0 +1,17 @@
+[request]
+method = "POST"
+path = "/api/%F0%9F%91%8D%F0%9F%8F%BD%20thumbs"
+body = '{"title":"Com todos os campos","workspace":"financas","description":"Descrição ç ã","plannedFor":"2026-12-04","plannedTime":"14:00","deadline":"2026-12-06","deadlineTime":"23:59","estimateMin":90,"priority":"alta","goalId":"cmx3cbymz0001mkiow7ffe8yy"}'
+
+[request.headers]
+Content-Type = "application/json"
+Origin = "http://127.0.0.1:3110"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+cache-control = "private, no-cache, no-store, max-age=0, must-revalidate"
+content-type = "text/html; charset=utf-8"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding"

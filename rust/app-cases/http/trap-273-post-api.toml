@@ -1,0 +1,16 @@
+[request]
+method = "POST"
+path = "/api/"
+body = '{"title":"Objetivo criado na gravação","parentGoalId":"cmx3cbymz0001mkiow7ffe8yy"}'
+
+[request.headers]
+Content-Type = "application/json"
+Origin = "http://127.0.0.1:3110"
+
+[response]
+status = 308
+optional_headers = []
+
+[response.headers]
+location = "/api"
+refresh = "0;url=/api"

@@ -1,0 +1,18 @@
+[package]
+name = "tarefas-transcripts"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Leitura dos transcripts do Claude Code e caches (porte de lib/transcripts.ts, F3 sessoes)"
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+chrono-tz = "0.10.4"
+indexmap = "2"
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_SystemInformation", "Win32_System_Threading"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

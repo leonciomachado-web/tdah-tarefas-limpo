@@ -1,0 +1,1049 @@
+{
+ "node": "v24.22.3",
+ "casos": [
+  {
+   "texto": "{quebrado",
+   "erro": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "naïve café au lait",
+   "erro": "Unexpected token 'a', \"naïve café au lait\" is not valid JSON"
+  },
+  {
+   "texto": "",
+   "erro": "Unexpected end of JSON input"
+  },
+  {
+   "texto": "   ",
+   "erro": "Unexpected end of JSON input"
+  },
+  {
+   "texto": "\t\n\r ",
+   "erro": "Unexpected end of JSON input"
+  },
+  {
+   "texto": "{",
+   "erro": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "[",
+   "erro": "Unexpected end of JSON input"
+  },
+  {
+   "texto": "[1,",
+   "erro": "Unexpected end of JSON input"
+  },
+  {
+   "texto": "[1 2]",
+   "erro": "Expected ',' or ']' after array element in JSON at position 3 (line 1 column 4)"
+  },
+  {
+   "texto": "{\"a\" 1}",
+   "erro": "Expected ':' after property name in JSON at position 5 (line 1 column 6)"
+  },
+  {
+   "texto": "{\"a\":1 \"b\"}",
+   "erro": "Expected ',' or '}' after property value in JSON at position 7 (line 1 column 8)"
+  },
+  {
+   "texto": "\"abc",
+   "erro": "Unterminated string in JSON at position 4 (line 1 column 5)"
+  },
+  {
+   "texto": "\"a\u0001\"",
+   "erro": "Bad control character in string literal in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "\"\\x\"",
+   "erro": "Bad escaped character in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "\"\\u12g4\"",
+   "erro": "Bad Unicode escape in JSON at position 5 (line 1 column 6)"
+  },
+  {
+   "texto": "\"\\u12\"",
+   "erro": "Bad Unicode escape in JSON at position 5 (line 1 column 6)"
+  },
+  {
+   "texto": "\"\\\"",
+   "erro": "Unterminated string in JSON at position 3 (line 1 column 4)"
+  },
+  {
+   "texto": "-",
+   "erro": "No number after minus sign in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "-x",
+   "erro": "No number after minus sign in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "1e",
+   "erro": "Exponent part is missing a number in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "1e+",
+   "erro": "Exponent part is missing a number in JSON at position 3 (line 1 column 4)"
+  },
+  {
+   "texto": "1.",
+   "erro": "Unterminated fractional number in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "1.e3",
+   "erro": "Unterminated fractional number in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "1 2",
+   "erro": "Unexpected non-whitespace character after JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "tru",
+   "erro": "Unexpected end of JSON input"
+  },
+  {
+   "texto": "nul",
+   "erro": "Unexpected end of JSON input"
+  },
+  {
+   "texto": "fals",
+   "erro": "Unexpected end of JSON input"
+  },
+  {
+   "texto": "t",
+   "erro": "Unexpected end of JSON input"
+  },
+  {
+   "texto": "undefined",
+   "erro": "\"undefined\" is not valid JSON"
+  },
+  {
+   "texto": "NaN",
+   "erro": "\"NaN\" is not valid JSON"
+  },
+  {
+   "texto": "Infinity",
+   "erro": "\"Infinity\" is not valid JSON"
+  },
+  {
+   "texto": "-Infinity",
+   "erro": "No number after minus sign in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "{\"a\":1}x",
+   "erro": "Unexpected non-whitespace character after JSON at position 7 (line 1 column 8)"
+  },
+  {
+   "texto": "\n\n  {x",
+   "erro": "Expected property name or '}' in JSON at position 5 (line 3 column 4)"
+  },
+  {
+   "texto": "[1,\n 2,\n x]",
+   "erro": "Unexpected token 'x', \"[1,\n 2,\n x]\" is not valid JSON"
+  },
+  {
+   "texto": "\r\n{x",
+   "erro": "Expected property name or '}' in JSON at position 3 (line 2 column 2)"
+  },
+  {
+   "texto": "\r{x",
+   "erro": "Expected property name or '}' in JSON at position 2 (line 2 column 2)"
+  },
+  {
+   "texto": "01",
+   "erro": "Unexpected number in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "[01]",
+   "erro": "Unexpected number in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "-01",
+   "erro": "Unexpected number in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "\"a\"b",
+   "erro": "Unexpected non-whitespace character after JSON at position 3 (line 1 column 4)"
+  },
+  {
+   "texto": "{,}",
+   "erro": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "[,]",
+   "erro": "Unexpected token ',', \"[,]\" is not valid JSON"
+  },
+  {
+   "texto": "{\"a\":}",
+   "erro": "Unexpected token '}', \"{\"a\":}\" is not valid JSON"
+  },
+  {
+   "texto": "x",
+   "erro": "Unexpected token 'x', \"x\" is not valid JSON"
+  },
+  {
+   "texto": "abcdefghijklmnopqrstuvwxyz0123456789",
+   "erro": "Unexpected token 'a', \"abcdefghij\"... is not valid JSON"
+  },
+  {
+   "texto": "{\"title\":\"abcdefghijklmnop\",x}",
+   "erro": "Expected double-quoted property name in JSON at position 28 (line 1 column 29)"
+  },
+  {
+   "texto": "{\"t\":\"ééééééééééééé\" x}",
+   "erro": "Expected ',' or '}' after property value in JSON at position 21 (line 1 column 22)"
+  },
+  {
+   "texto": "😀x",
+   "erro": "D5"
+  },
+  {
+   "texto": "[\"😀\",x]",
+   "erro": "Unexpected token 'x', \"[\"😀\",x]\" is not valid JSON"
+  },
+  {
+   "texto": "1}",
+   "erro": "Unexpected non-whitespace character after JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "{\"a\":1,}",
+   "erro": "Expected double-quoted property name in JSON at position 7 (line 1 column 8)"
+  },
+  {
+   "texto": "[1,]",
+   "erro": "Unexpected token ']', \"[1,]\" is not valid JSON"
+  },
+  {
+   "texto": "\t",
+   "erro": "Unexpected end of JSON input"
+  },
+  {
+   "texto": "{\"a\":1}}",
+   "erro": "Unexpected non-whitespace character after JSON at position 7 (line 1 column 8)"
+  },
+  {
+   "texto": "[]]",
+   "erro": "Unexpected non-whitespace character after JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "{\"a\":[1,2}",
+   "erro": "Expected ',' or ']' after array element in JSON at position 9 (line 1 column 10)"
+  },
+  {
+   "texto": "{\"a\":{\"b\":1]}",
+   "erro": "Expected ',' or '}' after property value in JSON at position 11 (line 1 column 12)"
+  },
+  {
+   "texto": "'a'",
+   "erro": "Unexpected token ''', \"'a'\" is not valid JSON"
+  },
+  {
+   "texto": "{a:1}",
+   "erro": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "{\"a\":1,\"b\"}",
+   "erro": "Expected ':' after property name in JSON at position 10 (line 1 column 11)"
+  },
+  {
+   "texto": "{\"a\":1,\"b\":}",
+   "erro": "Unexpected token '}', \"{\"a\":1,\"b\":}\" is not valid JSON"
+  },
+  {
+   "texto": "[1,2,3,4,5,6,7,8,9,10,11,12,x]",
+   "erro": "Unexpected token 'x', ...\",10,11,12,x]\" is not valid JSON"
+  },
+  {
+   "texto": "123456789012345678901x",
+   "erro": "Unexpected non-whitespace character after JSON at position 21 (line 1 column 22)"
+  },
+  {
+   "texto": "{\"title\":\"x\",\"workspace\":\"pessoal\"",
+   "erro": "Expected ',' or '}' after property value in JSON at position 34 (line 1 column 35)"
+  },
+  {
+   "texto": "{\"title\":\"x\",\"workspace\":\"pessoal\",}",
+   "erro": "Expected double-quoted property name in JSON at position 35 (line 1 column 36)"
+  },
+  {
+   "texto": " {}",
+   "erro": "Unexpected token ' ', \" {}\" is not valid JSON"
+  },
+  {
+   "texto": "﻿{}",
+   "erro": "Unexpected token '﻿', \"﻿{}\" is not valid JSON"
+  },
+  {
+   "texto": "{} ",
+   "erro": "Unexpected non-whitespace character after JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "nulll",
+   "erro": "Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)"
+  },
+  {
+   "texto": "truex",
+   "erro": "Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)"
+  },
+  {
+   "texto": "[true false]",
+   "erro": "Expected ',' or ']' after array element in JSON at position 6 (line 1 column 7)"
+  },
+  {
+   "texto": "\" \"",
+   "erro": null
+  },
+  {
+   "texto": "\"\\u0041\"x",
+   "erro": "Unexpected non-whitespace character after JSON at position 8 (line 1 column 9)"
+  },
+  {
+   "texto": "1.5.2",
+   "erro": "Unexpected non-whitespace character after JSON at position 3 (line 1 column 4)"
+  },
+  {
+   "texto": "--1",
+   "erro": "No number after minus sign in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "+1",
+   "erro": "Unexpected token '+', \"+1\" is not valid JSON"
+  },
+  {
+   "texto": ".5",
+   "erro": "Unexpected token '.', \".5\" is not valid JSON"
+  },
+  {
+   "texto": "0x10",
+   "erro": "Unexpected non-whitespace character after JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "1e5x",
+   "erro": "Unexpected non-whitespace character after JSON at position 3 (line 1 column 4)"
+  },
+  {
+   "texto": "{\"a\":-}",
+   "erro": "No number after minus sign in JSON at position 6 (line 1 column 7)"
+  },
+  {
+   "texto": "[\"a\" \"b\"]",
+   "erro": "Expected ',' or ']' after array element in JSON at position 5 (line 1 column 6)"
+  },
+  {
+   "texto": "[null,]",
+   "erro": "Unexpected token ']', \"[null,]\" is not valid JSON"
+  },
+  {
+   "texto": "{\"\":1}",
+   "erro": null
+  },
+  {
+   "texto": "\"a\nb\"",
+   "erro": "Bad control character in string literal in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "\"a\tb\"",
+   "erro": "Bad control character in string literal in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "{\"a\":\"éééééééééééééééééééééééééééééé\" ,, }",
+   "erro": "Expected double-quoted property name in JSON at position 39 (line 1 column 40)"
+  },
+  {
+   "texto": "xxxxx{",
+   "erro": "Unexpected token 'x', \"xxxxx{\" is not valid JSON"
+  },
+  {
+   "texto": "[1",
+   "erro": "Expected ',' or ']' after array element in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "{\"a\":1,",
+   "erro": "Expected double-quoted property name in JSON at position 7 (line 1 column 8)"
+  },
+  {
+   "texto": "{\"a\"",
+   "erro": "Expected ':' after property name in JSON at position 4 (line 1 column 5)"
+  },
+  {
+   "texto": "{\"a\":",
+   "erro": "Unexpected end of JSON input"
+  },
+  {
+   "texto": "t\"",
+   "erro": "Unexpected string in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "t1",
+   "erro": "Unexpected number in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "tx",
+   "erro": "Unexpected token 'x', \"tx\" is not valid JSON"
+  },
+  {
+   "texto": "nux",
+   "erro": "Unexpected token 'x', \"nux\" is not valid JSON"
+  },
+  {
+   "texto": "fa1",
+   "erro": "Unexpected number in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "\"\\u12",
+   "erro": "Bad Unicode escape in JSON at position 5 (line 1 column 6)"
+  },
+  {
+   "texto": "{\"a\":1 ",
+   "erro": "Expected ',' or '}' after property value in JSON at position 7 (line 1 column 8)"
+  },
+  {
+   "texto": "1e5.",
+   "erro": "Unexpected non-whitespace character after JSON at position 3 (line 1 column 4)"
+  },
+  {
+   "texto": "-0",
+   "erro": null
+  },
+  {
+   "texto": "-0.5e-3",
+   "erro": null
+  },
+  {
+   "texto": "[1x]",
+   "erro": "Expected ',' or ']' after array element in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "\"\\u00e9\"",
+   "erro": null
+  },
+  {
+   "texto": "[object Object]",
+   "erro": "\"[object Object]\" is not valid JSON"
+  },
+  {
+   "texto": " NaN",
+   "erro": "Unexpected token 'N', \" NaN\" is not valid JSON"
+  },
+  {
+   "texto": "NaN ",
+   "erro": "Unexpected token 'N', \"NaN \" is not valid JSON"
+  },
+  {
+   "texto": "[-]",
+   "erro": "No number after minus sign in JSON at position 2 (line 1 column 3)"
+  },
+  {
+   "texto": "[1.]",
+   "erro": "Unterminated fractional number in JSON at position 3 (line 1 column 4)"
+  },
+  {
+   "texto": "{\"a\":1e}",
+   "erro": "Exponent part is missing a number in JSON at position 7 (line 1 column 8)"
+  },
+  {
+   "texto": "\"\\u",
+   "erro": "Bad Unicode escape in JSON at position 3 (line 1 column 4)"
+  },
+  {
+   "texto": "\"\\uZ",
+   "erro": "Bad Unicode escape in JSON at position 3 (line 1 column 4)"
+  },
+  {
+   "texto": "\"abc\\",
+   "erro": "Unexpected end of JSON input"
+  },
+  {
+   "texto": "\r\n\r\n x",
+   "erro": "Unexpected token 'x', \"\r\n\r\n x\" is not valid JSON"
+  },
+  {
+   "texto": "\n\r x",
+   "erro": "Unexpected token 'x', \"\n\r x\" is not valid JSON"
+  },
+  {
+   "texto": "a\r\n\r\nb",
+   "erro": "Unexpected token 'a', \"a\r\n\r\nb\" is not valid JSON"
+  },
+  {
+   "texto": "0123456789x0123456789",
+   "erro": "Unexpected number in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "0123456789x01234567890",
+   "erro": "Unexpected number in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "012345678x0123456789012",
+   "erro": "Unexpected number in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "{\"k\":\"😀😀😀😀😀😀😀😀😀😀😀😀\",x}",
+   "erro": "Expected double-quoted property name in JSON at position 32 (line 1 column 33)"
+  },
+  {
+   "texto": "[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,]",
+   "erro": "Unexpected token ']', ...\"1,1,1,1,1,]\" is not valid JSON"
+  },
+  {
+   "texto": "[\"ééééééééééééééé\" x]",
+   "erro": "Expected ',' or ']' after array element in JSON at position 19 (line 1 column 20)"
+  },
+  {
+   "texto": "{\"a\":tru}",
+   "erro": "Unexpected token '}', \"{\"a\":tru}\" is not valid JSON"
+  },
+  {
+   "texto": "{\"a\":nul,}",
+   "erro": "Unexpected token ',', \"{\"a\":nul,}\" is not valid JSON"
+  },
+  {
+   "texto": "[true,fals]",
+   "erro": "Unexpected token ']', \"[true,fals]\" is not valid JSON"
+  },
+  {
+   "texto": "{\"title\":\"Ntva tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": "Unexpected non-whitespace character after JSON at position 7 (line 1 column 8)"
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\"\"estimateMin\":30}",
+   "erro": "Expected ',' or '}' after property value in JSON at position 44 (line 1 column 45)"
+  },
+  {
+   "texto": "{\"title\":Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": "Unexpected token 'N', \"{\"title\":Nova taref\"... is not valid JSON"
+  },
+  {
+   "texto": "{\"title\":\"ova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"wokspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\"\"pessoal\",\"estimateMin\":30}",
+   "erro": "Expected ':' after property name in JSON at position 34 (line 1 column 35)"
+  },
+  {
+   "texto": "{\"tile\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": "Expected double-quoted property name in JSON at position 23 (line 1 column 24)"
+  },
+  {
+   "texto": "{\"title\":\"Nva tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimatMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimatein\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimaeMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"esimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMn\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"worksace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova taref\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin:30}",
+   "erro": "Unterminated string in JSON at position 61 (line 1 column 62)"
+  },
+  {
+   "texto": "{\"title:\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": "Expected ':' after property name in JSON at position 9 (line 1 column 10)"
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":3}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":0}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal,\"estimateMin\":30}",
+   "erro": "Expected ',' or '}' after property value in JSON at position 45 (line 1 column 46)"
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa,\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": "Expected ',' or '}' after property value in JSON at position 23 (line 1 column 24)"
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspce\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova taefa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessol\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pssoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"orkspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\"30}",
+   "erro": "Expected ':' after property name in JSON at position 58 (line 1 column 59)"
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"tite\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"worspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarfa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":30",
+   "erro": "Expected ',' or '}' after property value in JSON at position 61 (line 1 column 62)"
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspace\":\"pessoa\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Nova tarefa\",\"workspae\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"titl\":\"Nova tarefa\",\"workspace\":\"pessoal\",\"estimateMin\":30}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"arentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"paentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"desription\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"lina1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\nlinha2\"\"parentGoalId\":null}",
+   "erro": "Expected ',' or '}' after property value in JSON at position 48 (line 1 column 49)"
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"parentGoald\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"lnha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": "Unexpected token 'l', ...\"cription\":linha1\\nli\"... is not valid JSON"
+  },
+  {
+   "texto": "{\"title\":\"Café ☕,\"description\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": "Expected ',' or '}' after property value in JSON at position 18 (line 1 column 19)"
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"dscription\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"descrption\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\nlinha\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description:\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": "Expected ':' after property name in JSON at position 32 (line 1 column 33)"
+  },
+  {
+   "texto": "{\"itle\":\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"parentGoalId\":null",
+   "erro": "Expected ',' or '}' after property value in JSON at position 68 (line 1 column 69)"
+  },
+  {
+   "texto": "{\"title\":\"afé ☕\",\"description\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",description\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": "Expected double-quoted property name in JSON at position 18 (line 1 column 19)"
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\linha2\",\"parentGoalId\":null}",
+   "erro": "Bad escaped character in JSON at position 40 (line 1 column 41)"
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"paretGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"parentGoalId\":ull}",
+   "erro": "Unexpected token 'u', ...\"ntGoalId\":ull}\" is not valid JSON"
+  },
+  {
+   "texto": "{\"title\"\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": "Expected ':' after property name in JSON at position 8 (line 1 column 9)"
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\nlina2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café☕\",\"description\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"titl\":\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"parentGolId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"parentGoalId:null}",
+   "erro": "Unterminated string in JSON at position 68 (line 1 column 69)"
+  },
+  {
+   "texto": "{\"tile\":\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"descriptin\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"Café ☕\",\"description\":\"linha1\\nlnha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "\"title\":\"Café ☕\",\"description\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": "Unexpected non-whitespace character after JSON at position 7 (line 1 column 8)"
+  },
+  {
+   "texto": "{\"title\":\"Caé ☕\",\"description\":\"linha1\\nlinha2\",\"parentGoalId\":null}",
+   "erro": null
+  },
+  {
+   "texto": "{\"status\":\"revsado\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"tatus\":\"revisado\"}",
+   "erro": null
+  },
+  {
+   "texto": "\"status\":\"revisado\"}",
+   "erro": "Unexpected non-whitespace character after JSON at position 8 (line 1 column 9)"
+  },
+  {
+   "texto": "{\"status\":\"revisado\"",
+   "erro": "Expected ',' or '}' after property value in JSON at position 20 (line 1 column 21)"
+  },
+  {
+   "texto": "{\"status\":\"rvisado\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"status\":revisado\"}",
+   "erro": "Unexpected token 'r', \"{\"status\":revisado\"}\" is not valid JSON"
+  },
+  {
+   "texto": "{\"status\":\"revisdo\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"status\":\"revisad\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"status:\"revisado\"}",
+   "erro": "Expected ':' after property name in JSON at position 10 (line 1 column 11)"
+  },
+  {
+   "texto": "{\"stats\":\"revisado\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"sttus\":\"revisado\"}",
+   "erro": null
+  },
+  {
+   "texto": "[1,2,{\"a\":[true,false,null]}\"x\"]",
+   "erro": "Expected ',' or ']' after array element in JSON at position 28 (line 1 column 29)"
+  },
+  {
+   "texto": "[1,2,{\"a\":[tue,false,null]},\"x\"]",
+   "erro": "Unexpected token 'u', ...\",2,{\"a\":[tue,false,n\"... is not valid JSON"
+  },
+  {
+   "texto": "[12,{\"a\":[true,false,null]},\"x\"]",
+   "erro": null
+  },
+  {
+   "texto": "[1,2,{\"a\":[true,fals,null]},\"x\"]",
+   "erro": "Unexpected token ',', ...\"[true,fals,null]},\"x\"... is not valid JSON"
+  },
+  {
+   "texto": "[1,2,{\"a\":[true,false,null]},\"x\"",
+   "erro": "Expected ',' or ']' after array element in JSON at position 32 (line 1 column 33)"
+  },
+  {
+   "texto": "[1,2{\"a\":[true,false,null]},\"x\"]",
+   "erro": "Expected ',' or ']' after array element in JSON at position 4 (line 1 column 5)"
+  },
+  {
+   "texto": "[1,2,{\"a\":[true,false,null},\"x\"]",
+   "erro": "Expected ',' or ']' after array element in JSON at position 26 (line 1 column 27)"
+  },
+  {
+   "texto": "[1,2,{\"a\":[true,false,ull]},\"x\"]",
+   "erro": "Unexpected token 'u', ...\"rue,false,ull]},\"x\"]\" is not valid JSON"
+  },
+  {
+   "texto": "[1,2,{\"a:[true,false,null]},\"x\"]",
+   "erro": "Expected ':' after property name in JSON at position 29 (line 1 column 30)"
+  },
+  {
+   "texto": "[1,2,{\"a\":[true,false,nul]},\"x\"]",
+   "erro": "Unexpected token ']', ...\",false,nul]},\"x\"]\" is not valid JSON"
+  },
+  {
+   "texto": "[1,2,{\"a\":[true,fase,null]},\"x\"]",
+   "erro": "Unexpected token 's', ...\"\":[true,fase,null]},\"... is not valid JSON"
+  },
+  {
+   "texto": "[1,2,{\"a\":true,false,null]},\"x\"]",
+   "erro": "Expected double-quoted property name in JSON at position 15 (line 1 column 16)"
+  },
+  {
+   "texto": "[1,2,{\"a\":[true,alse,null]},\"x\"]",
+   "erro": "Unexpected token 'a', ...\"\"a\":[true,alse,null]\"... is not valid JSON"
+  },
+  {
+   "texto": "1,2,{\"a\":[true,false,null]},\"x\"]",
+   "erro": "Unexpected non-whitespace character after JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "[1,2,{\"a\":[true,false,null]},\"\"]",
+   "erro": null
+  },
+  {
+   "texto": "[1,2,{a\":[true,false,null]},\"x\"]",
+   "erro": "Expected property name or '}' in JSON at position 6 (line 1 column 7)"
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md}",
+   "erro": "Unterminated string in JSON at position 72 (line 1 column 73)"
+  },
+  {
+   "texto": "{title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"finanas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": "D5"
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"",
+   "erro": "Expected ',' or '}' after property value in JSON at position 72 (line 1 column 73)"
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"fnancas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"surcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"worspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\"\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": "Expected ',' or '}' after property value in JSON at position 42 (line 1 column 43)"
+  },
+  {
+   "texto": "{\"tile\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\":\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.m\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"worksace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"orkspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"finacas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePth\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspce\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financs\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": "Unexpected token 'i', ...\"rkspace\":financas\",\"\"... is not valid JSON"
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\ork\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath:\"E:\\\\work\\\\x.md\"}",
+   "erro": "Expected ':' after property name in JSON at position 56 (line 1 column 57)"
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas,\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": "Expected ',' or '}' after property value in JSON at position 43 (line 1 column 44)"
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"ourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"ttle\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"wokspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"soucePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePah\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\wrk\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspae\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"itle\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\"\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": "Expected ':' after property name in JSON at position 8 (line 1 column 9)"
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcPath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoj\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.d\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",\"workpace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": null
+  },
+  {
+   "texto": "{\"title\":\"😀 emoji\",workspace\":\"financas\",\"sourcePath\":\"E:\\\\work\\\\x.md\"}",
+   "erro": "Expected double-quoted property name in JSON at position 20 (line 1 column 21)"
+  }
+ ]
+}

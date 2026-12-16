@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api//nao-existe"
+
+[response]
+status = 308
+optional_headers = []
+
+[response.headers]
+location = "/api/nao-existe"
+refresh = "0;url=/api/nao-existe"

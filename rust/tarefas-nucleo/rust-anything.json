@@ -1,0 +1,2203 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "lib/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "tarefas-nucleo",
+  "exports": [
+    {
+      "name": "tarefasAlteradas",
+      "file": "lib/assinaturaCalendario.ts",
+      "line": 54,
+      "params": [
+        {
+          "name": "tarefas",
+          "ts_type": "(TarefaParaAssinar & { id: string })[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "estado",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(TarefaParaAssinar & { id: string })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "bucketOf",
+      "file": "lib/bucket.ts",
+      "line": 21,
+      "params": [
+        {
+          "name": "task",
+          "ts_type": "BucketInput",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "today",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(\"atrasado\" | \"hoje\" | \"esta_semana\" | \"depois\" | \"sem_data\")",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "cargaMin",
+      "file": "lib/capacity.ts",
+      "line": 31,
+      "params": [
+        {
+          "name": "tasksDoDia",
+          "ts_type": "({ estimateMin: number | null; plannedTime?: string | null; status?: string })[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "percentualCarga",
+      "file": "lib/capacity.ts",
+      "line": 37,
+      "params": [
+        {
+          "name": "carga",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "capacidade",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "corDaCarga",
+      "file": "lib/capacity.ts",
+      "line": 42,
+      "params": [
+        {
+          "name": "percentual",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "\"verde\" | \"ambar\" | \"vermelho\"",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "ultimaDaCadeia",
+      "file": "lib/casos.ts",
+      "line": 166,
+      "params": [
+        {
+          "name": "tarefas",
+          "ts_type": "Task[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Task | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "interpretarRespostaCheckinManha",
+      "file": "lib/checkinManha.ts",
+      "line": 6,
+      "params": [
+        {
+          "name": "texto",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(\"normal\" | \"disfuncao\") | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "montarMensagemCheckinNoiteEnvio",
+      "file": "lib/checkinNoite.ts",
+      "line": 18,
+      "params": [
+        {
+          "name": "pendencias",
+          "ts_type": "PendenciasDoDia",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "horaLocalHHMM",
+      "file": "lib/checkinNoite.ts",
+      "line": 25,
+      "params": [
+        {
+          "name": "now",
+          "ts_type": "Date",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "matizAureo",
+      "file": "lib/coresAureas.ts",
+      "line": 16,
+      "params": [
+        {
+          "name": "indice",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "matizBase",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "rgbParaHex",
+      "file": "lib/coresAureas.ts",
+      "line": 28,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "[number, number, number]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "hexParaRgb",
+      "file": "lib/coresAureas.ts",
+      "line": 32,
+      "params": [
+        {
+          "name": "hex",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "[number, number, number]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "luminancia",
+      "file": "lib/coresAureas.ts",
+      "line": 38,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "[number, number, number]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "contraste",
+      "file": "lib/coresAureas.ts",
+      "line": 46,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "b",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "melhorTexto",
+      "file": "lib/coresAureas.ts",
+      "line": 56,
+      "params": [
+        {
+          "name": "fundoHex",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "menorSeparacaoDeMatiz",
+      "file": "lib/coresAureas.ts",
+      "line": 75,
+      "params": [
+        {
+          "name": "matizes",
+          "ts_type": "number[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolverPastas",
+      "file": "lib/despejoVoz.ts",
+      "line": 14,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "PastasDespejoVoz",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "montarDigest",
+      "file": "lib/digest.ts",
+      "line": 14,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "DigestInput",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "gerarFeedIcs",
+      "file": "lib/icsFeed.ts",
+      "line": 27,
+      "params": [
+        {
+          "name": "tasks",
+          "ts_type": "TaskParaFeed[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "logicalDateForJob",
+      "file": "lib/jobrun.ts",
+      "line": 35,
+      "params": [
+        {
+          "name": "_jobName",
+          "ts_type": "(| \"digest\"\r\n  | \"backstop\"\r\n  | \"verificacao\"\r\n  | \"timer-cutoff\"\r\n  | \"checkin-noite-envio\"\r\n  | \"checkin-noite-fechamento\"\r\n  | \"checkin-manha-envio\"\r\n  | \"checkin-manha-leitura\"\r\n  | \"despejo-voz\"\r\n  | \"verificar-schema\"\r\n  | \"vigia-waiting\"\r\n  | \"sessoes-varredura\")",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "now",
+          "ts_type": "Date",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "origemPermitida",
+      "file": "lib/originGuard.ts",
+      "line": 64,
+      "params": [
+        {
+          "name": "headers",
+          "ts_type": "Record<string, string | string[] | undefined>",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "portaEsperada",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "origemAutorizadaNaRota",
+      "file": "lib/originGuard.ts",
+      "line": 99,
+      "params": [
+        {
+          "name": "origin",
+          "ts_type": "string | null",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "referer",
+          "ts_type": "string | null",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "comparar",
+      "file": "lib/paginacaoTarefas.ts",
+      "line": 22,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "ChaveOrdenacao",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "b",
+          "ts_type": "ChaveOrdenacao",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "ordenar",
+      "file": "lib/paginacaoTarefas.ts",
+      "line": 35,
+      "params": [
+        {
+          "name": "lista",
+          "ts_type": "(ChaveOrdenacao)[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(ChaveOrdenacao)[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "codificarCursor",
+      "file": "lib/paginacaoTarefas.ts",
+      "line": 46,
+      "params": [
+        {
+          "name": "c",
+          "ts_type": "ChaveOrdenacao",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "limiteEfetivo",
+      "file": "lib/paginacaoTarefas.ts",
+      "line": 82,
+      "params": [
+        {
+          "name": "limite",
+          "ts_type": "number | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "ehFatal",
+      "file": "lib/prazoFatal.ts",
+      "line": 17,
+      "params": [
+        {
+          "name": "descricao",
+          "ts_type": "string | null | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "chaveEstado",
+      "file": "lib/prazoFatal.ts",
+      "line": 29,
+      "params": [
+        {
+          "name": "t",
+          "ts_type": "TarefaFatal",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "degrauDevido",
+      "file": "lib/prazoFatal.ts",
+      "line": 52,
+      "params": [
+        {
+          "name": "t",
+          "ts_type": "TarefaFatal",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "agora",
+          "ts_type": "Date",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "enviados",
+          "ts_type": "readonly string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "ultimoEnvio",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "{ disparar: (\"comecar\" | \"confirmar\" | \"ultima\") | null; marcar: (\"comecar\" | \"confirmar\" | \"ultima\")[] }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "ligaNoDegrau",
+      "file": "lib/prazoFatal.ts",
+      "line": 73,
+      "params": [
+        {
+          "name": "d",
+          "ts_type": "(\"comecar\" | \"confirmar\" | \"ultima\")",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "textoAlerta",
+      "file": "lib/prazoFatal.ts",
+      "line": 78,
+      "params": [
+        {
+          "name": "d",
+          "ts_type": "(\"comecar\" | \"confirmar\" | \"ultima\")",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "hora",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "qtd",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ titulo: string; mensagem: string; fala: string }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "escaparAspaSimples",
+      "file": "lib/ps1Sessao.ts",
+      "line": 22,
+      "params": [
+        {
+          "name": "valor",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "escaparParaArgumentoNativo",
+      "file": "lib/ps1Sessao.ts",
+      "line": 57,
+      "params": [
+        {
+          "name": "valor",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "caminhoSidecarPid",
+      "file": "lib/ps1Sessao.ts",
+      "line": 84,
+      "params": [
+        {
+          "name": "claudeSessionId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "montarConteudoFocoPs1",
+      "file": "lib/ps1Sessao.ts",
+      "line": 272,
+      "params": [
+        {
+          "name": "params",
+          "ts_type": "{ pid: number }",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "focoTarefa",
+      "file": "lib/ps1Sessao.ts",
+      "line": 346,
+      "params": [
+        {
+          "name": "titulo",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "descricao",
+          "ts_type": "string | null",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "shouldDo",
+      "file": "lib/recurrence.ts",
+      "line": 45,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "regra",
+          "ts_type": "RegraRecorrencia",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "proximasOcorrencias",
+      "file": "lib/recurrence.ts",
+      "line": 86,
+      "params": [
+        {
+          "name": "regra",
+          "ts_type": "RegraRecorrencia",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "aPartirDe",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "n",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "regraDeTask",
+      "file": "lib/recurrence.ts",
+      "line": 98,
+      "params": [
+        {
+          "name": "task",
+          "ts_type": "{\r\n  frequency: string | null;\r\n  everyX: number | null;\r\n  startDate: string | null;\r\n  repeatDays: string | null;\r\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "RegraRecorrencia | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "limparLinha",
+      "file": "lib/sanitizar.ts",
+      "line": 12,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "limparTexto",
+      "file": "lib/sanitizar.ts",
+      "line": 17,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validarSourcePath",
+      "file": "lib/sanitizar.ts",
+      "line": 30,
+      "params": [
+        {
+          "name": "p",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parsearPidDoSidecar",
+      "file": "lib/sessaoClaude.ts",
+      "line": 96,
+      "params": [
+        {
+          "name": "conteudo",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "avaliarIdentidadeProcesso",
+      "file": "lib/sessoes.ts",
+      "line": 335,
+      "params": [
+        {
+          "name": "processo",
+          "ts_type": "ProcessoWin32 | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "spawnedAt",
+          "ts_type": "Date",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "toleranciaMs",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "(\"confirmada\" | \"negada\" | \"erro\")",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isBlocked",
+      "file": "lib/tasks.ts",
+      "line": 184,
+      "params": [
+        {
+          "name": "task",
+          "ts_type": "Task",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "allTasks",
+          "ts_type": "Task[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "wouldCreateCycle",
+      "file": "lib/tasks.ts",
+      "line": 196,
+      "params": [
+        {
+          "name": "taskId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "novoValorId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "allTasks",
+          "ts_type": "Task[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "campo",
+          "ts_type": "\"dependsOnId\" | \"parentId\"",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "todayCivilDate",
+      "file": "lib/today.ts",
+      "line": 3,
+      "params": [
+        {
+          "name": "now",
+          "ts_type": "Date",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isOverdue",
+      "file": "lib/today.ts",
+      "line": 13,
+      "params": [
+        {
+          "name": "dueDate",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "today",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isDueToday",
+      "file": "lib/today.ts",
+      "line": 17,
+      "params": [
+        {
+          "name": "dueDate",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "today",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validarJanelaAgenda",
+      "file": "lib/today.ts",
+      "line": 36,
+      "params": [
+        {
+          "name": "from",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "to",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ from: string; to: string }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "proximoDiaCivil",
+      "file": "lib/today.ts",
+      "line": 46,
+      "params": [
+        {
+          "name": "d",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "belongsInHoje",
+      "file": "lib/today.ts",
+      "line": 55,
+      "params": [
+        {
+          "name": "task",
+          "ts_type": "{ plannedFor: string | null; status: string }",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "today",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "bucketHoraUTC",
+      "file": "lib/transcripts.ts",
+      "line": 154,
+      "params": [
+        {
+          "name": "timestampIso",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "sessionIdValido",
+      "file": "lib/transcripts.ts",
+      "line": 349,
+      "params": [
+        {
+          "name": "sessionId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "ehIpPrivadaOuReservadaV4",
+      "file": "lib/urlSafety.ts",
+      "line": 33,
+      "params": [
+        {
+          "name": "ip",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "ehIpPrivadaOuReservadaV6",
+      "file": "lib/urlSafety.ts",
+      "line": 40,
+      "params": [
+        {
+          "name": "ip",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "ehIpPrivadaOuReservada",
+      "file": "lib/urlSafety.ts",
+      "line": 50,
+      "params": [
+        {
+          "name": "ip",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveWorkspaceFromCwd",
+      "file": "lib/worklog.ts",
+      "line": 6,
+      "params": [
+        {
+          "name": "cwd",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "corteEmMs",
+      "file": "lib/arquivoTarefas.ts",
+      "line": 25,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "abrirArquivo",
+      "file": "lib/arquivoTarefas.ts",
+      "line": 33,
+      "reason": "uses `DatabaseSync`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "sessoesComWorkLogArquivado",
+      "file": "lib/arquivoTarefas.ts",
+      "line": 69,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "planejar",
+      "file": "lib/arquivoTarefas.ts",
+      "line": 95,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "temColunaContador",
+      "file": "lib/arquivoTarefas.ts",
+      "line": 175,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "arquivarTarefa",
+      "file": "lib/arquivoTarefas.ts",
+      "line": 187,
+      "reason": "uses `DatabaseSync`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "arquivarWorkLogs",
+      "file": "lib/arquivoTarefas.ts",
+      "line": 230,
+      "reason": "uses `DatabaseSync`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "rodarArquivamento",
+      "file": "lib/arquivoTarefas.ts",
+      "line": 286,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "listarArquivadas",
+      "file": "lib/arquivoTarefas.ts",
+      "line": 340,
+      "reason": "uses `DatabaseSync`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "restaurarTarefa",
+      "file": "lib/arquivoTarefas.ts",
+      "line": 360,
+      "reason": "uses `DatabaseSync`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "assinaturaCalendario",
+      "file": "lib/assinaturaCalendario.ts",
+      "line": 20,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "caminhoEstadoPadrao",
+      "file": "lib/assinaturaCalendario.ts",
+      "line": 29,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "carregarEstado",
+      "file": "lib/assinaturaCalendario.ts",
+      "line": 33,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "salvarEstado",
+      "file": "lib/assinaturaCalendario.ts",
+      "line": 48,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "capacidadeMin",
+      "file": "lib/capacity.ts",
+      "line": 20,
+      "reason": "uses `Settings`, which mentions `Consumption`, a class or library type"
+    },
+    {
+      "name": "raizDoCaso",
+      "file": "lib/casos.ts",
+      "line": 103,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "tarefasDoCaso",
+      "file": "lib/casos.ts",
+      "line": 124,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "registrarMarco",
+      "file": "lib/casos.ts",
+      "line": 193,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "metricasDeCaso",
+      "file": "lib/casos.ts",
+      "line": 229,
+      "reason": "uses `MetricaCaso`, which has function members"
+    },
+    {
+      "name": "listarCasos",
+      "file": "lib/casos.ts",
+      "line": 263,
+      "reason": "uses `MetricaCaso`, which has function members"
+    },
+    {
+      "name": "pendenciasDoDia",
+      "file": "lib/checkinNoite.ts",
+      "line": 8,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "corAurea",
+      "file": "lib/coresAureas.ts",
+      "line": 67,
+      "reason": "uses `OpcoesCor`, which mentions `HSL`, a class or library type"
+    },
+    {
+      "name": "somaTokens",
+      "file": "lib/custoTokens.ts",
+      "line": 76,
+      "reason": "uses `UsoTokens`, which mentions `Step`, a class or library type"
+    },
+    {
+      "name": "custoUsd",
+      "file": "lib/custoTokens.ts",
+      "line": 85,
+      "reason": "uses `UsoTokens`, which mentions `Step`, a class or library type"
+    },
+    {
+      "name": "garantirPastas",
+      "file": "lib/despejoVoz.ts",
+      "line": 24,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "caminhoSemColisao",
+      "file": "lib/despejoVoz.ts",
+      "line": 37,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "listarAudiosPendentes",
+      "file": "lib/despejoVoz.ts",
+      "line": 51,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "arquivarTranscricoesAntigas",
+      "file": "lib/despejoVoz.ts",
+      "line": 66,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "proporEmailDigestItem",
+      "file": "lib/emailDigest.ts",
+      "line": 41,
+      "reason": "uses `EmailDigestItem`, which mentions `EMAIL_DIGEST_CONTAS`, a class or library type"
+    },
+    {
+      "name": "listEmailDigestItems",
+      "file": "lib/emailDigest.ts",
+      "line": 88,
+      "reason": "uses `ListEmailDigestItemsFilter`, which mentions `EMAIL_DIGEST_STATUSES`, a class or library type"
+    },
+    {
+      "name": "marcarEmailDigestItemRevisado",
+      "file": "lib/emailDigest.ts",
+      "line": 109,
+      "reason": "uses `EmailDigestItem`, which mentions `EMAIL_DIGEST_CONTAS`, a class or library type"
+    },
+    {
+      "name": "montarArvoreGoals",
+      "file": "lib/goals.ts",
+      "line": 45,
+      "reason": "uses `Goal`, which mentions `Concluidas`, a class or library type"
+    },
+    {
+      "name": "listGoalsArvore",
+      "file": "lib/goals.ts",
+      "line": 72,
+      "reason": "uses `GoalComProgresso`, which mentions `Concluidas`, a class or library type"
+    },
+    {
+      "name": "createGoal",
+      "file": "lib/goals.ts",
+      "line": 108,
+      "reason": "uses `Goal`, which mentions `Concluidas`, a class or library type"
+    },
+    {
+      "name": "updateGoal",
+      "file": "lib/goals.ts",
+      "line": 148,
+      "reason": "uses `Goal`, which mentions `Concluidas`, a class or library type"
+    },
+    {
+      "name": "lerComLimite",
+      "file": "lib/icsCache.ts",
+      "line": 11,
+      "reason": "uses `Response`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "parseIcsEventos",
+      "file": "lib/icsCache.ts",
+      "line": 52,
+      "reason": "uses `EventoExternoCache`, which mentions `America`, a class or library type"
+    },
+    {
+      "name": "refetchIcsCache",
+      "file": "lib/icsCache.ts",
+      "line": 82,
+      "reason": "uses `EventoExternoCache`, which mentions `America`, a class or library type"
+    },
+    {
+      "name": "getEventosExternos",
+      "file": "lib/icsCache.ts",
+      "line": 93,
+      "reason": "uses `EventoExternoCache`, which mentions `America`, a class or library type"
+    },
+    {
+      "name": "setIcsUrl",
+      "file": "lib/icsCache.ts",
+      "line": 111,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "runJobBackstop",
+      "file": "lib/jobBackstop.ts",
+      "line": 87,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "runJobCheckinManhaEnvio",
+      "file": "lib/jobCheckinManhaEnvio.ts",
+      "line": 6,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "runJobCheckinManhaLeitura",
+      "file": "lib/jobCheckinManhaLeitura.ts",
+      "line": 6,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "runJobCheckinNoiteEnvio",
+      "file": "lib/jobCheckinNoiteEnvio.ts",
+      "line": 6,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "runJobCheckinNoiteFechamento",
+      "file": "lib/jobCheckinNoiteFechamento.ts",
+      "line": 8,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "runJobDespejoVoz",
+      "file": "lib/jobDespejoVoz.ts",
+      "line": 51,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "runJobDigest",
+      "file": "lib/jobDigest.ts",
+      "line": 54,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "chaveAprovacao",
+      "file": "lib/jobSessoesVarredura.ts",
+      "line": 19,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "montarMensagemAprovacao",
+      "file": "lib/jobSessoesVarredura.ts",
+      "line": 27,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "montarPushAprovacao",
+      "file": "lib/jobSessoesVarredura.ts",
+      "line": 37,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "runJobSessoesVarredura",
+      "file": "lib/jobSessoesVarredura.ts",
+      "line": 45,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "runJobTimerCutoff",
+      "file": "lib/jobTimerCutoff.ts",
+      "line": 5,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "runJobVerificarDigest",
+      "file": "lib/jobVerificarDigest.ts",
+      "line": 6,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "statusSchemaReal",
+      "file": "lib/jobVerificarSchema.ts",
+      "line": 44,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "runJobVerificarSchema",
+      "file": "lib/jobVerificarSchema.ts",
+      "line": 57,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "classificarWaiting",
+      "file": "lib/jobVigiaWaiting.ts",
+      "line": 32,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "montarMensagem",
+      "file": "lib/jobVigiaWaiting.ts",
+      "line": 53,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "runJobVigiaWaiting",
+      "file": "lib/jobVigiaWaiting.ts",
+      "line": 66,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "startJobRun",
+      "file": "lib/jobrun.ts",
+      "line": 39,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "finishJobRun",
+      "file": "lib/jobrun.ts",
+      "line": 47,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "getJobRun",
+      "file": "lib/jobrun.ts",
+      "line": 55,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "hasSuccessfulRun",
+      "file": "lib/jobrun.ts",
+      "line": 63,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "getSuccessfulJobRun",
+      "file": "lib/jobrun.ts",
+      "line": 76,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "listAlertasNaoResolvidos",
+      "file": "lib/jobrun.ts",
+      "line": 92,
+      "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+    },
+    {
+      "name": "comRetry",
+      "file": "lib/jobrun.ts",
+      "line": 123,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "ehNomeDeArquivoOrfao",
+      "file": "lib/limpezaOrfaos.ts",
+      "line": 35,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "limparArquivosOrfaosBestEffort",
+      "file": "lib/limpezaOrfaos.ts",
+      "line": 52,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "topicoAlerta",
+      "file": "lib/ntfy.ts",
+      "line": 14,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "topicoAlertaEhPublicoPadrao",
+      "file": "lib/ntfy.ts",
+      "line": 19,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "enviarNtfy",
+      "file": "lib/ntfy.ts",
+      "line": 31,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "lerMensagensNtfy",
+      "file": "lib/ntfy.ts",
+      "line": 65,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "registrarOcorrencia",
+      "file": "lib/ocorrencias.ts",
+      "line": 22,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "marcarOcorrencia",
+      "file": "lib/ocorrencias.ts",
+      "line": 56,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "getOcorrencia",
+      "file": "lib/ocorrencias.ts",
+      "line": 61,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "listOcorrenciasNoIntervalo",
+      "file": "lib/ocorrencias.ts",
+      "line": 66,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "CursorInvalidoError",
+      "file": "lib/paginacaoTarefas.ts",
+      "line": 39,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "paginar",
+      "file": "lib/paginacaoTarefas.ts",
+      "line": 88,
+      "reason": "uses `Pagina`, which mentions `COMEÇA`, a class or library type"
+    },
+    {
+      "name": "listarComTeto",
+      "file": "lib/paginacaoTarefas.ts",
+      "line": 114,
+      "reason": "generic over `T`: values of any shape, functions included"
+    },
+    {
+      "name": "getPerfilTdah",
+      "file": "lib/perfilTdah.ts",
+      "line": 10,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "updatePerfilTdah",
+      "file": "lib/perfilTdah.ts",
+      "line": 19,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "registrarObservacao",
+      "file": "lib/perfilTdah.ts",
+      "line": 35,
+      "reason": "uses `PERFIL_OBSERVACAO_ORIGENS`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "listObservacoes",
+      "file": "lib/perfilTdah.ts",
+      "line": 51,
+      "reason": "uses `ListObservacoesFilter`, which mentions `PERFIL_OBSERVACAO_ORIGENS`, a class or library type"
+    },
+    {
+      "name": "momentoPrazo",
+      "file": "lib/prazoFatal.ts",
+      "line": 25,
+      "reason": "devolve Date: o wire do rust-anything 5.1.0 nao transporta Date (port existe, 400/400 pelo caminho JSON); volta na F3"
+    },
+    {
+      "name": "horariosDegraus",
+      "file": "lib/prazoFatal.ts",
+      "line": 36,
+      "reason": "devolve Date: o wire do rust-anything 5.1.0 nao transporta Date (port existe, 400/400 pelo caminho JSON); volta na F3"
+    },
+    {
+      "name": "initPrisma",
+      "file": "lib/prisma.ts",
+      "line": 22,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "montarConteudoPs1",
+      "file": "lib/ps1Sessao.ts",
+      "line": 110,
+      "reason": "uses `Sets`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "parseQuickAdd",
+      "file": "lib/quickAdd.ts",
+      "line": 17,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "registrarSessaoBestEffort",
+      "file": "lib/sessaoClaude.ts",
+      "line": 39,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "encerrarSessao",
+      "file": "lib/sessaoClaude.ts",
+      "line": 76,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "registrarSpawnPidBestEffort",
+      "file": "lib/sessaoClaude.ts",
+      "line": 131,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "capturarSpawnPidBestEffort",
+      "file": "lib/sessaoClaude.ts",
+      "line": 169,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "capturarSpawnPidComRetentativasBestEffort",
+      "file": "lib/sessaoClaude.ts",
+      "line": 213,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "buscarSessoesAbertasParaFoco",
+      "file": "lib/sessaoClaude.ts",
+      "line": 267,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "lerPidDoSidecarBestEffort",
+      "file": "lib/sessaoClaude.ts",
+      "line": 296,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "classificarEstado",
+      "file": "lib/sessoes.ts",
+      "line": 158,
+      "reason": "uses `SessaoParaClassificar`, which mentions `The`, a class or library type"
+    },
+    {
+      "name": "avaliarPreFiltroPid",
+      "file": "lib/sessoes.ts",
+      "line": 233,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "confirmarIdentidadeProcessos",
+      "file": "lib/sessoes.ts",
+      "line": 249,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "diretorioSidecarsAprovacao",
+      "file": "lib/sessoes.ts",
+      "line": 380,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "avaliarAguardandoAprovacao",
+      "file": "lib/sessoes.ts",
+      "line": 399,
+      "reason": "uses `SidecarAprovacao`, which mentions `ISO`, a class or library type"
+    },
+    {
+      "name": "lerSidecarAprovacaoBestEffort",
+      "file": "lib/sessoes.ts",
+      "line": 415,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "mtimeTranscriptDoSidecar",
+      "file": "lib/sessoes.ts",
+      "line": 446,
+      "reason": "uses `SidecarAprovacao`, which mentions `ISO`, a class or library type"
+    },
+    {
+      "name": "listarPendentesAprovacao",
+      "file": "lib/sessoes.ts",
+      "line": 466,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "listarSessoes",
+      "file": "lib/sessoes.ts",
+      "line": 720,
+      "reason": "uses `ListarSessoesOpts`, which has function members"
+    },
+    {
+      "name": "anotarRessalvaClear",
+      "file": "lib/sessoes.ts",
+      "line": 1012,
+      "reason": "uses `SessaoDashboard`, which mentions `SessaoClaude`, a class or library type"
+    },
+    {
+      "name": "janelasDeConsumo",
+      "file": "lib/sessoes.ts",
+      "line": 1200,
+      "reason": "uses `JanelasDeConsumoResultado`, which mentions `Always`, a class or library type"
+    },
+    {
+      "name": "getSettings",
+      "file": "lib/settings.ts",
+      "line": 21,
+      "reason": "uses `Settings`, which mentions `Consumption`, a class or library type"
+    },
+    {
+      "name": "updateSettings",
+      "file": "lib/settings.ts",
+      "line": 30,
+      "reason": "uses `Settings`, which mentions `Consumption`, a class or library type"
+    },
+    {
+      "name": "createSuggestion",
+      "file": "lib/suggestions.ts",
+      "line": 15,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "proposeNewTask",
+      "file": "lib/suggestions.ts",
+      "line": 59,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "proposeNewGoal",
+      "file": "lib/suggestions.ts",
+      "line": 82,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "listSuggestions",
+      "file": "lib/suggestions.ts",
+      "line": 103,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "acceptSuggestion",
+      "file": "lib/suggestions.ts",
+      "line": 121,
+      "reason": "uses `Goal`, which mentions `Concluidas`, a class or library type"
+    },
+    {
+      "name": "rejectSuggestion",
+      "file": "lib/suggestions.ts",
+      "line": 233,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "createTask",
+      "file": "lib/tasks.ts",
+      "line": 92,
+      "reason": "uses `CreateTaskInput`, which mentions `JSON`, a class or library type"
+    },
+    {
+      "name": "listTasks",
+      "file": "lib/tasks.ts",
+      "line": 128,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "completeTask",
+      "file": "lib/tasks.ts",
+      "line": 146,
+      "reason": "uses `EVENTO_ORIGENS`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "updateTask",
+      "file": "lib/tasks.ts",
+      "line": 214,
+      "reason": "uses `UpdateTaskInput`, which mentions `JSON`, a class or library type"
+    },
+    {
+      "name": "adiarTask",
+      "file": "lib/tasks.ts",
+      "line": 294,
+      "reason": "uses `EVENTO_ORIGENS`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "listEventos",
+      "file": "lib/tasks.ts",
+      "line": 304,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "listTasksEstagnadas",
+      "file": "lib/tasks.ts",
+      "line": 332,
+      "reason": "uses `TaskEstagnada`, which mentions `TaskEvento`, a class or library type"
+    },
+    {
+      "name": "searchTasks",
+      "file": "lib/tasks.ts",
+      "line": 362,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "cortarEntradasVencidas",
+      "file": "lib/timeEntries.ts",
+      "line": 34,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "startTimeEntry",
+      "file": "lib/timeEntries.ts",
+      "line": 79,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "startTimeEntryBestEffort",
+      "file": "lib/timeEntries.ts",
+      "line": 146,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "closeOpenTimeEntry",
+      "file": "lib/timeEntries.ts",
+      "line": 158,
+      "reason": "uses `TIME_ENTRY_END_REASONS`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "closeAnyOpenTimeEntry",
+      "file": "lib/timeEntries.ts",
+      "line": 176,
+      "reason": "uses `TIME_ENTRY_END_REASONS`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "sumTimeEntriesMs",
+      "file": "lib/timeEntries.ts",
+      "line": 192,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "executarTranscricaoReal",
+      "file": "lib/transcricao.ts",
+      "line": 12,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "transcreverAudio",
+      "file": "lib/transcricao.ts",
+      "line": 20,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "parseTranscriptStream",
+      "file": "lib/transcripts.ts",
+      "line": 315,
+      "reason": "uses `AgregadoTranscript`, which mentions `FIRST`, a class or library type"
+    },
+    {
+      "name": "lerSessao",
+      "file": "lib/transcripts.ts",
+      "line": 691,
+      "reason": "uses `ResultadoLeituraSessao`, which mentions `Design`, a class or library type"
+    },
+    {
+      "name": "listarSessoesRecentes",
+      "file": "lib/transcripts.ts",
+      "line": 883,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "limparCacheTranscripts",
+      "file": "lib/transcripts.ts",
+      "line": 1015,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "limparCacheDescobertaTranscripts",
+      "file": "lib/transcripts.ts",
+      "line": 1025,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "limparTodosCachesTranscripts",
+      "file": "lib/transcripts.ts",
+      "line": 1035,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "UrlInseguraError",
+      "file": "lib/urlSafety.ts",
+      "line": 6,
+      "reason": "class: extends another class"
+    },
+    {
+      "name": "assertUrlEhSeguraParaFetch",
+      "file": "lib/urlSafety.ts",
+      "line": 59,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "isValidPriority",
+      "file": "lib/validation.ts",
+      "line": 29,
+      "reason": "uses `PRIORITIES`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "isValidSuggestionKind",
+      "file": "lib/validation.ts",
+      "line": 46,
+      "reason": "uses `SUGGESTION_KINDS`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "isValidPerfilObservacaoOrigem",
+      "file": "lib/validation.ts",
+      "line": 52,
+      "reason": "uses `PERFIL_OBSERVACAO_ORIGENS`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "assertValidPerfilObservacaoOrigem",
+      "file": "lib/validation.ts",
+      "line": 55,
+      "reason": "uses `PERFIL_OBSERVACAO_ORIGENS`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "isValidEmailDigestConta",
+      "file": "lib/validation.ts",
+      "line": 64,
+      "reason": "uses `EMAIL_DIGEST_CONTAS`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "assertValidEmailDigestConta",
+      "file": "lib/validation.ts",
+      "line": 67,
+      "reason": "uses `EMAIL_DIGEST_CONTAS`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "isValidEmailDigestClassificacao",
+      "file": "lib/validation.ts",
+      "line": 76,
+      "reason": "uses `EMAIL_DIGEST_CLASSIFICACOES`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "assertValidEmailDigestClassificacao",
+      "file": "lib/validation.ts",
+      "line": 79,
+      "reason": "uses `EMAIL_DIGEST_CLASSIFICACOES`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "isValidEmailDigestStatus",
+      "file": "lib/validation.ts",
+      "line": 88,
+      "reason": "uses `EMAIL_DIGEST_STATUSES`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "assertValidEmailDigestStatus",
+      "file": "lib/validation.ts",
+      "line": 91,
+      "reason": "uses `EMAIL_DIGEST_STATUSES`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "isValidWorkspace",
+      "file": "lib/validation.ts",
+      "line": 115,
+      "reason": "uses `WORKSPACES_CONFIG`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "isValidStatus",
+      "file": "lib/validation.ts",
+      "line": 119,
+      "reason": "uses `STATUSES`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "assertValidWorkspace",
+      "file": "lib/validation.ts",
+      "line": 123,
+      "reason": "uses `WORKSPACES_CONFIG`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "assertValidStatus",
+      "file": "lib/validation.ts",
+      "line": 130,
+      "reason": "uses `STATUSES`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "isValidGoalStatus",
+      "file": "lib/validation.ts",
+      "line": 142,
+      "reason": "uses `GOAL_STATUSES`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "assertValidGoalStatus",
+      "file": "lib/validation.ts",
+      "line": 145,
+      "reason": "uses `GOAL_STATUSES`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "isValidEndReason",
+      "file": "lib/validation.ts",
+      "line": 157,
+      "reason": "uses `TIME_ENTRY_END_REASONS`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "isValidEstadoSessao",
+      "file": "lib/validation.ts",
+      "line": 168,
+      "reason": "uses `ESTADOS_SESSAO`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "montarSinal",
+      "file": "lib/vigiaVivo.ts",
+      "line": 26,
+      "reason": "uses `SinalVivo`, which mentions `ISO`, a class or library type"
+    },
+    {
+      "name": "decidirAvisoPcDesligado",
+      "file": "lib/vigiaVivo.ts",
+      "line": 44,
+      "reason": "uses `SinalVivo`, which mentions `ISO`, a class or library type"
+    },
+    {
+      "name": "topicoVivo",
+      "file": "lib/vigiaVivo.ts",
+      "line": 64,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "enviarSinalVivo",
+      "file": "lib/vigiaVivo.ts",
+      "line": 70,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    },
+    {
+      "name": "logWork",
+      "file": "lib/worklog.ts",
+      "line": 57,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "listWorkLogsBySession",
+      "file": "lib/worklog.ts",
+      "line": 75,
+      "reason": "fora dos lotes 1 e 2 da F1"
+    },
+    {
+      "name": "calcularBootAtArredondado",
+      "file": "lib/sessaoClaude.ts",
+      "line": 115,
+      "reason": "devolve Date: o wire do rust-anything 5.1.0 nao transporta Date (port existe e foi conferido pelo caminho JSON); volta na F3"
+    },
+    {
+      "name": "decodificarCursor",
+      "file": "lib/paginacaoTarefas.ts",
+      "line": 51,
+      "reason": "devolve Date: o wire do rust-anything 5.1.0 nao transporta Date (port existe e foi conferido pelo caminho JSON); volta na F3"
+    }
+  ]
+}

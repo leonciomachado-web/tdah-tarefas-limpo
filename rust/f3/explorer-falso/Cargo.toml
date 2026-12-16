@@ -1,0 +1,12 @@
+[package]
+name = "explorer-falso"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Programa falso para as sondas da F3: grava a linha de comando crua e sai, no lugar de explorer.exe (e, na fatia de abrir-claude, cmd.exe e powershell.exe)"
+
+[[bin]]
+name = "explorer"
+path = "src/main.rs"
+
+[workspace]

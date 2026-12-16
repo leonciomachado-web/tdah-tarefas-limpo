@@ -1,0 +1,488 @@
+{
+ "byday.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-05T11:00",
+    "fim": "2026-08-05T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-07T11:00",
+    "fim": "2026-08-07T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-10T11:00",
+    "fim": "2026-08-10T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-12T11:00",
+    "fim": "2026-08-12T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-14T11:00",
+    "fim": "2026-08-14T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-17T11:00",
+    "fim": "2026-08-17T12:00",
+    "titulo": "Base"
+   }
+  ]
+ },
+ "cancelado_serie.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-10T11:00",
+    "fim": "2026-08-10T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-17T11:00",
+    "fim": "2026-08-17T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-24T11:00",
+    "fim": "2026-08-24T12:00",
+    "titulo": "Base"
+   }
+  ]
+ },
+ "cancelado_simples.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-04T11:00",
+    "fim": "2026-08-04T11:00",
+    "titulo": "vivo"
+   }
+  ]
+ },
+ "cancelado_uid_repetido.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T12:00",
+    "titulo": "Base"
+   }
+  ]
+ },
+ "count_cruza_janela.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T09:00",
+    "fim": "2026-08-03T10:00",
+    "titulo": "C"
+   },
+   {
+    "inicio": "2026-08-10T09:00",
+    "fim": "2026-08-10T10:00",
+    "titulo": "C"
+   },
+   {
+    "inicio": "2026-08-17T09:00",
+    "fim": "2026-08-17T10:00",
+    "titulo": "C"
+   }
+  ]
+ },
+ "data_quebrada.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-04T11:00",
+    "fim": "2026-08-04T11:00",
+    "titulo": "bom"
+   }
+  ]
+ },
+ "dia_inteiro.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T00:00",
+    "fim": "2026-08-04T00:00",
+    "titulo": "D"
+   }
+  ]
+ },
+ "dia_inteiro_recorrente.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T00:00",
+    "fim": "2026-08-04T00:00",
+    "titulo": "DR"
+   },
+   {
+    "inicio": "2026-08-10T00:00",
+    "fim": "2026-08-11T00:00",
+    "titulo": "DR"
+   },
+   {
+    "inicio": "2026-08-17T00:00",
+    "fim": "2026-08-18T00:00",
+    "titulo": "DR"
+   }
+  ]
+ },
+ "duration.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T13:15",
+    "titulo": "Du"
+   }
+  ]
+ },
+ "escapes.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T11:00",
+    "titulo": "a, b; c\\ d\n e"
+   }
+  ]
+ },
+ "exdate.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-10T11:00",
+    "fim": "2026-08-10T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-17T11:00",
+    "fim": "2026-08-17T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-24T11:00",
+    "fim": "2026-08-24T12:00",
+    "titulo": "Base"
+   }
+  ]
+ },
+ "fim_da_janela.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-31T23:59",
+    "fim": "2026-08-31T23:59",
+    "titulo": "Fim"
+   }
+  ]
+ },
+ "flutuante.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T09:00",
+    "fim": "2026-08-03T10:00",
+    "titulo": "F"
+   }
+  ]
+ },
+ "linha_dobrada.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T11:00",
+    "titulo": "Linha muito longa"
+   }
+  ]
+ },
+ "mensal_byday.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-11T11:00",
+    "fim": "2026-08-11T12:00",
+    "titulo": "Base"
+   }
+  ]
+ },
+ "recorrencia_antes.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-10T11:00",
+    "fim": "2026-08-10T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-17T11:00",
+    "fim": "2026-08-17T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-24T11:00",
+    "fim": "2026-08-24T12:00",
+    "titulo": "Base"
+   }
+  ]
+ },
+ "recorrencia_cancelada.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-10T11:00",
+    "fim": "2026-08-10T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-17T11:00",
+    "fim": "2026-08-17T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-24T11:00",
+    "fim": "2026-08-24T12:00",
+    "titulo": "Base"
+   }
+  ]
+ },
+ "recorrencia_depois.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-10T11:00",
+    "fim": "2026-08-10T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-17T11:00",
+    "fim": "2026-08-17T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-24T11:00",
+    "fim": "2026-08-24T12:00",
+    "titulo": "Base"
+   }
+  ]
+ },
+ "regra_quebrada.ics": {
+  "erro": "Invalid FREQ value: XYZ"
+ },
+ "sem_dtend.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T11:00",
+    "titulo": "S"
+   }
+  ]
+ },
+ "sem_dtend_recorrente.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T11:00",
+    "titulo": "SR"
+   },
+   {
+    "inicio": "2026-08-04T11:00",
+    "fim": "2026-08-04T11:00",
+    "titulo": "SR"
+   }
+  ]
+ },
+ "sem_summary.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T11:00",
+    "titulo": "(sem título)"
+   }
+  ]
+ },
+ "semanal.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-10T11:00",
+    "fim": "2026-08-10T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-17T11:00",
+    "fim": "2026-08-17T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-24T11:00",
+    "fim": "2026-08-24T12:00",
+    "titulo": "Base"
+   }
+  ]
+ },
+ "simples.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T12:00",
+    "titulo": "Base"
+   }
+  ]
+ },
+ "summary_parametro.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T11:00",
+    "titulo": {
+     "params": {
+      "LANGUAGE": "pt-BR"
+     },
+     "val": "Com parametro"
+    }
+   }
+  ]
+ },
+ "tzid_horario_verao.ics": {
+  "eventos": []
+ },
+ "tzid_horario_verao_agosto.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T10:00",
+    "fim": "2026-08-03T11:00",
+    "titulo": "DST2"
+   },
+   {
+    "inicio": "2026-08-10T10:00",
+    "fim": "2026-08-10T11:00",
+    "titulo": "DST2"
+   },
+   {
+    "inicio": "2026-08-17T10:00",
+    "fim": "2026-08-17T11:00",
+    "titulo": "DST2"
+   },
+   {
+    "inicio": "2026-08-24T10:00",
+    "fim": "2026-08-24T11:00",
+    "titulo": "DST2"
+   },
+   {
+    "inicio": "2026-08-31T10:00",
+    "fim": "2026-08-31T11:00",
+    "titulo": "DST2"
+   }
+  ]
+ },
+ "tzid_iana.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T10:00",
+    "fim": "2026-08-03T11:00",
+    "titulo": "NY"
+   }
+  ]
+ },
+ "tzid_windows.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T09:00",
+    "fim": "2026-08-03T10:00",
+    "titulo": "W"
+   }
+  ]
+ },
+ "uid_numerico.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T11:00",
+    "titulo": "dois"
+   },
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T11:00",
+    "titulo": "dez"
+   },
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T11:00",
+    "titulo": "texto"
+   }
+  ]
+ },
+ "uid_repetido.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-04T11:00",
+    "fim": "2026-08-04T11:00",
+    "titulo": "outro"
+   }
+  ]
+ },
+ "until.ics": {
+  "eventos": [
+   {
+    "inicio": "2026-08-03T11:00",
+    "fim": "2026-08-03T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-04T11:00",
+    "fim": "2026-08-04T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-05T11:00",
+    "fim": "2026-08-05T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-06T11:00",
+    "fim": "2026-08-06T12:00",
+    "titulo": "Base"
+   },
+   {
+    "inicio": "2026-08-07T11:00",
+    "fim": "2026-08-07T12:00",
+    "titulo": "Base"
+   }
+  ]
+ }
+}

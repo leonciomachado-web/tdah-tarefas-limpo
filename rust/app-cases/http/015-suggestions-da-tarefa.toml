@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/suggestions?taskId=cmx3cbynj0007mkiohrvk2x8l"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch"

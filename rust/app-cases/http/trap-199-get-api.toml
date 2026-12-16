@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/?status=accepted"
+
+[response]
+status = 308
+optional_headers = []
+
+[response.headers]
+location = "/api?status=accepted"
+refresh = "0;url=/api?status=accepted"

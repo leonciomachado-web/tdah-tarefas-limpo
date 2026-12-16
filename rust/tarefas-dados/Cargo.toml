@@ -1,0 +1,18 @@
+[package]
+name = "tarefas-dados"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Camada de dados (sqlx) que reproduz as consultas do Prisma do app Tarefas (F2)"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+getrandom = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "macros", "derive"] }
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "io-util"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

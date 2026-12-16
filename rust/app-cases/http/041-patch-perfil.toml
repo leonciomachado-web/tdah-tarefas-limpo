@@ -1,0 +1,16 @@
+[request]
+method = "PATCH"
+path = "/api/perfil-tdah"
+body = '{"gatilhos":"Gatilho fictício"}'
+
+[request.headers]
+Content-Type = "application/json"
+Origin = "http://127.0.0.1:3110"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "RSC, Next-Router-State-Tree, Next-Router-Prefetch"
