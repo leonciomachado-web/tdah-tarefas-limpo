@@ -38,8 +38,10 @@ things, neither required for the app to function:
 - **Suggestions**: an MCP server (`mcp-server/`) exposes tools
   (`propose_deadline`, `propose_planned_for`, `propose_breakdown`, etc.)
   that an AI session can call to suggest a deadline/date/subtask breakdown;
-  it never writes to the task directly, it only creates a suggestion you
+  a proposal never changes the task, it only creates a suggestion you
   accept or discard (a `⟡ N` marker on the task plus a tray in the header).
+  The same server also has tools that write directly (`create_task`,
+  `update_task`, `complete_task`), meant for when you explicitly ask for it.
 - **Auto-log**: a hook automatically records, at the end of every Claude
   Code response, a summary of what was done and in which workspace
   (inferred from the session's `cwd`), visible in the `/worklog` timeline.
