@@ -15,6 +15,11 @@ async fn main() {
             tarefas_jobs::executar(nome, &ctx).await
         }
         [cmd, origem, destino] if cmd == "snapshot" => tarefas_jobs::snapshot::executar(origem, destino).await,
+        // Coletor do `vigia-prazos`: só lê os bancos e grava os dois JSON.
+        [cmd] if cmd == tarefas_jobs::vigia_coletar::NOME => tarefas_jobs::vigia_coletar::executar(None).await,
+        [cmd, saida] if cmd == tarefas_jobs::vigia_coletar::NOME => {
+            tarefas_jobs::vigia_coletar::executar(Some(saida)).await
+        }
         _ => {
             eprintln!("uso: tarefas-jobs job <nome>   (nomes: {})", tarefas_jobs::JOBS.join(", "));
             2

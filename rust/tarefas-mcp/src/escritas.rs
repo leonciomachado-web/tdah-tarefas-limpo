@@ -15,11 +15,13 @@ pub async fn chamar(pool: &SqlitePool, nome: &str, mut args: Map<String, Value>)
             // A rotina revisar-goals marca o que cria (`TAREFAS_ORIGEM_AUTO=1`).
             let auto = std::env::var("TAREFAS_ORIGEM_AUTO").is_ok_and(|v| v == "1");
             let origem = if auto { "auto" } else { "mcp" };
+            validar_prazo_criacao(pool, &args).await?;
             tarefas_api::criar_tarefa_json(pool, &Value::Object(args), origem).await
         }
         "update_task" => {
             let id = texto(&args, "id");
             args.shift_remove("id");
+            validar_prazo_edicao(pool, &id, &args).await?;
             tarefas_api::atualizar_tarefa_json(pool, &id, &args, "mcp").await
         }
         "complete_task" => tarefas_api::concluir_tarefa_json(pool, &texto(&args, "id"), "mcp").await,
@@ -88,6 +90,68 @@ pub async fn chamar(pool: &SqlitePool, nome: &str, mut args: Map<String, Value>)
         "log_work" => crate::diario::log_work(pool, &args).await,
         _ => leituras::chamar(pool, nome, &args).await,
     }
+}
+
+/// Trava de prazo só no MCP (decisão do usuário em 18/12/2026, tarefa 4b): a UI não muda.
+/// Rejeita prazo vazio e filha com prazo depois da mãe. Tarefa vencida passa.
+fn prazo_ok(v: Option<&Value>) -> Option<&str> {
+    v.and_then(Value::as_str).map(str::trim).filter(|d| !d.is_empty())
+}
+
+fn filha_depois_da_mae(filha: &str, mae: &str) -> Result<(), String> {
+    if filha > mae {
+        return Err(format!(
+            "deadline {filha} é depois do prazo da tarefa-mãe ({mae}); ajuste o prazo da filha ou da mãe"
+        ));
+    }
+    Ok(())
+}
+
+async fn prazo_da_mae(pool: &SqlitePool, parent_id: &str) -> Result<Option<String>, String> {
+    let mae = tasks::buscar_task(pool, parent_id).await.map_err(erro)?;
+    Ok(mae.and_then(|m| m.deadline).filter(|d| !d.trim().is_empty()))
+}
+
+async fn validar_prazo_criacao(pool: &SqlitePool, args: &Map<String, Value>) -> Result<(), String> {
+    let recorrente = args.get("frequency").is_some_and(|f| !f.is_null());
+    let deadline = prazo_ok(args.get("deadline"));
+    if deadline.is_none() && !recorrente {
+        return Err("deadline obrigatório (AAAA-MM-DD): toda tarefa criada pelo MCP leva prazo".into());
+    }
+    if let (Some(filha), Some(pai)) = (deadline, prazo_ok(args.get("parentId"))) {
+        if let Some(mae) = prazo_da_mae(pool, pai).await? {
+            filha_depois_da_mae(filha, &mae)?;
+        }
+    }
+    Ok(())
+}
+
+async fn validar_prazo_edicao(pool: &SqlitePool, id: &str, args: &Map<String, Value>) -> Result<(), String> {
+    if let Some(d) = args.get("deadline") {
+        if prazo_ok(Some(d)).is_none() {
+            return Err("deadline não pode ficar vazio: toda tarefa leva prazo".into());
+        }
+    }
+    if !args.contains_key("deadline") && !args.contains_key("parentId") {
+        return Ok(());
+    }
+    if args.get("status").and_then(Value::as_str) == Some("done") {
+        return Ok(());
+    }
+    let atual = tasks::buscar_task(pool, id).await.map_err(erro)?;
+    let filha = prazo_ok(args.get("deadline")).map(str::to_string).or_else(|| {
+        atual.as_ref().and_then(|t| t.deadline.clone()).filter(|d| !d.trim().is_empty())
+    });
+    let pai = match args.get("parentId") {
+        Some(v) => prazo_ok(Some(v)).map(str::to_string),
+        None => atual.as_ref().and_then(|t| t.parent_id.clone()),
+    };
+    if let (Some(filha), Some(pai)) = (filha, pai) {
+        if let Some(mae) = prazo_da_mae(pool, &pai).await? {
+            filha_depois_da_mae(&filha, &mae)?;
+        }
+    }
+    Ok(())
 }
 
 /// Um texto que o schema já garantiu.
@@ -187,5 +251,33 @@ mod testes {
         let erro = chamar(&pool, "propose_planned_for", args).await.unwrap_err();
         assert!(erro.contains("recorrente"), "{erro}");
         assert!(suggestions::listar(&pool, None, None).await.unwrap().is_empty());
+    }
+
+    #[tokio::test]
+    async fn trava_de_prazo_do_mcp() {
+        let pool = banco("mcp-trava-prazo").await;
+        let obj = |v: Value| match v {
+            Value::Object(m) => m,
+            _ => unreachable!(),
+        };
+        // sem prazo: recusa
+        let e = chamar(&pool, "create_task", obj(serde_json::json!({"title": "a", "workspace": "pessoal"}))).await.unwrap_err();
+        assert!(e.contains("deadline obrigatório"), "{e}");
+        // mãe com prazo
+        let mae = chamar(&pool, "create_task", obj(serde_json::json!({"title": "mae", "workspace": "pessoal", "deadline": "2026-12-20"}))).await.unwrap();
+        let mae_id = serde_json::from_str::<Value>(&mae).unwrap()["id"].as_str().unwrap().to_string();
+        // filha depois da mãe: recusa
+        let e = chamar(&pool, "create_task", obj(serde_json::json!({"title": "f", "workspace": "pessoal", "deadline": "2026-12-21", "parentId": mae_id}))).await.unwrap_err();
+        assert!(e.contains("depois do prazo da tarefa-mãe"), "{e}");
+        // filha no mesmo dia: passa
+        let f = chamar(&pool, "create_task", obj(serde_json::json!({"title": "f", "workspace": "pessoal", "deadline": "2026-12-20", "parentId": mae_id}))).await.unwrap();
+        let f_id = serde_json::from_str::<Value>(&f).unwrap()["id"].as_str().unwrap().to_string();
+        // limpar prazo: recusa; adiar filha: recusa; vencida/planejar sem mexer no prazo: passa
+        let e = chamar(&pool, "update_task", obj(serde_json::json!({"id": f_id, "deadline": null}))).await.unwrap_err();
+        assert!(e.contains("não pode ficar vazio"), "{e}");
+        let e = chamar(&pool, "update_task", obj(serde_json::json!({"id": f_id, "deadline": "2026-12-25"}))).await.unwrap_err();
+        assert!(e.contains("depois do prazo da tarefa-mãe"), "{e}");
+        chamar(&pool, "update_task", obj(serde_json::json!({"id": f_id, "plannedFor": "2026-12-30"}))).await.unwrap();
+        chamar(&pool, "update_task", obj(serde_json::json!({"id": f_id, "deadline": "2026-12-10"}))).await.unwrap();
     }
 }

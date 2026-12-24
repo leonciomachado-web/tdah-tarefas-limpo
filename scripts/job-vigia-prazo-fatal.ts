@@ -3,7 +3,7 @@
 // Plano: docs/plano-alerta-prazo-fatal-celular-2026-11-24.md
 //
 // Tarefa fatal = aberta, com deadline e "#fatal" na descrição. Para cada uma, dispara o
-// degrau devido (lib/prazoFatal.ts): push ntfy prioridade 5 + push Pushover prioridade 1.
+// degrau devido (lib/prazoFatal.ts): push ntfy prioridade 5 (único canal desde 18/12/2026: Pushover removido).
 // Nos degraus "confirmar" e "ultima" o alerta é reenviado a cada ~10 min até concluir a tarefa
 // ou chegar o prazo. A ligação pelo Twilio (_sistema/rotinas/twilio-ligar.ps1) só sai com
 // VIGIA_LIGAR=1 (desligada em 24/11: o filtro de chamada do Android a derruba). Concluir a
@@ -17,7 +17,7 @@ import { prisma, initPrisma } from "../lib/prisma.ts";
 import { chaveEstado, degrauDevido, ehFatal, ligaNoDegrau, textoAlerta, comTitulos, type Degrau } from "../lib/prazoFatal.ts";
 import { topicoAlerta, topicoAlertaEhPublicoPadrao } from "../lib/ntfy.ts";
 import { enviarSinalVivo, montarSinal } from "../lib/vigiaVivo.ts";
-import { botaoJaEnviei, chavesPausadas, MAX_PAUSAS, ntfyPulado, lerRespostas, pausaAte, separarPausas, textoConfirmacaoPausa, topicoRespostaValido } from "./vigia-prazo-fatal-resposta.ts";
+import { botaoJaEnviei, chavesPausadas, MAX_PAUSAS, ntfyPulado, pausaVale, lerRespostas, pausaAte, separarPausas, textoConfirmacaoPausa, topicoRespostaValido } from "./vigia-prazo-fatal-resposta.ts";
 
 const ESTADO = "E:/work/_sistema/rotinas/estado/vigia-prazo-fatal.json";
 const LIGAR = "E:\\work\\_sistema\\rotinas\\twilio-ligar.ps1";
@@ -38,22 +38,6 @@ function carregarEstado(): Estado {
   return { degraus: bruto ?? {}, ultimo: {}, inicio: {}, pausadoAte: {}, pausas: {} };
 }
 const estado = carregarEstado();
-
-// Pushover (24/11): prioridade 1 (alta) toca e vibra no silencioso com o volume escolhido no app.
-// A prioridade 2 (emergência) veio muda no celular do usuário; por isso o reenvio é feito aqui, não por ela.
-// Chaves em variáveis de usuário PUSHOVER_TOKEN e PUSHOVER_USER. Sem elas, só o ntfy (aviso no log).
-async function pushPushover(titulo: string, mensagem: string): Promise<boolean> {
-  const token = process.env.PUSHOVER_TOKEN;
-  const user = process.env.PUSHOVER_USER;
-  if (!token || !user) return false;
-  const r = await fetch("https://api.pushover.net/1/messages.json", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ token, user, title: titulo, message: mensagem, priority: "1" }),
-  });
-  if (!r.ok) throw new Error(`pushover respondeu ${r.status}`);
-  return true;
-}
 
 async function push(titulo: string, mensagem: string, confirmacao = false): Promise<void> {
   const url = process.env.NTFY_URL;
@@ -106,7 +90,7 @@ if (topicoRespostaValido(topicoResposta) && process.env.NTFY_URL) {
         // Só registra a pausa se a confirmação chegou ao tópico; senão a resposta é relida na próxima rodada.
         await push(tx.titulo, tx.mensagem, true);
         for (const c of pausar) { estado.pausadoAte[c] = ate.toISOString(); estado.pausas[c] = (estado.pausas[c] ?? 0) + 1; }
-        console.log(`"Já enviei": ntfy de ${pausar.length} escada(s) pausado até ${ate.toISOString()}; Pushover segue; tarefas seguem abertas`);
+        console.log(`"Já enviei": ntfy de ${pausar.length} escada(s) pausado até ${ate.toISOString()}; menos o degrau ultima; tarefas seguem abertas`);
       }
     }
     // Chegou aqui sem exceção: as respostas foram tratadas (pausadas ou ignoradas).
@@ -132,7 +116,6 @@ for (const t of fatais) {
 
 console.log(
   `${agora.toISOString()} fatais abertas: ${fatais.length}; degraus a disparar: ${[...porDegrau.keys()].join(", ") || "nenhum"}; ` +
-    `pushover: ${process.env.PUSHOVER_TOKEN && process.env.PUSHOVER_USER ? "configurado" : "AUSENTE"}; ` +
     `topico do alerta: ${topicoAlertaEhPublicoPadrao() ? "padrao (leitura exige login)" : "NTFY_TOPICO_PRAZO"}`,
 );
 
@@ -143,25 +126,19 @@ for (const [degrau, g] of porDegrau) {
   try {
     const comLigacao = ligaNoDegrau(degrau) && process.env.VIGIA_LIGAR === "1";
     if (simular) {
-      console.log(`[simular] push ${ntfyPulado(g.chaves.map((c) => c.chave), estado.pausadoAte, agora) ? "(ntfy PAUSADO) " : "ntfy 5 "}+ pushover 1 "${tx.titulo}: ${tx.mensagem}"${comLigacao ? " + LIGAÇÃO" : ""}`);
+      console.log(`[simular] push ${pausaVale(degrau) && ntfyPulado(g.chaves.map((c) => c.chave), estado.pausadoAte, agora) ? "(ntfy PAUSADO) " : "ntfy 5 "}"${tx.titulo}: ${tx.mensagem}"${comLigacao ? " + LIGAÇÃO" : ""}`);
     } else {
-      // Cada canal é independente: o alerta conta como enviado se ao menos um chegou ao servidor.
-      // A pausa do botão "Já enviei" suprime só o ntfy; Pushover (e ligação) seguem o calendário.
-      const pulaNtfy = ntfyPulado(g.chaves.map((c) => c.chave), estado.pausadoAte, agora);
-      const resultados = await Promise.allSettled([pulaNtfy ? Promise.resolve() : push(tx.titulo, tx.mensagem), pushPushover(tx.titulo, tx.mensagem)]);
-      const [rn, rp] = resultados;
-      if (rn.status === "rejected") console.error(`ERRO ntfy no degrau ${degrau}: ${(rn.reason as Error).message}`);
-      if (rp.status === "rejected") console.error(`ERRO pushover no degrau ${degrau}: ${(rp.reason as Error).message}`);
-      if (rp.status === "fulfilled" && !rp.value) console.error("AVISO: PUSHOVER_TOKEN/PUSHOVER_USER ausentes; só o ntfy foi usado");
-      const chegou = pulaNtfy || rn.status === "fulfilled" || (rp.status === "fulfilled" && rp.value);
-      if (!chegou) throw new Error("nenhum canal entregou o alerta");
+      // Único canal: ntfy. Falhou = não conta como enviado; a próxima rodada (10 min) tenta de novo.
+      // A pausa do botão "Já enviei" suprime o ntfy, menos no degrau "ultima" (sem segundo canal).
+      const pulaNtfy = pausaVale(degrau) && ntfyPulado(g.chaves.map((c) => c.chave), estado.pausadoAte, agora);
+      if (!pulaNtfy) await push(tx.titulo, tx.mensagem);
       if (comLigacao) ligar(tx.fala);
       for (const { chave, marcar } of g.chaves) {
         estado.degraus[chave] = [...new Set([...(estado.degraus[chave] ?? []), ...marcar])];
         estado.ultimo[chave] = agora.toISOString();
         estado.inicio[chave] ??= agora.toISOString();
       }
-      console.log(`enviado: ${degrau} (${g.chaves.length} tarefa(s)) ntfy=${pulaNtfy ? "pausado" : rn.status} pushover=${rp.status}`);
+      console.log(`enviado: ${degrau} (${g.chaves.length} tarefa(s)) ntfy=${pulaNtfy ? "pausado" : "fulfilled"}`);
     }
   } catch (e) {
     erro = true; // não marca como enviado: tenta de novo na próxima rodada

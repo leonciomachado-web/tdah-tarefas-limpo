@@ -31,5 +31,24 @@ const reqInvalido = new Request("http://localhost/api/goals", { method: "POST", 
 const respostaInvalida = await POST(reqInvalido as never);
 ok(respostaInvalida.status === 400, "POST /api/goals com title vazio devolve 400");
 
+// 5. PATCH /api/goals/[id] conclui, grava completedAt e rejeita status invalido ou id inexistente.
+const { PATCH } = await import("../app/api/goals/[id]/route.ts");
+const patch = (id: string, corpo: unknown) =>
+  PATCH(new Request(`http://localhost/api/goals/${id}`, { method: "PATCH", body: JSON.stringify(corpo) }) as never, {
+    params: { id },
+  });
+const respConcluir = await patch(goalCriado.id, { status: "concluido" });
+const corpoConcluir = await respConcluir.json();
+ok(respConcluir.status === 200 && corpoConcluir.goal.status === "concluido", "PATCH status concluido devolve 200 e o Goal concluido");
+ok(corpoConcluir.goal.completedAt !== null, "concluir grava completedAt");
+const arvoreDepois = await (await GET()).json();
+ok(arvoreDepois.goals[0].status === "concluido", "GET reflete o Goal concluido");
+const respReabrir = await patch(goalCriado.id, { status: "ativo" });
+const corpoReabrir = await respReabrir.json();
+ok(respReabrir.status === 200 && corpoReabrir.goal.completedAt === null, "reabrir zera completedAt");
+ok((await patch(goalCriado.id, { status: "inventado" })).status === 400, "status invalido devolve 400");
+ok((await patch(goalCriado.id, {})).status === 400, "corpo sem status devolve 400");
+ok((await patch("id-que-nao-existe", { status: "concluido" })).status === 400, "id inexistente devolve 400");
+
 void createGoal;
 report();

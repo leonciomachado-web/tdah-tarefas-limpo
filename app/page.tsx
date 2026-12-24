@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { DndContext, PointerSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import AgendaColuna from "./components/AgendaColuna";
 import LaneLateral from "./components/LaneLateral";
 import TarefaDetalhe from "./components/TarefaDetalhe";
+import NovoPainel from "./components/NovoPainel";
 import { useResizableWidth } from "./components/useResizableWidth";
 import { useZoomNivel, NIVEIS_ZOOM } from "./components/useZoomNivel";
 import type { AgendaResponse, AlvoDrop, Suggestion, TarefaAgenda } from "./components/agendaTypes";
@@ -42,6 +43,10 @@ export default function AgendaPage() {
   const [bandejaNewGoalAberta, setBandejaNewGoalAberta] = useState(false);
   const [tarefaSelecionadaId, setTarefaSelecionadaId] = useState<string | null>(null);
   const [atualizando, setAtualizando] = useState(false);
+  const [novoAberto, setNovoAberto] = useState(false);
+  const [avisoCriado, setAvisoCriado] = useState<string | null>(null);
+  // Estável: o painel registra o Esc num efeito que depende desta função.
+  const fecharNovo = useCallback(() => setNovoAberto(false), []);
 
   const quickAddRefs = useRef<Record<string, HTMLInputElement | null>>({});
 
@@ -204,7 +209,7 @@ export default function AgendaPage() {
   async function handleAtualizar() {
     setAtualizando(true);
     try {
-      await Promise.all([refresh(), refreshSuggestions()]);
+      await Promise.all([refresh(), refreshSuggestions(), refreshAlertasJob()]);
     } finally {
       setAtualizando(false);
     }
@@ -541,6 +546,10 @@ export default function AgendaPage() {
           >
             TASKS
           </span>
+          <button onClick={() => { setAvisoCriado(null); setNovoAberto(true); }} style={estiloBotao({ ativo: true })}>
+            + Novo
+          </button>
+          {avisoCriado ? <span role="status" style={{ fontSize: 12, color: CORES.verde }}>{avisoCriado}</span> : null}
 
           <div style={{ display: "flex", alignItems: "center", gap: 3 }}>
             <button onClick={irAnterior} aria-label="previous" style={estiloBotao()}>
@@ -682,6 +691,10 @@ export default function AgendaPage() {
 
           <Link href="/sessoes" style={estiloLink()}>
             Sessions
+          </Link>
+
+          <Link href="/orquestrador" style={estiloLink()}>
+            Orquestrador
           </Link>
 
           <Link href="/roadmap" style={estiloLink()}>
@@ -992,6 +1005,16 @@ export default function AgendaPage() {
             onClose={() => setTarefaSelecionadaId(null)}
             onSave={handleSalvarDetalhe}
             onAbrirDetalhe={setTarefaSelecionadaId}
+          />
+        ) : null}
+        {novoAberto ? (
+          <NovoPainel
+            onClose={fecharNovo}
+            onCriado={(aviso) => {
+              setAvisoCriado(aviso);
+              // refresh() lê from/to do render atual.
+              refresh();
+            }}
           />
         ) : null}
       </main>

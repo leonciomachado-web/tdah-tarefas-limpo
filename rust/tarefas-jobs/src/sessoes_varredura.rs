@@ -120,7 +120,8 @@ pub async fn rodar(pool: &SqlitePool, aguardando: &[Pendente], agora: Ms) -> Res
     let envio = ntfy::enviar(&ntfy::Notificacao {
         titulo: "Tarefas: sessao aguardando aprovacao",
         mensagem: &corpo,
-        prioridade: 5,
+        // 4 e nao 5: no mesmo topico, a 5 toca como o alarme de prazo fatal.
+        prioridade: 4,
         topico: Some(&topico),
     })
     .await;

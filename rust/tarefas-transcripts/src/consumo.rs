@@ -11,7 +11,7 @@ use crate::{LeituraSessao, Relogio, Transcripts, Uso, datas};
 use chrono::{DateTime, Offset, TimeZone, Utc};
 use indexmap::IndexMap;
 
-pub const DATA_TABELA_PRECOS: &str = "2026-09-29";
+pub const DATA_TABELA_PRECOS: &str = "2026-12-23";
 pub const FUSO_UI: &str = "America/Sao_Paulo";
 const ESCOPO_MTIME_MINIMO_DIAS: f64 = 8.0;
 const HORA_MS: i64 = 3_600_000;
@@ -20,16 +20,40 @@ const DIA_MS: i64 = 86_400_000;
 /// `PRECOS` de `custoTokens.ts`: (modelo, entrada, saída, multiplicador de leitura de cache).
 const PRECOS: &[(&str, f64, f64, Option<f64>)] = &[
     ("claude-sonnet-5", 2.0, 10.0, None),
-    ("claude-sonnet-5-5", 2.0, 10.0, None),
+    ("claude-sonnet-5-5", 2.0, 10.0, Some(0.05)),
+    ("claude-sonnet-5-6", 2.0, 10.0, Some(0.05)),
     ("claude-opus-5", 5.0, 25.0, None),
     ("claude-opus-5-5", 4.0, 20.0, Some(0.05)),
+    ("claude-opus-5-6", 4.0, 20.0, Some(0.05)),
     ("claude-opus-4-6", 5.0, 25.0, None),
     ("claude-opus-4-7", 5.0, 25.0, None),
     ("claude-opus-4-8", 5.0, 25.0, None),
     ("claude-haiku-4-5", 1.0, 5.0, None),
     ("claude-fable-5", 10.0, 50.0, None),
     ("claude-fable-5-1", 10.0, 50.0, Some(0.025)),
+    ("claude-fable-5-2", 8.0, 40.0, Some(0.025)),
+    ("claude-haiku-5-5", 0.1, 0.5, None),
+    ("claude-haiku-5-5 (>100k)", 0.5, 2.5, None),
 ];
+
+/// `CORTE_PROMPT_LONGO`, `SUFIXO_PROMPT_LONGO` e `MODELOS_COM_FAIXA_LONGA` do TS.
+const CORTE_PROMPT_LONGO: f64 = 100_000.0;
+const SUFIXO_PROMPT_LONGO: &str = " (>100k)";
+const MODELOS_COM_FAIXA_LONGA: &[&str] = &["claude-haiku-5-5"];
+
+/// `modeloDeCobranca`: chave sob a qual o uso de UM pedido é acumulado.
+pub(crate) fn modelo_de_cobranca(modelo: Vec<u16>, tokens_do_prompt: f64) -> Vec<u16> {
+    if tokens_do_prompt <= CORTE_PROMPT_LONGO {
+        return modelo;
+    }
+    let base = sem_sufixo_de_data(&modelo);
+    if !MODELOS_COM_FAIXA_LONGA.iter().any(|k| base.iter().copied().eq(k.encode_utf16())) {
+        return modelo;
+    }
+    let mut chave = base.to_vec();
+    chave.extend(SUFIXO_PROMPT_LONGO.encode_utf16());
+    chave
+}
 
 /// `PRECOS[nome]` é acesso a propriedade de objeto do JS: estes nomes acham o
 /// `Object.prototype` (verdadeiro, sem preço) e o custo vira NaN, não `null`.

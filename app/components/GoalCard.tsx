@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { CORES, corWorkspace, estiloEtiqueta } from "./agendaUtils";
 
 // Mirrors the shape serialized by GET /api/goals (lib/goals.ts::GoalComProgresso),
@@ -75,7 +78,38 @@ function ProgressoBar({ concluidas, total }: { concluidas: number; total: number
 // computed only by the agenda/view=today, not the raw Task; editing the
 // Task still happens through the main agenda). A Task with "auto" origin
 // (revisar-goals routine, design §3) gets the "🤖 auto" badge.
-export default function GoalCard({ goal }: { goal: GoalArvore }) {
+// onConcluir (opcional): chamado depois de o Goal virar "concluido" (PATCH /api/goals/[id]).
+// Quem passa o callback recarrega a arvore. O botao so aparece em Goal ativo ou pausado,
+// pede confirmacao e nunca conclui sozinho.
+export default function GoalCard({ goal, onConcluir }: { goal: GoalArvore; onConcluir?: () => void }) {
+  const [concluindo, setConcluindo] = useState(false);
+  const [erroConcluir, setErroConcluir] = useState<string | null>(null);
+
+  async function concluir() {
+    if (!window.confirm(`Concluir o objetivo "${goal.title}"?`)) return;
+    setConcluindo(true);
+    setErroConcluir(null);
+    try {
+      const res = await fetch(`/api/goals/${goal.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "concluido" }),
+      });
+      if (!res.ok) {
+        const corpo = await res.json().catch(() => ({}));
+        setErroConcluir(corpo.error ?? "Nao foi possivel concluir o objetivo.");
+        return;
+      }
+      onConcluir?.();
+    } catch {
+      setErroConcluir("Nao foi possivel concluir o objetivo.");
+    } finally {
+      setConcluindo(false);
+    }
+  }
+
+  const podeConcluir = onConcluir !== undefined && (goal.status === "ativo" || goal.status === "pausado");
+
   return (
     <details
       style={{
@@ -120,8 +154,22 @@ export default function GoalCard({ goal }: { goal: GoalArvore }) {
         {goal.subGoals.length > 0 ? (
           <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
             {goal.subGoals.map((sub) => (
-              <GoalCard key={sub.id} goal={sub} />
+              <GoalCard key={sub.id} goal={sub} onConcluir={onConcluir} />
             ))}
+          </div>
+        ) : null}
+
+        {podeConcluir ? (
+          <div style={{ margin: "8px 0 0" }}>
+            <button
+              type="button"
+              onClick={concluir}
+              disabled={concluindo}
+              style={estiloEtiqueta({ cor: CORES.verde })}
+            >
+              {concluindo ? "Concluindo..." : "Concluir objetivo"}
+            </button>
+            {erroConcluir ? <span style={{ color: CORES.vermelho, fontSize: 13, marginLeft: 8 }}>{erroConcluir}</span> : null}
           </div>
         ) : null}
 

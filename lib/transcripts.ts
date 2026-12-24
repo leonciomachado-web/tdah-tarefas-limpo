@@ -35,7 +35,7 @@ import type { Dirent } from "node:fs";
 import { createInterface } from "node:readline";
 import { homedir } from "node:os";
 import path from "node:path";
-import type { UsoTokens } from "./custoTokens.ts";
+import { modeloDeCobranca, type UsoTokens } from "./custoTokens.ts";
 
 export interface AgregadoTranscript {
   // cwd and sessionId are read from the FIRST line (of any type, not just
@@ -281,7 +281,10 @@ function processarLinhaAssistant(agregado: AgregadoTranscript, linhaBruta: strin
   }
   agregado.total = somarUso(agregado.total, uso);
 
-  const modelo = typeof message?.model === "string" ? message.model : "desconhecido";
+  // Price tier is decided here, per request, before any summing. A cache write without the
+  // 5m/1h breakdown still counts toward the prompt length.
+  const tokensDoPrompt = uso.input + uso.cacheRead + Math.max(uso.cacheWrite5m + uso.cacheWrite1h, cacheCreationAgregado);
+  const modelo = modeloDeCobranca(typeof message?.model === "string" ? message.model : "desconhecido", tokensDoPrompt);
   agregado.modelos.set(modelo, somarUso(agregado.modelos.get(modelo) ?? usoZero(), uso));
 
   let hora: string | null = null;

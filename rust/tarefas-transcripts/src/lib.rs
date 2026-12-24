@@ -211,6 +211,9 @@ pub fn processar_linha(ag: &mut Agregado, linha_bruta: &str) {
         .and_then(Jv::str)
         .cloned()
         .unwrap_or_else(|| utf16("desconhecido"));
+    // Faixa de preço decidida por pedido, antes de somar.
+    let tokens_do_prompt = uso.input + uso.cache_read + (uso.cache_write_5m + uso.cache_write_1h).max(cache_agregado);
+    let modelo = consumo::modelo_de_cobranca(modelo, tokens_do_prompt);
     acumular(&mut ag.modelos, modelo.clone(), &uso);
 
     let mut hora = None;

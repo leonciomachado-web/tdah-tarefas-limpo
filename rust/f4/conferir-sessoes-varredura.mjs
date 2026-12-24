@@ -272,7 +272,7 @@ for (const c of cenarios) {
   if (c.pushes !== undefined && ts.pedidos.length !== c.pushes) falha(`pushes do TS: ${ts.pedidos.length}, esperado ${c.pushes}`);
   for (const p of ts.pedidos) {
     const corpo = JSON.parse(p.corpo);
-    if (corpo.priority !== 5 || corpo.topic !== (c.topico ?? "tarefas-prazo-fatal")) falha(`push: ${p.corpo}`);
+    if (corpo.priority !== 4 || corpo.topic !== (c.topico ?? "tarefas-prazo-fatal")) falha(`push: ${p.corpo}`);
     if (/sintetico|aaaaaaaa|bbbbbbbb/.test(p.corpo)) falha(`push vaza pasta ou id: ${p.corpo}`);
   }
 

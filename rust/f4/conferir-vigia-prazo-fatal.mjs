@@ -1,13 +1,14 @@
 // Projeto Rust, F4: confere `tarefas-jobs job vigia-prazo-fatal` contra o script TS.
 //
-// O TS não tem `runJob` e traz fixos o arquivo de estado, o Pushover e o script do
-// Twilio, os três REAIS. A conferência roda uma cópia temporária do script em
-// scripts/ com as três constantes trocadas (cada troca tem de acontecer uma vez).
-// Do lado Rust os três entram por argumento do conferir-job. ntfy, Pushover e
-// ligação são sempre falsos: um teste aqui nunca pode tocar o celular.
+// O TS não tem `runJob` e traz fixos o arquivo de estado e o script do Twilio,
+// os dois REAIS (o Pushover saiu em 18/12/2026). A conferência roda uma cópia
+// temporária do script em scripts/ com as duas constantes trocadas (cada troca
+// tem de acontecer uma vez). Do lado Rust os dois entram por argumento do
+// conferir-job. ntfy e ligação são sempre falsos: um teste aqui nunca pode
+// tocar o celular.
 //
 // Compara: saída, stderr, código, arquivo de estado byte a byte, banco intocado,
-// ligações e o conjunto dos pedidos HTTP (o TS manda os dois canais em paralelo).
+// ligações e o conjunto dos pedidos HTTP.
 //
 // Uso (raiz do worktree, Git Bash):
 //   (cd rust/tarefas-jobs && cargo build)
@@ -27,7 +28,7 @@ const exe = process.argv[2] ?? path.join(raiz, "rust/tarefas-jobs/target/debug/c
 const tsx = path.join(raiz, "node_modules/tsx/dist/cli.mjs");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "f4-fatal-"));
 
-// ---------- ntfy e Pushover falsos ----------
+// ---------- ntfy falso ----------
 let pedidos = [], cfg = {};
 const srv = http.createServer((req, res) => {
   const partes = [];
@@ -42,18 +43,15 @@ const srv = http.createServer((req, res) => {
       res.statusCode = cfg.leitura ?? 200;
       return res.end(cfg.respostas ?? "");
     }
-    if (req.url === "/pushover") res.statusCode = cfg.pushover ?? 200;
-    else {
-      const j = JSON.parse(corpo);
-      res.statusCode = (j.priority === 5 ? cfg.alerta : j.priority === 3 ? cfg.confirmacao : cfg.sinal) ?? 200;
-    }
+    const j = JSON.parse(corpo);
+    res.statusCode = (j.priority === 5 ? cfg.alerta : j.priority === 3 ? cfg.confirmacao : cfg.sinal) ?? 200;
     res.end("{}");
   });
 });
 await new Promise((r) => srv.listen(0, "127.0.0.1", r));
 const HOST = `http://127.0.0.1:${srv.address().port}`;
 
-// ---------- lado TS: cópia com as três constantes trocadas ----------
+// ---------- lado TS: cópia com as duas constantes trocadas ----------
 const ligacoes = path.join(tmp, "ligacoes.log");
 const ligarPs1 = path.join(tmp, "ligar.ps1");
 fs.writeFileSync(
@@ -71,7 +69,6 @@ const copiaTs = path.join(raiz, `scripts/.conferencia-vigia-${process.pid}.ts`);
   };
   trocar(`"E:/work/_sistema/rotinas/estado/vigia-prazo-fatal.json"`, JSON.stringify(estadoTs));
   trocar(`"E:\\\\work\\\\_sistema\\\\rotinas\\\\twilio-ligar.ps1"`, JSON.stringify(ligarPs1));
-  trocar(`"https://api.pushover.net/1/messages.json"`, JSON.stringify(`${HOST}/pushover`));
   if (/_sistema|api\.pushover/.test(fonte.replace(/^\/\/.*$/gm, "").replaceAll(JSON.stringify(tmp).slice(1, -1), "")))
     throw new Error("sobrou caminho real na cópia do TS");
   fs.writeFileSync(copiaTs, fonte);
@@ -126,8 +123,7 @@ const em = (hhmm, dia = "10") => new Date(`2026-12-${dia}T${hhmm}:00-03:00`).get
 const iso = (hhmm) => new Date(em(hhmm)).toISOString();
 const CH = "t0|2026-12-10T23:59";
 const RESP = "tarefas-resp-TESTE0000000000000000";
-const PUSH = { PUSHOVER_TOKEN: "pt", PUSHOVER_USER: "pu" };
-const NTFY = { NTFY_URL: `${HOST}/ntfy`, ...PUSH, NTFY_TOPICO_VIVO: "tarefas-vivo-teste" };
+const NTFY = { NTFY_URL: `${HOST}/ntfy`, NTFY_TOPICO_VIVO: "tarefas-vivo-teste" };
 const BOTAO = { ...NTFY, NTFY_TOPICO_RESPOSTA: RESP };
 const UMA = [{}];
 const jaComecou = { degraus: { [CH]: ["comecar"] }, ultimo: { [CH]: iso("17:00") }, inicio: { [CH]: iso("17:00") }, pausadoAte: {}, pausas: {} };
@@ -153,23 +149,21 @@ const C = [
   ["estado sem inicio, nada a disparar", { agora: em("17:20"), estado: { degraus: { [CH]: ["comecar"] }, ultimo: { [CH]: iso("17:00") } } }],
   ["estado quebrado derruba", { agora: em("17:05"), estado: "{quebrado", erroLivre: true }],
   ["estado de outra chave é mantido", { agora: em("17:05"), estado: { ...jaComecou, degraus: { velha: ["ultima"] }, pausas: { velha: 2 }, respostaDesde: 5, lixo: 1 } }],
-  ["ntfy 500, Pushover entrega", { agora: em("17:05"), srv: { alerta: 500 } }],
-  ["Pushover 500, ntfy entrega", { agora: em("17:05"), srv: { pushover: 500 } }],
-  ["os dois falham", { agora: em("17:05"), srv: { alerta: 500, pushover: 500 } }],
-  ["sem chaves do Pushover", { agora: em("17:05"), env: { NTFY_URL: `${HOST}/ntfy` } }],
-  ["sem chaves e ntfy 500", { agora: em("17:05"), env: { NTFY_URL: `${HOST}/ntfy` }, srv: { alerta: 500 } }],
-  ["sem NTFY_URL, com Pushover", { agora: em("17:05"), env: PUSH }],
+  ["ntfy 500: nada marcado", { agora: em("17:05"), srv: { alerta: 500 } }],
+  ["só NTFY_URL, sem tópico vivo", { agora: em("17:05"), env: { NTFY_URL: `${HOST}/ntfy` } }],
+  ["só NTFY_URL e ntfy 500", { agora: em("17:05"), env: { NTFY_URL: `${HOST}/ntfy` }, srv: { alerta: 500 } }],
+  ["variáveis do Pushover ainda no ambiente são ignoradas", { agora: em("17:05"), env: { ...NTFY, PUSHOVER_TOKEN: "pt", PUSHOVER_USER: "pu" } }],
   ["sem nenhum canal", { agora: em("17:05"), env: {} }],
   ["ntfy fora do ar", { agora: em("17:05"), env: { ...NTFY, NTFY_URL: "http://127.0.0.1:1/x" } }],
   ["NTFY_URL com barra e token", { agora: em("17:05"), env: { ...NTFY, NTFY_URL: `${HOST}/ntfy/`, NTFY_TOKEN: "tk_x" } }],
   ["tópico de prazo próprio", { agora: em("17:05"), env: { ...NTFY, NTFY_TOPICO_PRAZO: " tarefas-outro " } }],
   ["tópico de prazo inválido", { agora: em("17:05"), env: { ...NTFY, NTFY_TOPICO_PRAZO: "a/b" } }],
-  ["sem tópico vivo", { agora: em("17:05"), env: { NTFY_URL: `${HOST}/ntfy`, ...PUSH } }],
+  ["sem tópico vivo", { agora: em("17:05"), env: { NTFY_URL: `${HOST}/ntfy` } }],
   ["sinal 500", { agora: em("17:05"), srv: { sinal: 500 } }],
   ["botão no alerta", { agora: em("17:05"), env: BOTAO }],
   ["tópico de resposta curto: sem botão", { agora: em("17:05"), env: { ...NTFY, NTFY_TOPICO_RESPOSTA: "curto" } }],
   ["Já enviei pausa e pula o ntfy", { agora: em("21:00"), estado: jaComecou, env: BOTAO, srv: { respostas: RESPOSTA } }],
-  ["pausado e Pushover falha: conta como enviado", { agora: em("21:00"), estado: jaComecou, env: BOTAO, srv: { respostas: RESPOSTA, pushover: 500 } }],
+  ["Já enviei não pausa o degrau ultima", { agora: em("22:40"), estado: confirmado, env: BOTAO, srv: { respostas: msg("22:35") } }],
   ["terceira resposta ignorada", { agora: em("21:00"), estado: { ...jaComecou, pausas: { [CH]: 2 } }, env: BOTAO, srv: { respostas: RESPOSTA } }],
   ["confirmação falha: relê depois", { agora: em("21:00"), estado: { ...jaComecou, respostaDesde: 100 }, env: BOTAO, srv: { respostas: RESPOSTA, confirmacao: 500 } }],
   ["leitura 403", { agora: em("21:00"), estado: jaComecou, env: BOTAO, srv: { leitura: 403 } }],
@@ -200,7 +194,7 @@ async function lado(qual, nome, c) {
   const r =
     qual === "ts"
       ? await rodar(process.execPath, [tsx, copiaTs, `--agora=${new Date(c.agora).toISOString()}`, ...(c.simular ? ["--simular"] : [])], env)
-      : await rodar(exe, ["vigia-prazo-fatal", String(c.agora), estadoRs, `${HOST}/pushover`, ligarPs1, ...(c.simular ? ["--simular"] : [])], env);
+      : await rodar(exe, ["vigia-prazo-fatal", String(c.agora), estadoRs, ligarPs1, ...(c.simular ? ["--simular"] : [])], env);
   if (despejar(db) !== antes) throw new Error(`${nome} (${qual}): o job escreveu no banco`);
   return {
     out: r.out,
@@ -238,8 +232,8 @@ function exigir(cond, rotulo) {
   cfg = {};
   const env = ambiente({ ...NTFY, DATABASE_URL: `file:${db.replace(/\\/g, "/")}` });
   let r = await rodar(exe, ["vigia-prazo-fatal", String(em("17:05"))], env);
-  exigir(r.code === 1 && pedidos.length === 0 && r.err.includes("sem os caminhos"), "conferir-job sem os três caminhos se recusa");
-  r = await rodar(exe, ["vigia-prazo-fatal", String(em("17:05")), estadoRs, `${HOST}/pushover`, ligarPs1], ambiente(NTFY));
+  exigir(r.code === 1 && pedidos.length === 0 && r.err.includes("sem os caminhos"), "conferir-job sem os dois caminhos se recusa");
+  r = await rodar(exe, ["vigia-prazo-fatal", String(em("17:05")), estadoRs, ligarPs1], ambiente(NTFY));
   exigir(r.code === 1 && pedidos.length === 0 && r.err.includes("DATABASE_URL"), "sem DATABASE_URL: saída 1, nada enviado");
 }
 

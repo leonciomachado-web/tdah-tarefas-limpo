@@ -40,6 +40,8 @@ mod metas;
 mod metricas;
 mod numero_js;
 mod objetivos;
+mod orquestrador;
+mod orquestrador_ao_vivo;
 mod perfil_tdah;
 mod sanitizar;
 mod sessoes;
@@ -168,6 +170,7 @@ pub async fn responder(rota: &str, params: HashMap<String, String>, req: Request
         }
         "GET /api/goals" => goals::get(pool).await,
         "POST /api/goals" => goals::post(pool, req).await,
+        "PATCH /api/goals/{id}" => goals::patch(pool, params.get("id").map_or("", String::as_str), req).await,
         "POST /api/tasks" => tasks_post::post(pool, req).await,
         "PATCH /api/tasks/{id}" => tasks_patch::patch(pool, params.get("id").map_or("", String::as_str), req).await,
         "PATCH /api/suggestions/{id}" => {
@@ -178,6 +181,11 @@ pub async fn responder(rota: &str, params: HashMap<String, String>, req: Request
         "GET /api/objetivos/{raizId}" => {
             objetivos::get(pool, params.get("raizId").map_or("", String::as_str)).await
         }
+        "GET /api/orquestrador" => orquestrador::get(pool, req.uri().query()).await,
+        "GET /api/orquestrador/rodadas" => orquestrador::get_rodadas(pool).await,
+        "POST /api/orquestrador/evento" => orquestrador::post_evento(pool, req).await,
+        "POST /api/orquestrador/itens" => orquestrador::post_itens(pool, req).await,
+        "POST /api/orquestrador/rodada" => orquestrador::post_rodada(pool, req).await,
         "GET /api/perfil-tdah" => perfil_tdah::get(pool).await,
         "PATCH /api/perfil-tdah" => perfil_tdah::patch(pool, req).await,
         "GET /api/sessoes" => sessoes::get(pool, req.uri().query()).await,
@@ -195,3 +203,9 @@ pub async fn responder(rota: &str, params: HashMap<String, String>, req: Request
 }
 #[cfg(test)]
 mod testes_dividas;
+#[cfg(test)]
+mod testes_goals_patch;
+#[cfg(test)]
+mod testes_orquestrador;
+#[cfg(test)]
+mod testes_orquestrador_ao_vivo;

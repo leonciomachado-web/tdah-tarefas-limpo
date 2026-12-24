@@ -1,5 +1,5 @@
 import { ok, report } from "./test-helpers.ts";
-import { botaoJaEnviei, chavesPausadas, estaPausada, MAX_PAUSAS, ntfyPulado, separarPausas, lerRespostas, pausaAte, textoConfirmacaoPausa, topicoRespostaValido, CORPO_RESPOSTA, PAUSA_MS } from "./vigia-prazo-fatal-resposta.ts";
+import { botaoJaEnviei, chavesPausadas, estaPausada, MAX_PAUSAS, ntfyPulado, pausaVale, separarPausas, lerRespostas, pausaAte, textoConfirmacaoPausa, topicoRespostaValido, CORPO_RESPOSTA, PAUSA_MS } from "./vigia-prazo-fatal-resposta.ts";
 
 const TOPICO_FALSO = "tarefas-resp-TESTE0000000000000000"; // valor de teste, não é o tópico real
 const BASE = "https://ntfy.example.com/";
@@ -63,7 +63,7 @@ const pausa = pausaAte(em("21:00")).toISOString(); // até 23:00
 const alertaEm = (hhmm: string) => !estaPausada(pausa, em(hhmm)) && degrauDevido(tf, em(hhmm), ["comecar", "confirmar"], ult).disparar !== null;
 ok(!alertaEm("21:30"), "21h30 em pausa: ntfy não sai");
 ok(!alertaEm("22:45"), "22h45 em pausa: ntfy não sai");
-ok(degrauDevido(tf, em("22:45"), ["comecar", "confirmar"], ult).disparar !== null, "22h45: a escada seguiria devida (é o que mantém o Pushover)");
+ok(degrauDevido(tf, em("22:45"), ["comecar", "confirmar"], ult).disparar !== null, "22h45: a escada seguiria devida (por isso a ultima não pode obedecer à pausa)");
 ok(alertaEm("23:00"), "23h00 pausa acabou: ntfy volta sozinho");
 
 console.log("limite de 2 pausas por tarefa e escada");
@@ -76,15 +76,15 @@ ok(r.pausar.length === 2, "2ª pausa de A ainda passa");
 r = separarPausas([kA, kB], { [kA]: 2, [kB]: 1 });
 ok(r.pausar.join() === kB && r.ignoradas.join() === kA, "3ª resposta de A é ignorada; B (1 pausa) passa");
 
-console.log("a pausa suprime só o ntfy; Pushover segue");
+console.log("a pausa suprime o ntfy, menos no degrau ultima");
 const pausadoAte = { [kA]: pausaAte(new Date("2026-11-27T21:00:00")).toISOString() }; // até 23:00
-ok(ntfyPulado([kA], pausadoAte, new Date("2026-11-27T22:00:00")), "grupo todo pausado: ntfy pulado (Pushover não depende dessa função e é sempre enviado)");
+ok(ntfyPulado([kA], pausadoAte, new Date("2026-11-27T22:00:00")), "grupo todo pausado: ntfy pulado");
 ok(!ntfyPulado([kA, kB], pausadoAte, new Date("2026-11-27T22:00:00")), "grupo com tarefa não pausada: ntfy sai");
 ok(!ntfyPulado([kA], pausadoAte, new Date("2026-11-27T23:00:00")), "pausa acabou: ntfy volta");
 ok(!ntfyPulado([], pausadoAte, new Date("2026-11-27T22:00:00")), "grupo vazio: não pula");
 const jobFonte = (await import("node:fs")).readFileSync("scripts/job-vigia-prazo-fatal.ts", "utf8");
-ok(/pulaNtfy \? Promise\.resolve\(\) : push\(/.test(jobFonte) && /pushPushover\(tx\.titulo, tx\.mensagem\)\]/.test(jobFonte), "no job só o push ntfy é condicionado à pausa; pushPushover é sempre chamado");
-ok(!/estaPausada\(estado\.pausadoAte[^)]*\)\) continue/.test(jobFonte), "o laço de degraus não pula mais a tarefa pausada (senão o Pushover também pararia)");
+ok(pausaVale("comecar") && pausaVale("confirmar") && !pausaVale("ultima"), "a pausa não vale no degrau ultima");
+ok(/pausaVale\(degrau\) && ntfyPulado/.test(jobFonte) && !/pushPushover|api\.pushover/i.test(jobFonte), "no job a pausa respeita pausaVale e não há mais Pushover");
 
 console.log("texto da confirmação e tarefa continua aberta");
 const c = textoConfirmacaoPausa(new Date("2026-11-27T23:00:00"), 1);

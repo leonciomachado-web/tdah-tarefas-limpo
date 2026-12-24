@@ -549,6 +549,51 @@ async fn tentar_focar(pid: u64) -> bool {
     .unwrap_or(false)
 }
 
+/// Só no Rust (24/12/2026): a extensão Claude in Chrome vive no Chrome de navegação. A janela do
+/// app usa outro perfil (`ChromeAppTarefas`), sem a extensão, e não conta. `linhas`: a linha de
+/// comando de cada `chrome.exe`, uma por linha.
+fn chrome_de_navegacao_aberto(linhas: &str) -> bool {
+    linhas
+        .lines()
+        .map(|l| l.trim().to_lowercase())
+        .any(|l| !l.is_empty() && !l.contains("--type=") && !l.contains("--user-data-dir"))
+}
+
+/// Abre o Chrome de navegação, minimizado, se ele estiver fechado. Melhor esforço: falha só vai
+/// ao log. Sem conseguir listar os processos, não abre nada.
+#[cfg(windows)]
+fn garantir_chrome() {
+    use std::os::windows::process::CommandExt;
+    let consulta = "$ErrorActionPreference='Stop'; Get-CimInstance Win32_Process -Filter \"Name='chrome.exe'\" | ForEach-Object { $_.CommandLine }";
+    let saida = Command::new("powershell.exe")
+        .args(["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", consulta])
+        .stdin(Stdio::null())
+        .creation_flags(CREATE_NO_WINDOW)
+        .output();
+    let linhas = match saida {
+        Ok(s) if s.status.success() => String::from_utf8_lossy(&s.stdout).into_owned(),
+        Ok(s) => return eprintln!("garantirChrome: falha ao listar processos: {}", String::from_utf8_lossy(&s.stderr)),
+        Err(e) => return eprintln!("garantirChrome: falha ao listar processos: {e}"),
+    };
+    if chrome_de_navegacao_aberto(&linhas) {
+        return;
+    }
+    let r = Command::new("cmd.exe")
+        .raw_arg("/c start \"\" /min chrome.exe")
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .creation_flags(CREATE_NO_WINDOW)
+        .status();
+    match r {
+        Ok(s) if s.success() => {}
+        r => eprintln!("garantirChrome: falha ao abrir o Chrome: {r:?}"),
+    }
+}
+
+#[cfg(not(windows))]
+fn garantir_chrome() {}
+
 /// `execFile("cmd.exe", ["/c", "start", título, "powershell.exe", ..., "-File", ps1])`: espera o
 /// `cmd` sair. Erro = a mensagem do Node (`Command failed: <arquivo e args>\n<stderr>`).
 fn abrir_janela(titulo: &str, ps1: &str) -> Result<(), String> {
@@ -664,6 +709,9 @@ pub async fn post(pool: &SqlitePool, req: Request) -> Response {
     if !origem_ok {
         return erro(StatusCode::FORBIDDEN, "origem não confiável");
     }
+
+    // Sem esperar: a janela do Claude não depende do Chrome para abrir.
+    tokio::task::spawn_blocking(garantir_chrome);
 
     let candidatos = sessoes::abertas_da_task(pool, &task_id).await.unwrap_or_else(|e| {
         eprintln!("buscarSessoesAbertasParaFoco: falha ao consultar SessaoClaude aberta: {e}");
@@ -796,6 +844,19 @@ mod testes {
             }
         }
         r
+    }
+
+    /// Linhas reais de 24/12/2026: só com a janela do app aberta, a extensão não conectava.
+    #[test]
+    fn janela_do_app_nao_conta_como_chrome_de_navegacao() {
+        let app = r#""C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="C:\Users\X\AppData\Local\ChromeAppTarefas" --app=http://localhost:3010"#;
+        let filho = r#""C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer --lang=pt-BR"#;
+        let normal = r#""C:\Program Files\Google\Chrome\Application\chrome.exe""#;
+        let aberto = super::chrome_de_navegacao_aberto;
+        assert!(!aberto(""));
+        assert!(!aberto(&format!("{app}\r\n{filho}\r\n\r\n")));
+        assert!(aberto(&format!("{app}\r\n{filho}\r\n{normal}\r\n")));
+        assert!(aberto(&format!("{normal} --profile-directory=Default")));
     }
 
     #[test]

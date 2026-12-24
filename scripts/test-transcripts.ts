@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, appendFileSync, truncateSync, st
 import { tmpdir } from "node:os";
 import { ok, report } from "./test-helpers.ts";
 import { parseTranscriptStream, lerSessao, listarSessoesRecentes, sessionIdValido, limparCacheDescobertaTranscripts } from "../lib/transcripts.ts";
-import { somaTokens } from "../lib/custoTokens.ts";
+import { somaTokens, custoUsd } from "../lib/custoTokens.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES_DIR = path.join(__dirname, "fixtures", "transcripts");
@@ -471,7 +471,61 @@ async function testDescobertaPorIndiceUnico() {
   rmSync(dir, { recursive: true, force: true });
 }
 
+// Haiku 5.5 is priced by the prompt size of EACH request (input + cache read + cache write),
+// so the parser has to decide the tier before summing anything.
+async function testFaixaDePrecoPorPedido() {
+  const dir = novaRaizTemp();
+  const sessionId = "fa1xa000-6789-4bcd-9ef0-123456789abc".replace("x", "c");
+  const pasta = path.join(dir, "E--faixa");
+  mkdirSync(path.join(pasta, sessionId, "subagents"), { recursive: true });
+  const linha = (id: string, usage: Record<string, unknown>, model = "claude-haiku-5-5", isSidechain = false) =>
+    JSON.stringify({
+      type: "assistant",
+      sessionId,
+      isSidechain,
+      timestamp: "2026-12-23T10:00:00.000Z",
+      message: { id, model, usage: { output_tokens: 1_000, ...usage } },
+    });
+  const longo = { input_tokens: 10_000, cache_read_input_tokens: 80_000, cache_creation_input_tokens: 20_000, cache_creation: { ephemeral_5m_input_tokens: 20_000 } };
+  writeFileSync(
+    path.join(pasta, `${sessionId}.jsonl`),
+    [
+      // two 60k requests: 120k summed, but each one is under the threshold
+      linha("h1", { input_tokens: 60_000 }),
+      linha("h2", { input_tokens: 60_000 }),
+      // exactly 100,000 is still the low tier
+      linha("h3", { input_tokens: 100_000 }),
+      // 110k counting cache read and cache write
+      linha("h4", longo),
+      // cache write without the 5m/1h breakdown still counts toward the prompt length
+      linha("h5", { input_tokens: 90_000, cache_creation_input_tokens: 20_000 }, "claude-haiku-5-5-20261001"),
+      // single-price model is never renamed
+      linha("s1", { input_tokens: 500_000 }, "claude-sonnet-5-6"),
+    ].join("\n") + "\n",
+  );
+  // the same long request repeated in a subagent file must be undone under the same key
+  writeFileSync(path.join(pasta, sessionId, "subagents", "agent-a.jsonl"), linha("h4", longo, "claude-haiku-5-5", true) + "\n");
+
+  const r = await lerSessao(sessionId, { raiz: dir });
+  ok(r !== null, "faixa: sessao lida");
+  const curto = r!.modelos.get("claude-haiku-5-5");
+  const alto = r!.modelos.get("claude-haiku-5-5 (>100k)");
+  ok(curto?.input === 220_000 && curto.output === 3_000, "faixa: 60k + 60k + 100k ficam na faixa baixa");
+  ok(alto?.input === 100_000 && alto.cacheRead === 80_000 && alto.cacheWrite5m === 20_000 && alto.output === 2_000,
+    "faixa: pedidos acima de 100k (com cache) vao para a faixa alta, sem contar duas vezes a copia do subagente");
+  ok(r!.modelos.get("claude-sonnet-5-6")?.input === 500_000, "faixa: modelo de preco unico mantem o nome");
+  const usd = [...r!.modelos].reduce((soma, [m, u]) => soma + (custoUsd(u, m)?.usd ?? NaN), 0);
+  const esperado =
+    (220_000 * 0.1 + 3_000 * 0.5) / 1e6 +
+    (100_000 * 0.5 + 80_000 * 0.05 + 20_000 * 0.625 + 2_000 * 2.5) / 1e6 +
+    (500_000 * 2 + 1_000 * 10) / 1e6;
+  ok(Math.abs(usd - esperado) < 1e-9, "faixa: custo total aplica a faixa de cada pedido");
+  rmSync(dir, { recursive: true, force: true });
+}
+
 async function main() {
+  await testFaixaDePrecoPorPedido();
+
   // Fixture 1 (simples.jsonl): 2 normal responses, no repeats or subagents.
   // Basic coverage that the happy path works.
   const simples = await parseTranscriptFixture("simples.jsonl");

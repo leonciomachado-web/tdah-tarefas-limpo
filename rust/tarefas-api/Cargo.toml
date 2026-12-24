@@ -28,5 +28,6 @@ all = { level = "warn", priority = -1 }
 
 [dev-dependencies]
 tracing = "0.1"
+tracing-core = "0.1"
 tokio = { version = "1", features = ["macros", "rt"] }
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite"] }

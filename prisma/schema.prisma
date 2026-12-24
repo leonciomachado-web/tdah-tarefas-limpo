@@ -25,14 +25,14 @@ model Task {
   estimateMin  Int?
   sourcePath   String?
 
-  priority        String?
+  priority    String?
   // parentId também significa 'outra etapa do mesmo caso' (pipeline início→entrega), não só decomposição de uma tarefa — ver `lib/casos.ts` (design §5.1).
-  parentId        String?
-  parent          Task?   @relation("Subtasks", fields: [parentId], references: [id], onDelete: SetNull)
-  children        Task[]  @relation("Subtasks")
-  dependsOnId     String?
-  dependsOn       Task?   @relation("Dependencies", fields: [dependsOnId], references: [id], onDelete: SetNull)
-  blockers        Task[]  @relation("Dependencies")
+  parentId    String?
+  parent      Task?   @relation("Subtasks", fields: [parentId], references: [id], onDelete: SetNull)
+  children    Task[]  @relation("Subtasks")
+  dependsOnId String?
+  dependsOn   Task?   @relation("Dependencies", fields: [dependsOnId], references: [id], onDelete: SetNull)
+  blockers    Task[]  @relation("Dependencies")
 
   sourceSessionId String?
   googleEventId   String?
@@ -54,6 +54,7 @@ model Task {
   ocorrencias   TaskOcorrencia[]
   timeEntries   TimeEntry[]
   sessoesClaude SessaoClaude[]
+  orqItens      OrqItem[]
 
   @@index([goalId])
   @@index([status, order, createdAt])
@@ -74,18 +75,18 @@ model Task {
 // Tasks vinculadas de todos os subGoals, independente do status de cada
 // subGoal.
 model Goal {
-  id           String    @id @default(cuid())
-  title        String
-  description  String?
-  status       String    @default("ativo") // "ativo" | "pausado" | "concluido" | "arquivado"
-  parentGoalId String?
-  parentGoal   Goal?     @relation("SubGoals", fields: [parentGoalId], references: [id], onDelete: SetNull)
-  subGoals     Goal[]    @relation("SubGoals")
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @default(now()) @updatedAt
-  completedAt  DateTime?
-  concluidasArquivadas Int @default(0)
-  tasks        Task[]
+  id                   String    @id @default(cuid())
+  title                String
+  description          String?
+  status               String    @default("ativo") // "ativo" | "pausado" | "concluido" | "arquivado"
+  parentGoalId         String?
+  parentGoal           Goal?     @relation("SubGoals", fields: [parentGoalId], references: [id], onDelete: SetNull)
+  subGoals             Goal[]    @relation("SubGoals")
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @default(now()) @updatedAt
+  completedAt          DateTime?
+  concluidasArquivadas Int       @default(0)
+  tasks                Task[]
 
   @@index([parentGoalId])
 }
@@ -299,4 +300,81 @@ model EmailDigestItem {
 
   @@unique([account, messageId])
   @@index([status, createdAt])
+}
+
+// --- Quadro do orquestrador (Fatia 1: espelho so de leitura) ---
+// Alimentado por scripts/orquestrador/quadro.py. Strings validadas no codigo (rust/tarefas-api/src/orquestrador.rs).
+model OrqRodada {
+  id            String      @id @default(cuid())
+  sessionId     String
+  dia           String // "AAAA-MM-DD" das tarefas
+  versaoPrompt  String?
+  fase          String      @default("triagem") // "triagem" | "executando" | "conduzindo" | "fechada"
+  ondaAtual     Int         @default(0)
+  relatorioPath String?
+  iniciadaEm    Int
+  atualizadaEm  Int
+  itens         OrqItem[]
+  eventos       OrqEvento[]
+  acoes         OrqAcao[]
+
+  @@unique([sessionId, dia])
+  @@index([atualizadaEm])
+}
+
+model OrqItem {
+  id           String      @id @default(cuid())
+  rodadaId     String
+  rodada       OrqRodada   @relation(fields: [rodadaId], references: [id], onDelete: Cascade)
+  taskId       String?
+  task         Task?       @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  chave        String
+  titulo       String
+  grupo        String      @default("1") // "1" | "2" | "3" | "no_dia" | "fora"
+  coluna       String      @default("triagem") // triagem | fila | rodando | verificando | pacote | so_dono | aguardando | bloqueado | feito
+  onda         Int?
+  agente       String?
+  agenteId     String?
+  modelo       String?
+  passo        String? // uma linha, ate 200 caracteres
+  arquivo      String?
+  acao         String? // texto exato do item do pacote
+  decisao      String? // texto de "Decidi por voce" e como desfazer
+  horaMarcada  String?
+  colunaDesde  Int
+  atualizadoEm Int
+  eventos      OrqEvento[]
+  acoes        OrqAcao[]
+
+  @@unique([rodadaId, chave])
+  @@index([taskId])
+}
+
+model OrqEvento {
+  id       String    @id @default(cuid())
+  rodadaId String
+  rodada   OrqRodada @relation(fields: [rodadaId], references: [id], onDelete: Cascade)
+  itemId   String?
+  item     OrqItem?  @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  tipo     String
+  texto    String
+  criadoEm Int
+
+  @@index([rodadaId, criadoEm])
+  @@index([itemId])
+}
+
+model OrqAcao {
+  id        String    @id @default(cuid())
+  rodadaId  String
+  rodada    OrqRodada @relation(fields: [rodadaId], references: [id], onDelete: Cascade)
+  itemId    String?
+  item      OrqItem?  @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  tipo      String // "ok" | "nao" | "vetar" | "nota" (Fatia 3)
+  texto     String?
+  criadaEm  Int
+  lidaEm    Int?
+  resultado String?
+
+  @@index([rodadaId, lidaEm])
 }

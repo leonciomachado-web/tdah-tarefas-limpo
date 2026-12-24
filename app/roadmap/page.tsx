@@ -178,7 +178,7 @@ export default function RoadmapPage() {
       ) : null}
 
       {goalsFiltrados.map((g) => (
-        <GoalCard key={g.id} goal={g} />
+        <GoalCard key={g.id} goal={g} onConcluir={carregar} />
       ))}
     </main>
   );

@@ -205,3 +205,48 @@ pub(crate) async fn criar(pool: &SqlitePool, corpo: &Value) -> Result<Goal, Resp
         Err(e) => Err(erro400(&e.to_string())),
     }
 }
+
+const STATUS_GOAL: [&str; 4] = ["ativo", "pausado", "concluido", "arquivado"];
+
+/// Núcleo do `PATCH /api/goals/[id]`: `updateGoal(id, { status })`. Só o status passa por aqui.
+/// Ordem do TS: `status` string (senão "status e obrigatorio"), `assertValidGoalStatus`, UPDATE
+/// com `completedAt` = agora ao concluir e NULL em qualquer outro status. Id inexistente: o erro
+/// do Prisma. O erro é a própria mensagem do 400.
+pub(crate) async fn mudar_status(pool: &SqlitePool, id: &str, corpo: &Value) -> Result<Goal, String> {
+    let status = match corpo.get("status") {
+        Some(Value::String(s)) => s.as_str(),
+        _ => return Err("status e obrigatorio".to_string()),
+    };
+    if !STATUS_GOAL.contains(&status) {
+        return Err(format!("status de Goal inválido: \"{status}\". Use um de: {}", STATUS_GOAL.join(", ")));
+    }
+    let parcial = goals::GoalParcial {
+        status: Some(status.to_string()),
+        completed_at: Some(if status == "concluido" { Some(tarefas_dados::tempo::Ms::agora()) } else { None }),
+        ..Default::default()
+    };
+    match goals::atualizar(pool, id, parcial).await {
+        Ok(g) => Ok(g),
+        Err(Erro::NaoEncontrado(_)) => Err(
+            "\nInvalid `prisma.goal.update()` invocation:\n\n\nAn operation failed because it depends on one or more records that were required but not found. Record to update not found.".to_string(),
+        ),
+        Err(e) => Err(e.to_string()),
+    }
+}
+
+#[derive(Serialize)]
+struct CorpoGoal {
+    goal: Goal,
+}
+
+/// `PATCH`: 200 `{ goal }`; qualquer `throw` vira 400 `{ error: message }`.
+pub async fn patch(pool: &SqlitePool, id: &str, req: Request) -> Response {
+    let corpo = match ler_json_v8(req).await {
+        Ok(v) => v,
+        Err(msg) => return erro400(&msg),
+    };
+    match mudar_status(pool, id, &corpo).await {
+        Ok(goal) => json(StatusCode::OK, &CorpoGoal { goal }),
+        Err(msg) => erro400(&msg),
+    }
+}

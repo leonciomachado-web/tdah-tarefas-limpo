@@ -30,7 +30,6 @@ const url = process.env.NTFY_URL;
 console.log(`Servidor (NTFY_URL): ${url ? url : "AUSENTE"}`);
 console.log(`Login do PC (NTFY_TOKEN): ${process.env.NTFY_TOKEN ? "definido" : "ausente"}`);
 console.log(`Botão 'Já enviei' (NTFY_TOPICO_RESPOSTA): ${process.env.NTFY_TOPICO_RESPOSTA ? "definido" : "ausente"}`);
-console.log(`Pushover (PUSHOVER_TOKEN e PUSHOVER_USER): ${process.env.PUSHOVER_TOKEN && process.env.PUSHOVER_USER ? "definido" : "ausente"}`);
 console.log("\nTópicos que o app usa:");
 for (const l of linhas) console.log(`- ${mascarar(l.topico)}  [${l.publico ? "PÚBLICO: leitura anônima" : "exige login"}]  ${l.usado}  <- ${l.quem}`);
 console.log(

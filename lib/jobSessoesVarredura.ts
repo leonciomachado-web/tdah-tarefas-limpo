@@ -68,7 +68,7 @@ export async function runJobSessoesVarredura(
   const mensagem = montarMensagemAprovacao(novas);
   const chaves = novas.map((s) => chaveAprovacao(s));
   try {
-    await comRetry(() => enviarNtfy({ titulo: "Tarefas: sessao aguardando aprovacao", mensagem: montarPushAprovacao(novas.length), prioridade: 5, topico: topicoAlerta() }));
+    await comRetry(() => enviarNtfy({ titulo: "Tarefas: sessao aguardando aprovacao", mensagem: montarPushAprovacao(novas.length), prioridade: 4, topico: topicoAlerta() }));
   } catch (err) {
     const erro = err instanceof Error ? err.message : String(err);
     await comRetry(() => finishJobRun(id, "error", `${mensagem}\nntfy falhou: ${erro}`));

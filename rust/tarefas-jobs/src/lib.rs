@@ -18,6 +18,7 @@ pub mod snapshot;
 pub mod timer_cutoff;
 pub mod verificar_digest;
 pub mod verificar_schema;
+pub mod vigia_coletar;
 pub mod vigia_prazo_fatal;
 pub mod vigia_waiting;
 
@@ -50,7 +51,7 @@ pub struct Contexto {
     pub agora: Ms,
     /// Pasta `Projects` dos transcripts (backstop). `None` = a do TS.
     pub raiz_projects: Option<String>,
-    /// Arquivo de estado, Pushover e Twilio do vigia de prazo fatal. `None` = o
+    /// Arquivo de estado e Twilio do vigia de prazo fatal. `None` = o
     /// job se recusa a rodar (conferência que esqueceu de trocar os reais).
     pub vigia: Option<vigia_prazo_fatal::Caminhos>,
 }

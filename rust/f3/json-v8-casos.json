@@ -1,5 +1,5 @@
 {
- "node": "v24.22.3",
+ "node": "v26.15.1",
  "casos": [
   {
    "texto": "{quebrado",

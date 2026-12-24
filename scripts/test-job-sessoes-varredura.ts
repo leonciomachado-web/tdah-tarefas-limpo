@@ -35,7 +35,7 @@ lista = sessao("s1", t1);
 r = await runJobSessoesVarredura(agora, deps);
 ok(r.status === "avisou" && r.avisadas === 1 && chamadas === 1, "entrou em aguardando: 1 ntfy");
 ok(!ultimoCorpo.includes("E:/x") && !ultimoCorpo.includes("s1"), "push nao vaza pasta nem id da sessao (topico de leitura anonima)");
-ok(JSON.parse(ultimoCorpo).topic === "tarefas-prazo-fatal" && JSON.parse(ultimoCorpo).priority === 5, "push vai ao topico do celular, prioridade 5");
+ok(JSON.parse(ultimoCorpo).topic === "tarefas-prazo-fatal" && JSON.parse(ultimoCorpo).priority === 4, "push vai ao topico do celular, prioridade 4 (nao dispara o alarme)");
 
 r = await runJobSessoesVarredura(agora, deps);
 ok(r.status === "ok" && chamadas === 1, "continua aguardando no minuto seguinte: nao repete o aviso");

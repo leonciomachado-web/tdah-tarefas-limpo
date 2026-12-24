@@ -23,6 +23,7 @@ pub mod ics;
 pub mod jobrun;
 pub mod modelos;
 pub mod ocorrencias;
+pub mod orquestrador;
 pub mod perfil;
 pub mod remoto;
 pub mod sessoes;

@@ -93,6 +93,10 @@ function montarFixture() {
       linhaA({ sessao: S.S1, modelo: "modelo-b" }),
       linhaA({ sessao: S.S1, modelo: "modelo-b" }),
       linhaA({ sessao: S.S1, msg: "m2", modelo: "modelo-c", usage: { input_tokens: 1, service_tier: "priority" } }),
+      // Haiku 5.5: faixa de preco decidida por pedido (100k no limite, acima com cache, sem quebra 5m/1h).
+      linhaA({ sessao: S.S1, msg: "hk1", modelo: "claude-haiku-5-5", usage: { input_tokens: 100000, output_tokens: 7 } }),
+      linhaA({ sessao: S.S1, msg: "hk2", modelo: "claude-haiku-5-5", usage: { input_tokens: 100001, output_tokens: 7 } }),
+      linhaA({ sessao: S.S1, msg: "hk3", modelo: "claude-haiku-5-5-20261001", usage: { input_tokens: 90000, cache_creation_input_tokens: 20000 } }),
       linhaA({
         sessao: S.S1,
         msg: "m3",
@@ -463,6 +467,7 @@ await listar("TTL varredura a 30,5 s (refeita)", 8);
 const usoA = { input: 123457, output: 98765, cacheRead: 7654321, cacheWrite5m: 33333, cacheWrite1h: 4447 };
 const usoZ = { input: 0, output: 0, cacheRead: 0, cacheWrite5m: 0, cacheWrite1h: 0 };
 const modelosCusto = [
+  "claude-sonnet-5-6", "claude-opus-5-6", "claude-fable-5-2", "claude-haiku-5-5", "claude-haiku-5-5 (>100k)",
   "claude-sonnet-5", "claude-sonnet-5-5", "claude-opus-5", "claude-opus-5-5", "claude-opus-4-6", "claude-opus-4-7",
   "claude-opus-4-8", "claude-haiku-4-5", "claude-fable-5", "claude-fable-5-1", "claude-haiku-4-5-20251001",
   "claude-fable-5-1-20260101", "claude-opus-5-5-2026010", "claude-opus-5-5-202601011", "claude-opus-5-5_20260101",

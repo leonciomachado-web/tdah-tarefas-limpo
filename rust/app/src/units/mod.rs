@@ -68,11 +68,32 @@ pub fn router() -> Router<Original> {
             "/api/goals",
             get(route_5).post(route_6).fallback(original::proxy),
         )
+        .route(
+            "/api/goals/{id}",
+            patch(route_24).fallback(original::proxy),
+        )
         .route("/api/jobruns", get(route_7).fallback(original::proxy))
         .route("/api/metricas", get(route_8).fallback(original::proxy))
         .route(
             "/api/objetivos/{raizId}",
             get(route_9).fallback(original::proxy),
+        )
+        .route("/api/orquestrador", get(route_25).fallback(original::proxy))
+        .route(
+            "/api/orquestrador/evento",
+            post(route_27).fallback(original::proxy),
+        )
+        .route(
+            "/api/orquestrador/itens",
+            post(route_28).fallback(original::proxy),
+        )
+        .route(
+            "/api/orquestrador/rodada",
+            post(route_29).fallback(original::proxy),
+        )
+        .route(
+            "/api/orquestrador/rodadas",
+            get(route_26).fallback(original::proxy),
         )
         .route(
             "/api/perfil-tdah",
@@ -296,4 +317,51 @@ async fn route_23(State(original): State<Original>, req: Request) -> Response {
         return original::proxy(State(original), req).await;
     }
     tarefas_api::handle("GET /api/worklog", HashMap::new(), req).await
+}
+
+async fn route_24(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("TAREFAS_API") {
+        return original::proxy(State(original), req).await;
+    }
+    tarefas_api::handle(
+        "PATCH /api/goals/{id}",
+        path_params("/api/goals/{id}", req.uri().path()),
+        req,
+    )
+    .await
+}
+
+async fn route_25(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("TAREFAS_API") {
+        return original::proxy(State(original), req).await;
+    }
+    tarefas_api::handle("GET /api/orquestrador", HashMap::new(), req).await
+}
+
+async fn route_26(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("TAREFAS_API") {
+        return original::proxy(State(original), req).await;
+    }
+    tarefas_api::handle("GET /api/orquestrador/rodadas", HashMap::new(), req).await
+}
+
+async fn route_27(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("TAREFAS_API") {
+        return original::proxy(State(original), req).await;
+    }
+    tarefas_api::handle("POST /api/orquestrador/evento", HashMap::new(), req).await
+}
+
+async fn route_28(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("TAREFAS_API") {
+        return original::proxy(State(original), req).await;
+    }
+    tarefas_api::handle("POST /api/orquestrador/itens", HashMap::new(), req).await
+}
+
+async fn route_29(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("TAREFAS_API") {
+        return original::proxy(State(original), req).await;
+    }
+    tarefas_api::handle("POST /api/orquestrador/rodada", HashMap::new(), req).await
 }

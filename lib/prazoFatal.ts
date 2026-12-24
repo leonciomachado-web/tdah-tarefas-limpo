@@ -75,7 +75,7 @@ export function ligaNoDegrau(d: Degrau): boolean {
 }
 
 // Põe o nome das tarefas antes da mensagem (até 3, com 90 caracteres cada). Pedido do usuário em 16/12:
-// o aviso genérico não dizia qual era o prazo. O título vai ao ntfy e ao Pushover (terceiro), então
+// o aviso genérico não dizia qual era o prazo. O título vai ao ntfy (e ia ao Pushover, removido em 18/12/2026), então
 // o tópico do alerta NÃO pode voltar a ter leitura anônima. Espelho: `com_titulos` no Rust.
 export function comTitulos(titulos: string[], mensagem: string): string {
   const validos = titulos.map((t) => t.trim()).filter(Boolean);

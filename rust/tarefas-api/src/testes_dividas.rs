@@ -1,14 +1,27 @@
 //! As 3 dívidas da auditoria de comentários de 04/12/2026 (agenda e `plannedFor`), sem rede.
 
+use std::cell::Cell;
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use serde_json::{Map, Value, json};
 use tarefas_dados::SqlitePool;
+use tracing::Instrument;
 
 use crate::{agenda, atualizar_tarefa_json, criar_tarefa_json};
 
-/// Consultas do sqlx que citam `TaskOcorrencia`.
+/// Consultas do sqlx que citam `TaskOcorrencia`, feitas dentro do span `MEDICAO`.
 static CONSULTAS: AtomicUsize = AtomicUsize::new(0);
+
+/// O subscriber é global e os testes correm em paralelo: só conta o que roda dentro deste span.
+/// O sqlx leva o span corrente de quem pediu a consulta até a thread do SQLite.
+const MEDICAO: &str = "medicao_consultas";
+const ID_MEDICAO: u64 = 2;
+static META_MEDICAO: OnceLock<&'static tracing::Metadata<'static>> = OnceLock::new();
+
+thread_local! {
+    static DENTRO: Cell<usize> = const { Cell::new(0) };
+}
 
 struct Conta;
 
@@ -16,8 +29,18 @@ impl tracing::Subscriber for Conta {
     fn enabled(&self, _: &tracing::Metadata<'_>) -> bool {
         true
     }
-    fn new_span(&self, _: &tracing::span::Attributes<'_>) -> tracing::span::Id {
-        tracing::span::Id::from_u64(1)
+    fn new_span(&self, a: &tracing::span::Attributes<'_>) -> tracing::span::Id {
+        if a.metadata().name() != MEDICAO {
+            return tracing::span::Id::from_u64(1);
+        }
+        META_MEDICAO.get_or_init(|| a.metadata());
+        tracing::span::Id::from_u64(ID_MEDICAO)
+    }
+    fn current_span(&self) -> tracing_core::span::Current {
+        match META_MEDICAO.get() {
+            Some(m) if DENTRO.get() > 0 => tracing_core::span::Current::new(tracing::span::Id::from_u64(ID_MEDICAO), m),
+            _ => tracing_core::span::Current::none(),
+        }
     }
     fn record(&self, _: &tracing::span::Id, _: &tracing::span::Record<'_>) {}
     fn record_follows_from(&self, _: &tracing::span::Id, _: &tracing::span::Id) {}
@@ -30,12 +53,20 @@ impl tracing::Subscriber for Conta {
         }
         let mut t = Texto(String::new());
         evento.record(&mut t);
-        if evento.metadata().target() == "sqlx::query" && t.0.contains("TaskOcorrencia") {
+        if DENTRO.get() > 0 && evento.metadata().target() == "sqlx::query" && t.0.contains("TaskOcorrencia") {
             CONSULTAS.fetch_add(1, Ordering::SeqCst);
         }
     }
-    fn enter(&self, _: &tracing::span::Id) {}
-    fn exit(&self, _: &tracing::span::Id) {}
+    fn enter(&self, id: &tracing::span::Id) {
+        if id.into_u64() == ID_MEDICAO {
+            DENTRO.set(DENTRO.get() + 1);
+        }
+    }
+    fn exit(&self, id: &tracing::span::Id) {
+        if id.into_u64() == ID_MEDICAO {
+            DENTRO.set(DENTRO.get() - 1);
+        }
+    }
 }
 
 /// Banco temporário com o schema das migrações do Prisma.
@@ -111,8 +142,7 @@ async fn ocorrencias_da_janela_em_uma_consulta() {
     }
     tarefas_dados::ocorrencias::registrar(&pool, &ids[0], "2026-09-03", true, Some(true), None).await.unwrap();
 
-    CONSULTAS.store(0, Ordering::SeqCst);
-    let semana = dias(&pool, "2026-09-01", "2026-09-07").await;
+    let semana = dias(&pool, "2026-09-01", "2026-09-07").instrument(tracing::info_span!(MEDICAO)).await;
     assert_eq!(CONSULTAS.load(Ordering::SeqCst), 1, "3 recorrentes x 7 dias");
     assert_eq!(semana.len(), 7);
     for d in &semana {

@@ -1,5 +1,5 @@
 //! `scripts/job-vigia-prazo-fatal.ts` + `vigia-prazo-fatal-resposta.ts` + o sinal de
-//! `lib/vigiaVivo.ts`. Roda a cada 10 min: alerta de prazo fatal (ntfy e Pushover),
+//! `lib/vigiaVivo.ts`. Roda a cada 10 min: alerta de prazo fatal (só ntfy desde 18/12/2026),
 //! botão "Já enviei" (pausa, nunca conclui) e sinal "estou vivo" para o VPS.
 //!
 //! A escada (`ehFatal`, `degrauDevido`, textos) é a do `tarefas-nucleo`. Não há
@@ -24,10 +24,9 @@ const MAX_PAUSAS: i64 = 2;
 const CORPO_RESPOSTA: &str = "ja-enviei";
 
 /// Onde o job grava e o que ele chama fora do ntfy. A conferência é obrigada a
-/// trocar os três: os reais tocam o celular do dono.
+/// trocar os dois: os reais tocam o celular do dono. (Pushover saiu em 18/12/2026.)
 pub struct Caminhos {
     pub estado: String,
-    pub pushover: String,
     pub ligar: String,
     /// `--simular`: só imprime; não envia, não grava.
     pub simular: bool,
@@ -37,7 +36,6 @@ impl Caminhos {
     pub fn reais() -> Self {
         Caminhos {
             estado: "E:/work/_sistema/rotinas/estado/vigia-prazo-fatal.json".into(),
-            pushover: "https://api.pushover.net/1/messages.json".into(),
             ligar: r"E:\work\_sistema\rotinas\twilio-ligar.ps1".into(),
             simular: false,
         }
@@ -194,11 +192,17 @@ fn ntfy_pulado(chaves: &[&str], pausado_ate: &Map<String, Value>, agora: Ms) -> 
     !chaves.is_empty() && chaves.iter().all(|c| instante(pausado_ate.get(*c)).is_some_and(|ate| ate > agora.0))
 }
 
+/// Sem o segundo canal (Pushover saiu em 18/12/2026), a pausa do botão nunca cobre o degrau
+/// `ultima` (1h30 antes do prazo): é o único alerta que não pode ficar mudo.
+fn pausa_vale(degrau: &str) -> bool {
+    degrau != "ultima"
+}
+
 fn texto_confirmacao(ate: Ms, qtd: usize) -> (&'static str, String) {
     (
         "Escada de prazo pausada",
         format!(
-            "Alertas pausados até {} ({qtd} tarefa(s)). A tarefa continua aberta até você concluí-la no app; depois dessa hora os alertas voltam sozinhos.",
+            "Alertas pausados até {} ({qtd} tarefa(s)). A tarefa continua aberta até você concluí-la no app; depois dessa hora os alertas voltam sozinhos. O último aviso antes do prazo não é pausado.",
             hora_local(ate)
         ),
     )
@@ -225,38 +229,6 @@ async fn push_ntfy(titulo: &str, mensagem: &str, confirmacao: bool) -> Result<()
         return Err(format!("ntfy respondeu {status}"));
     }
     Ok(())
-}
-
-fn pushover_configurado() -> Option<(String, String)> {
-    var("PUSHOVER_TOKEN").zip(var("PUSHOVER_USER"))
-}
-
-/// `Ok(false)` = sem chaves. Prioridade 1: toca no silencioso (a 2 veio muda).
-async fn push_pushover(url: &str, titulo: &str, mensagem: &str) -> Result<bool, String> {
-    let Some((token, user)) = pushover_configurado() else { return Ok(false) };
-    let campos = [("token", token.as_str()), ("user", &user), ("title", titulo), ("message", mensagem), ("priority", "1")];
-    let cliente = reqwest::Client::builder()
-        .connect_timeout(Duration::from_secs(10))
-        .read_timeout(Duration::from_secs(300))
-        .referer(false)
-        .build()
-        .map_err(|_| "fetch failed")?;
-    let resposta = cliente
-        .post(url)
-        .header("accept", "*/*")
-        .header("accept-language", "*")
-        .header("sec-fetch-mode", "cors")
-        .header("user-agent", "node")
-        .header("accept-encoding", "gzip, deflate")
-        .form(&campos)
-        .send()
-        .await
-        .map_err(|_| "fetch failed")?;
-    let status = resposta.status().as_u16();
-    if !(200..=299).contains(&status) {
-        return Err(format!("pushover respondeu {status}"));
-    }
-    Ok(true)
 }
 
 /// Ligação pelo Twilio. Só com `VIGIA_LIGAR=1` (hoje desligada).
@@ -355,7 +327,7 @@ fn textos(v: Option<&Value>) -> Vec<String> {
         .unwrap_or_default()
 }
 
-/// Respostas do botão: pausa por 2 h o ntfy das escadas em curso. Nunca conclui.
+/// Respostas do botão: pausa por 2 h o ntfy das escadas em curso (exceto o degrau ultima). Nunca conclui.
 async fn tratar_respostas(estado: &mut Estado, abertas: &[String], c: &Caminhos, agora: Ms) -> Result<(), String> {
     let (Some(url), Some(topico)) = (var("NTFY_URL"), var("NTFY_TOPICO_RESPOSTA")) else { return Ok(()) };
     if !topico_resposta_valido(&topico) {
@@ -381,7 +353,7 @@ async fn tratar_respostas(estado: &mut Estado, abertas: &[String], c: &Caminhos,
                 estado.pausas.insert(k.clone(), n.into());
             }
             println!(
-                "\"Já enviei\": ntfy de {} escada(s) pausado até {}; Pushover segue; tarefas seguem abertas",
+                "\"Já enviei\": ntfy de {} escada(s) pausado até {}; menos o degrau ultima; tarefas seguem abertas",
                 pausar.len(),
                 ate.iso()
             );
@@ -401,43 +373,23 @@ async fn alertar(g: &Grupo, estado: &Estado, c: &Caminhos, agora: Ms) -> Result<
     let (titulo, mensagem) = (texto("titulo"), com_titulos(&g.titulos, &texto("mensagem")));
     let com_ligacao = port::liga_no_degrau(g.degrau.clone())? && var("VIGIA_LIGAR").as_deref() == Some("1");
     let chaves: Vec<&str> = g.itens.iter().map(|(k, _)| k.as_str()).collect();
-    let pula = ntfy_pulado(&chaves, &estado.pausado_ate, agora);
+    let pula = pausa_vale(&g.degrau) && ntfy_pulado(&chaves, &estado.pausado_ate, agora);
     if c.simular {
         println!(
-            "[simular] push {}+ pushover 1 \"{titulo}: {mensagem}\"{}",
+            "[simular] push {}\"{titulo}: {mensagem}\"{}",
             if pula { "(ntfy PAUSADO) " } else { "ntfy 5 " },
             if com_ligacao { " + LIGAÇÃO" } else { "" }
         );
         return Ok(None);
     }
-    // Canais independentes: conta como enviado se ao menos um chegou ao servidor.
-    // A pausa suprime só o ntfy; Pushover e ligação seguem o calendário.
-    let (rn, rp) = tokio::join!(
-        async { if pula { Ok(()) } else { push_ntfy(&titulo, &mensagem, false).await } },
-        push_pushover(&c.pushover, &titulo, &mensagem),
-    );
+    // Único canal: ntfy. Se falhar, o degrau não conta como enviado e a próxima rodada (10 min) tenta de novo.
+    let rn = if pula { Ok(()) } else { push_ntfy(&titulo, &mensagem, false).await };
     let degrau = &g.degrau;
-    if let Err(e) = &rn {
-        eprintln!("ERRO ntfy no degrau {degrau}: {e}");
-    }
-    match &rp {
-        Err(e) => eprintln!("ERRO pushover no degrau {degrau}: {e}"),
-        Ok(false) => eprintln!("AVISO: PUSHOVER_TOKEN/PUSHOVER_USER ausentes; só o ntfy foi usado"),
-        Ok(true) => {}
-    }
-    if !(pula || rn.is_ok() || rp == Ok(true)) {
-        return Err("nenhum canal entregou o alerta".to_string());
-    }
+    rn?;
     if com_ligacao {
         ligar(&c.ligar, &texto("fala")).await?;
     }
-    let status = |ok: bool| if ok { "fulfilled" } else { "rejected" };
-    Ok(Some(format!(
-        "enviado: {degrau} ({} tarefa(s)) ntfy={} pushover={}",
-        g.itens.len(),
-        if pula { "pausado" } else { status(rn.is_ok()) },
-        status(rp.is_ok())
-    )))
+    Ok(Some(format!("enviado: {degrau} ({} tarefa(s)) ntfy={}", g.itens.len(), if pula { "pausado" } else { "fulfilled" })))
 }
 
 /// A rodada inteira. `Ok(false)` = algum degrau falhou (tenta de novo na próxima).
@@ -484,11 +436,10 @@ pub async fn rodar(pool: &SqlitePool, c: &Caminhos, agora: Ms) -> Result<bool, S
 
     let devidos: Vec<&str> = grupos.iter().map(|g| g.degrau.as_str()).collect();
     println!(
-        "{} fatais abertas: {}; degraus a disparar: {}; pushover: {}; topico do alerta: {}",
+        "{} fatais abertas: {}; degraus a disparar: {}; topico do alerta: {}",
         agora.iso(),
         fatais.len(),
         if devidos.is_empty() { "nenhum".to_string() } else { devidos.join(", ") },
-        if pushover_configurado().is_some() { "configurado" } else { "AUSENTE" },
         if ntfy::topico_alerta() == ntfy::TOPICO_ALERTA_PADRAO { "padrao (leitura exige login)" } else { "NTFY_TOPICO_PRAZO" },
     );
 
@@ -647,13 +598,47 @@ mod testes {
         assert!(!ntfy_pulado(&[], &ate, antes));
     }
 
+    /// Modo seco (18/12/2026): prazo fatal fictício 20/12 23:59; imprime a escada inteira, sem enviar nada.
+    /// Rodar com `cargo test escada_ficticia -- --nocapture`.
+    #[tokio::test]
+    async fn escada_ficticia_em_modo_seco() {
+        let t = tarefa("#fatal", "2026-12-20", None);
+        let c = Caminhos { estado: String::new(), ligar: String::new(), simular: true };
+        let mut estado = Estado::default();
+        let chave = port::chave_estado(como_valor(&t)).unwrap();
+        // 13:00 UTC = 10:00 em Brasília; passo de 10 min, como a tarefa agendada.
+        let mut enviados: Vec<String> = Vec::new();
+        for min in (0..=(13 * 60)).step_by(10) {
+            let agora = Ms(ms("2026-12-20T19:50:00Z").0 + min * 60_000);
+            let ultimo = estado.ultimo.get(&chave).and_then(|v| instante(Some(v))).map(|u| u as f64);
+            let d = port::degrau_devido(como_valor(&t), json!({ "$date": agora.iso() }), enviados.clone(), ultimo).unwrap();
+            let Some(degrau) = d.get("disparar").and_then(Value::as_str) else { continue };
+            let marcar = textos(d.get("marcar"));
+            let g = Grupo { degrau: degrau.to_string(), hora: "23:59".into(), itens: vec![(chave.clone(), marcar.clone())], titulos: vec!["Tarefa fictícia".into()] };
+            print!("{} ", hora_local(agora));
+            alertar(&g, &estado, &c, agora).await.unwrap();
+            for m in marcar { if !enviados.contains(&m) { enviados.push(m); } }
+            estado.ultimo.insert(chave.clone(), agora.iso().into());
+            // Pausa registrada às 21h10 (botão "Já enviei"): vale até 23h10, mas não cobre a ultima.
+            if hora_local(agora) == "21:10" { estado.pausado_ate.insert(chave.clone(), Ms(agora.0 + PAUSA_MS).iso().into()); }
+        }
+        assert!(enviados.contains(&"comecar".to_string()) && enviados.contains(&"confirmar".to_string()) && enviados.contains(&"ultima".to_string()));
+    }
+
+    #[test]
+    fn pausa_nunca_cobre_o_degrau_ultima() {
+        assert!(pausa_vale("comecar"));
+        assert!(pausa_vale("confirmar"));
+        assert!(!pausa_vale("ultima"));
+    }
+
     #[test]
     fn confirmacao_diz_a_hora_de_brasilia() {
         let (titulo, mensagem) = texto_confirmacao(ms("2026-11-28T02:00:00Z"), 1);
         assert_eq!(titulo, "Escada de prazo pausada");
         assert_eq!(
             mensagem,
-            "Alertas pausados até 23:00 (1 tarefa(s)). A tarefa continua aberta até você concluí-la no app; depois dessa hora os alertas voltam sozinhos."
+            "Alertas pausados até 23:00 (1 tarefa(s)). A tarefa continua aberta até você concluí-la no app; depois dessa hora os alertas voltam sozinhos. O último aviso antes do prazo não é pausado."
         );
     }
 

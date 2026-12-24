@@ -97,7 +97,7 @@ export function textoConfirmacaoPausa(ate: Date, qtd: number): { titulo: string;
   const hm = `${String(ate.getHours()).padStart(2, "0")}:${String(ate.getMinutes()).padStart(2, "0")}`;
   return {
     titulo: "Escada de prazo pausada",
-    mensagem: `Alertas pausados até ${hm} (${qtd} tarefa(s)). A tarefa continua aberta até você concluí-la no app; depois dessa hora os alertas voltam sozinhos.`,
+    mensagem: `Alertas pausados até ${hm} (${qtd} tarefa(s)). A tarefa continua aberta até você concluí-la no app; depois dessa hora os alertas voltam sozinhos. O último aviso antes do prazo não é pausado.`,
   };
 }
 
@@ -116,8 +116,12 @@ export function separarPausas(
   };
 }
 
-// A pausa suprime só o canal ntfy. Pushover e ligação seguem o calendário normal da escada.
+// A pausa suprime o ntfy, exceto no degrau "ultima" (Pushover saiu em 18/12/2026; sem segundo canal).
 // O ntfy de um grupo só é pulado se TODAS as tarefas do grupo estão pausadas.
+export function pausaVale(degrau: string): boolean {
+  return degrau !== "ultima";
+}
+
 export function ntfyPulado(chavesDoGrupo: string[], pausadoAte: Record<string, string>, agora: Date): boolean {
   return chavesDoGrupo.length > 0 && chavesDoGrupo.every((c) => estaPausada(pausadoAte[c], agora));
 }
