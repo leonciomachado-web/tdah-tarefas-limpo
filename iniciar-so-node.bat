@@ -12,7 +12,7 @@ if exist %CHROME% (set BROWSER=%CHROME%) else (set BROWSER=%EDGE%)
 powershell -NoProfile -Command "if (Get-NetTCPConnection -State Listen -LocalPort %PORT% -ErrorAction SilentlyContinue) { exit 1 } else { exit 0 }"
 if %ERRORLEVEL%==1 (
     echo Tarefas ja esta rodando. Abrindo a janela do app...
-    start "" %BROWSER% --app=http://localhost:%PORT% --window-size=1400,900
+    start "" %BROWSER% --user-data-dir="%LOCALAPPDATA%\ChromeAppTarefas" --app=http://localhost:%PORT% --window-size=1400,900
     goto :fim
 )
 
@@ -68,7 +68,8 @@ if %TENTATIVAS% GEQ 5 (
 goto espera
 
 :abrir
-start "" %BROWSER% --app=http://localhost:%PORT% --window-size=1400,900
+rem 17/12/2026: perfil proprio (--user-data-dir), ver iniciar.bat.
+start "" %BROWSER% --user-data-dir="%LOCALAPPDATA%\ChromeAppTarefas" --app=http://localhost:%PORT% --window-size=1400,900
 
 :fim
 endlocal
