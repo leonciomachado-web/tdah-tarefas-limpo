@@ -246,6 +246,11 @@ impl Armazem {
         Ok(Revogados { acessos: n[0], renovacoes: n[1], codigos: n[2], logins: n[3] })
     }
 
+    /// Muda a cada `revogar_tudo`.
+    pub async fn geracao(&self) -> R<i64> {
+        Ok(sqlx::query("SELECT geracao FROM revogacao WHERE id = 1").fetch_one(&self.pool).await?.get(0))
+    }
+
     pub async fn fechar(&self) {
         self.pool.close().await;
     }

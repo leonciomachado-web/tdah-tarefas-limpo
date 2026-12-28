@@ -14,6 +14,7 @@ use axum::http::{HeaderValue, Method, Request, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use serde_json::{Value, json};
 
+use crate::abrir::{self, Abrir};
 use crate::ferramentas::{self, Contexto, NOME_SERVIDOR, VERSAO_SERVIDOR};
 use crate::oauth::{self, OAuth};
 
@@ -86,17 +87,26 @@ fn token_do_cabecalho(req: &Request<Body>) -> Option<String> {
     (esq.eq_ignore_ascii_case("bearer") && !tok.trim().is_empty()).then(|| tok.trim().to_string())
 }
 
-pub fn rotas_com_oauth(estado: Arc<Estado>, oauth: Arc<OAuth>) -> Router {
-    Router::new().fallback(tratar_com_oauth).with_state((estado, oauth))
+type EstadoComOauth = (Arc<Estado>, Arc<OAuth>, Option<Arc<Abrir>>);
+
+/// `abrir: None` = a página de abrir sessão não existe (404).
+pub fn rotas_com_oauth(estado: Arc<Estado>, oauth: Arc<OAuth>, abrir: Option<Arc<Abrir>>) -> Router {
+    Router::new().fallback(tratar_com_oauth).with_state((estado, oauth, abrir))
 }
 
 async fn tratar_com_oauth(
-    State((estado, oauth)): State<(Arc<Estado>, Arc<OAuth>)>,
-    req: Request<Body>,
+    State((estado, oauth, pagina)): State<EstadoComOauth>,
+    mut req: Request<Body>,
 ) -> Response {
     // O Host vale para todas as rotas, antes de qualquer outra coisa.
     if !host_ok(&estado, &req) {
         return host_recusado();
+    }
+    if let Some(a) = &pagina {
+        match abrir::despachar(a, req).await {
+            Ok(r) => return r,
+            Err(devolvido) => req = devolvido,
+        }
     }
     match oauth::despachar(&oauth, req).await {
         Ok(r) => r,

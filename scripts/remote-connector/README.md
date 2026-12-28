@@ -8,6 +8,9 @@ desktop and phone. After the setup you can open Claude on your phone and ask:
 It is **read-only**. Claude can list and read tasks and goals. It cannot create, change or
 finish anything.
 
+There is also an optional page, **off by default**, that starts a Claude Code session on your
+computer from the phone. See [Start a task's session from the phone](#start-a-tasks-session-from-the-phone).
+
 I am not a programmer. I built this with Claude Code and turned it on for my own tasks on
 December 28, 2026. I would like people who know more than me to tell me what is wrong with it. See
 [What I would like feedback on](#what-i-would-like-feedback-on).
@@ -158,6 +161,37 @@ powershell -ExecutionPolicy Bypass -File scripts\remote-connector\connector.ps1 
 | `emergency` | Stops everything and revokes every login Claude holds. Also `emergency.cmd` |
 | `uninstall` | Removes the scheduled tasks and lists what to delete by hand |
 
+## Start a task's session from the phone
+
+Optional and **off by default**. When it is on, `https://tasks.example.com/abrir?id=<task id>` asks
+for the Google login, shows the task's title, description and folder, and has one button. The button
+makes the app open Claude Code on your computer, in the task's folder, with Remote Control on. The
+session then shows up in the Claude app on your phone. The page is in Portuguese.
+
+**Think before you turn it on.** The connector only reads. This page starts a program on your
+computer: whoever gets into that Google account can open sessions there. The task's description goes
+into the session's first prompt, so read it before you confirm, above all if it holds text that
+someone else wrote.
+
+What limits it: the page accepts only a task id, never free text or a command; the same single Google
+account, with a login of its own that lasts 12 hours; 10 sessions an hour; one a minute for the same
+task; and it refuses if the task changed after you opened the page. `emergency` ends these logins too.
+
+To turn it on (Windows):
+
+1. The app must be running on port 3010, and its "open Claude on this task" button must already work.
+   That needs `TAREFAS_WORKSPACE_ROOT`: see the [main README](../../README.md).
+2. Run `connector.ps1 stop`. Do this first.
+3. Run `setx TAREFAS_REMOTO_ABRIR 1`, then sign out of Windows and back in.
+4. In `%LOCALAPPDATA%\tarefas-connector\tunnel.yml`, change `revoke|oauth` to `revoke|abrir|oauth`.
+   Running the setup again rewrites this file, so you would repeat this step.
+5. Run `connector.ps1 start`.
+
+By hand, set the variable in step 5 of the manual route and make the same change in `tunnel.yml`. To
+turn it off, undo both changes and restart. Any value other than `1` keeps the page off.
+
+A link to a task's page can go anywhere you like. I use mine in a widget for the Claude app on Android.
+
 ## What leaves your computer
 
 Read this before you turn it on.
@@ -174,8 +208,8 @@ Read this before you turn it on.
 
 How it is protected:
 
-- It listens only on `127.0.0.1`. The tunnel forwards only the login paths and `/mcp`. Anything
-  else gets a 404 from Cloudflare.
+- It listens only on `127.0.0.1`. The tunnel forwards only the login paths and `/mcp` (and
+  `/abrir`, if you turn it on). Anything else gets a 404 from Cloudflare.
 - Only one Google account gets in, and Google must say that the address is verified. The signature
   of Google's answer is checked.
 - Only one client is accepted, Claude's, and only with Claude's return address. There is no open
@@ -240,6 +274,7 @@ TAREFAS_REMOTO_DADOS=~/.tarefas-connector ./target/release/tarefas-mcp-remoto re
 | `TAREFAS_REMOTO_URL_PUBLICA` | yes, outside a local test | Public address, `https`, no path |
 | `TAREFAS_REMOTO_PORT` | no | Default 3020 |
 | `TAREFAS_REMOTO_WORKSPACES` | no | Workspaces Claude may read, separated by commas. Default: all |
+| `TAREFAS_REMOTO_ABRIR` | no | `1` turns on the page that starts a session. Default: off |
 
 `mcp-remoto/` is the first version of this server, in TypeScript. It stays as a reference. Use the
 Rust one: only it checks Google's signature, limits a login to 90 days and can revoke everything.
@@ -249,12 +284,15 @@ Rust one: only it checks Google's signature, limits a login to 90 days and can r
 Tested on December 28, 2026, on Windows 11:
 
 - My own setup, end to end: Google login, Cloudflare tunnel, Claude on the phone reading the right tasks.
-- The build from a fresh copy of this repository, and the server's 44 automated tests.
+- The build from a fresh copy of this repository, and the server's 55 automated tests.
+- The page that starts a session, on my own setup: from the phone to a session open on the computer.
 - This assistant with made-up data and a pretend Cloudflare: a first setup, a repeated one and one that
   changes the answers, plus the tunnel rules, the server, the scheduled tasks and the emergency stop.
 
 Not tested:
 
+- The steps above for turning that page on, exactly as written: my own setup starts the server another way.
+- That page with the Windows screen locked.
 - This version of the assistant from start to finish with a real Google and Cloudflare account. It is a
   cleaned-up copy of the one I used, and nobody has run it on another computer yet.
 - Mac, Linux, and Google's Personal mode.

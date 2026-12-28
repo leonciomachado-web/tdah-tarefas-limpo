@@ -1,6 +1,7 @@
 //! Conector remoto do MCP Tarefas em Rust: só leitura. Porte de `mcp-remoto/` (TypeScript).
 //! Fatias 1 a 3: dados, ferramentas, HTTP, OAuth, login Google e o servidor.
 
+pub mod abrir;
 pub mod armazem;
 pub mod cliente;
 pub mod config;

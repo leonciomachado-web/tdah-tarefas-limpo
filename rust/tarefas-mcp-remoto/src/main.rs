@@ -7,13 +7,14 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 use std::sync::Arc;
 
+use tarefas_mcp_remoto::abrir::{APP_LOCAL, Abrir};
 use tarefas_mcp_remoto::abrir_pool_leitura;
 use tarefas_mcp_remoto::armazem::{Armazem, relogio_do_sistema};
 use tarefas_mcp_remoto::cliente::{gerar_cliente_em, revogar_tudo_em};
 use tarefas_mcp_remoto::config::{HOST, ler_config, ler_config_auth, ler_credenciais_google_com_arquivo};
 use tarefas_mcp_remoto::ferramentas::Contexto;
 use tarefas_mcp_remoto::identidade::IdentidadeGoogle;
-use tarefas_mcp_remoto::oauth::montar;
+use tarefas_mcp_remoto::oauth::montar_com_abrir;
 use tarefas_mcp_remoto::servidor::{PRAZOS, servir};
 
 fn main() -> ExitCode {
@@ -61,7 +62,22 @@ async fn subir() -> Result<(), String> {
     let pool = abrir_pool_leitura(&config.caminho_db).await.map_err(|_| "Falha ao abrir o banco.")?;
     let identidade = Arc::new(IdentidadeGoogle::nova(client_id, segredo, auth.redirect_uri_google.clone())?);
     let ctx = Contexto { pool, permitidos: config.workspaces_permitidos.clone() };
-    let app = montar(ctx, config.hosts_permitidos.clone(), &auth, armazem.clone(), identidade);
+    // Só o valor exato "1" liga a página que abre sessão no PC.
+    let abrir = if env("TAREFAS_REMOTO_ABRIR").as_deref() == Some("1") {
+        Some(Arc::new(Abrir::novo(
+            ctx.clone(),
+            armazem.clone(),
+            identidade.clone(),
+            auth.email_permitido.clone(),
+            auth.url_publica.clone(),
+            APP_LOCAL.into(),
+            relogio_do_sistema(),
+        )?))
+    } else {
+        None
+    };
+    println!("página de abrir sessão: {}", if abrir.is_some() { "ligada" } else { "desligada" });
+    let app = montar_com_abrir(ctx, config.hosts_permitidos.clone(), &auth, armazem.clone(), identidade, abrir);
 
     let ouvinte = tokio::net::TcpListener::bind((HOST, config.porta))
         .await

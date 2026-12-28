@@ -15,6 +15,7 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use url::{Url, form_urlencoded};
 
+use crate::abrir::Abrir;
 use crate::armazem::{Armazem, PedidoClaude, Recusa, Tokens, aleatorio};
 use crate::config::ConfigAuth;
 use crate::ferramentas::Contexto;
@@ -76,14 +77,26 @@ impl OAuth {
     }
 }
 
+/// Sem a página de abrir sessão.
+pub fn montar(
+    ctx: Contexto,
+    hosts: Vec<String>,
+    auth: &ConfigAuth,
+    armazem: Arc<Armazem>,
+    identidade: Arc<dyn Identidade>,
+) -> Router {
+    montar_com_abrir(ctx, hosts, auth, armazem, identidade, None)
+}
+
 /// Router completo e autenticado. Sirva com `into_make_service_with_connect_info::<SocketAddr>()`:
 /// sem o endereço do par, o limite por IP vira um balde único.
-pub fn montar(
+pub fn montar_com_abrir(
     ctx: Contexto,
     mut hosts: Vec<String>,
     auth: &ConfigAuth,
     armazem: Arc<Armazem>,
     identidade: Arc<dyn Identidade>,
+    abrir: Option<Arc<Abrir>>,
 ) -> Router {
     if !hosts.contains(&auth.host_publico) {
         hosts.push(auth.host_publico.clone());
@@ -94,7 +107,7 @@ pub fn montar(
         url_publica: auth.url_publica.clone(),
         verificador: Arc::new(VerificadorArmazem(armazem.clone())),
     });
-    rotas_com_oauth(estado, Arc::new(OAuth::novo(auth, armazem, identidade)))
+    rotas_com_oauth(estado, Arc::new(OAuth::novo(auth, armazem, identidade)), abrir)
 }
 
 // ---------------------------------------------------------------- respostas
