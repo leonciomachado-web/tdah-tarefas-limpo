@@ -32,8 +32,8 @@ terminal mod repeat the list).
 ### AI layer (optional)
 
 Everything above works 100% without any AI. If you use [Claude
-Code](https://claude.com/claude-code) for work, you can turn on two extra
-things, neither required for the app to function:
+Code](https://claude.com/claude-code) for work, you can turn on some extra
+things, none required for the app to function:
 
 - **Suggestions**: an MCP server (`mcp-server/`) exposes tools
   (`propose_deadline`, `propose_planned_for`, `propose_breakdown`, etc.)
@@ -48,7 +48,14 @@ things, neither required for the app to function:
   This is the raw material the AI uses to suggest genuinely relevant tasks,
   not generic ones.
 
-Setup for both is in [Setting up the AI layer](#setting-up-the-ai-layer-optional) below.
+- **Wrap-up skill**: at the end of a Claude Code session, `/wrap-up` records
+  where you stopped, saves lasting decisions and turns loose ends into tasks
+  with a deadline.
+- **Claude on your phone**: a read-only connector lets Claude on the web,
+  desktop and phone answer "what is planned for today?" from your own tasks.
+
+Setup for the first three is in [Setting up the AI layer](#setting-up-the-ai-layer-optional) below.
+The phone connector has its [own guide](scripts/remote-connector/README.md).
 
 ## Running it
 
@@ -71,7 +78,8 @@ npm run dev -- -p 3010
 ```
 
 These steps run the Node version. `rust/` holds a Rust port that the
-author uses; its build is not documented here yet. The workspace list is
+author uses; its build is not documented here yet, except for the
+[phone connector](scripts/remote-connector/README.md). The workspace list is
 also repeated in `rust/` and `mods/`.
 
 (`TAREFAS_WORKSPACE_ROOT`, used by the optional AI layer, isn't read from a
@@ -201,10 +209,27 @@ the summary at the end of the response, only if the session was "dirty".
 Without this, the rest of the app works normally; only `/worklog` stays
 always empty.
 
+### 3. Add the wrap-up skill
+
+Copy the folder `scripts/skills/wrap-up` to `~/.claude/skills/wrap-up`. Then
+type `/wrap-up` before you close a session, or just say that you are leaving.
+
+It writes to three places: the handoff file of the folder you are in
+(`_HANDOFF.md`), Claude Code's memory, and this app. It asks for one ok before
+it touches your tasks; a setting at the top of the file turns that off.
+
+## Asking Claude from your phone (optional)
+
+The app never leaves your computer, but Claude can read your tasks through a
+read-only connector: your own domain, a Cloudflare tunnel and a Google login
+that accepts only you. The step-by-step guide, what leaves your computer and
+what has not been tested yet are in
+[scripts/remote-connector](scripts/remote-connector/README.md).
+
 ## Architecture, in 3 lines
 
-Next.js 14 (App Router) + Prisma/SQLite, all local; no external server, no
-account, no hosting. `lib/` is the domain layer (tested, UI-independent);
+Next.js 16 (App Router) + React 19 + Prisma/SQLite, all local; no external
+server, no account, no hosting (only the optional phone connector needs them). `lib/` is the domain layer (tested, UI-independent);
 `app/` is the UI (React, inline styling with a small token system in
 `app/components/agendaUtils.ts`, no external CSS); `mcp-server/` exposes
 the domain layer as MCP tools for AI, never skipping the validation the

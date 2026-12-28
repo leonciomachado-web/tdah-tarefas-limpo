@@ -1,0 +1,18 @@
+# Cloudflare tunnel for the remote connector. "connector.ps1 setup" fills in the __NAMES__
+# and writes the result to your data folder. Only the paths below reach your computer.
+tunnel: __UUID__
+credentials-file: '__CREDENTIALS__'
+ingress:
+  - hostname: __HOSTNAME__
+    path: '^/(mcp|authorize|token|revoke|oauth/google/callback)$'
+    service: http://127.0.0.1:__PORT__
+    originRequest:
+      # Shorter than the server's own 30 s limit, so the tunnel never reuses a connection the server closed.
+      keepAliveTimeout: 25s
+  - hostname: __HOSTNAME__
+    path: '^/\.well-known/oauth-(authorization-server|protected-resource/mcp)$'
+    service: http://127.0.0.1:__PORT__
+    originRequest:
+      keepAliveTimeout: 25s
+  # Everything else, including the app itself, is answered by Cloudflare with 404.
+  - service: http_status:404
