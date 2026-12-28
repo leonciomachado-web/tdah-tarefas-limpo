@@ -285,14 +285,14 @@ Tested on December 28, 2026, on Windows 11:
 
 - My own setup, end to end: Google login, Cloudflare tunnel, Claude on the phone reading the right tasks.
 - The build from a fresh copy of this repository, and the server's 55 automated tests.
-- The page that starts a session, on my own setup: from the phone to a session open on the computer.
+- The page that starts a session, on my own setup: from the phone to a session open on the computer,
+  also with the Windows screen locked.
 - This assistant with made-up data and a pretend Cloudflare: a first setup, a repeated one and one that
   changes the answers, plus the tunnel rules, the server, the scheduled tasks and the emergency stop.
 
 Not tested:
 
 - The steps above for turning that page on, exactly as written: my own setup starts the server another way.
-- That page with the Windows screen locked.
 - This version of the assistant from start to finish with a real Google and Cloudflare account. It is a
   cleaned-up copy of the one I used, and nobody has run it on another computer yet.
 - Mac, Linux, and Google's Personal mode.
