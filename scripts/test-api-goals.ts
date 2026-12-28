@@ -35,7 +35,7 @@ ok(respostaInvalida.status === 400, "POST /api/goals com title vazio devolve 400
 const { PATCH } = await import("../app/api/goals/[id]/route.ts");
 const patch = (id: string, corpo: unknown) =>
   PATCH(new Request(`http://localhost/api/goals/${id}`, { method: "PATCH", body: JSON.stringify(corpo) }) as never, {
-    params: { id },
+    params: Promise.resolve({ id }),
   });
 const respConcluir = await patch(goalCriado.id, { status: "concluido" });
 const corpoConcluir = await respConcluir.json();

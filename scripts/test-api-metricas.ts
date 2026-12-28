@@ -42,7 +42,7 @@ const completaRes = await PATCH_ID(
     method: "PATCH",
     body: JSON.stringify({ complete: true }),
   }),
-  { params: { id: filhaId } }
+  { params: Promise.resolve({ id: filhaId }) }
 );
 ok(completaRes.status === 200, "PATCH complete retorna 200");
 

@@ -52,7 +52,7 @@ Setup for both is in [Setting up the AI layer](#setting-up-the-ai-layer-optional
 
 ## Running it
 
-Requirements: Node 18+.
+Requirements: Node 20.9+.
 
 First, create a file named `.env` in the repo root with this line
 (`db:migrate` needs it; the path is relative to `prisma/`):

@@ -5,7 +5,7 @@ import { patchEmailDigestItemSchema } from "@/lib/validation";
 
 export const dynamic = "force-dynamic";
 
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   let body: unknown;
   try {
     body = await request.json();
@@ -26,7 +26,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
   }
 
   try {
-    const item = await marcarEmailDigestItemRevisado(params.id);
+    const item = await marcarEmailDigestItemRevisado((await params).id);
     return NextResponse.json(item);
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);

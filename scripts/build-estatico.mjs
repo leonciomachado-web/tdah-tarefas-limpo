@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { achatarSegmentos } from "./achatar-segmentos.mjs";
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 const carimbo = join(raiz, ".next-estatico", "export-ok");
@@ -71,6 +72,7 @@ try {
 }
 const exportou = status === 0 && existsSync(join(raiz, ".next-estatico", "index.html"));
 if (exportou) {
+  achatarSegmentos(join(raiz, ".next-estatico"));
   writeFileSync(carimbo, String(Date.now()));
   promover();
 }

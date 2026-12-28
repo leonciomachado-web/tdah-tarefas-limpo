@@ -30,7 +30,7 @@ const reorderRes = await PATCH(
     method: "PATCH",
     body: JSON.stringify({ order: 500 }),
   }),
-  { params: { id: t1.id } }
+  { params: Promise.resolve({ id: t1.id }) }
 );
 ok(reorderRes.status === 200, "PATCH order direto (gap ordering) retorna 200");
 

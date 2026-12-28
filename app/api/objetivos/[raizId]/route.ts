@@ -4,9 +4,9 @@ import { tarefasDoCaso } from "@/lib/casos";
 // Detalhe de um objetivo (Task 1, Fase D) — raiz + etapas ordenadas por
 // createdAt asc. Reaproveita tarefasDoCaso(raizId) como está: o resultado é
 // sempre [raiz, ...descendentes], raiz no índice 0 (antes de reordenar).
-export async function GET(_request: NextRequest, { params }: { params: { raizId: string } }) {
+export async function GET(_request: NextRequest, { params }: { params: Promise<{ raizId: string }> }) {
   try {
-    const tarefas = await tarefasDoCaso(params.raizId);
+    const tarefas = await tarefasDoCaso((await params).raizId);
 
     // Nota de precisão (brief da Task 1, passo 6): esta condição (0 ou 1
     // item) NÃO é idêntica à definição estrutural de raiz de caso em

@@ -9,7 +9,7 @@ const { prisma } = await import("../lib/prisma.ts");
 
 // 404: raizId that doesn't exist.
 const resInexistente = await GET(new NextRequest("http://localhost/api/objetivos/nao-existe"), {
-  params: { raizId: "nao-existe" },
+  params: Promise.resolve({ raizId: "nao-existe" }),
 });
 ok(resInexistente.status === 404, "raizId inexistente retorna 404");
 
@@ -23,7 +23,7 @@ const soltaRes = await POST(
 );
 const soltaBody = await soltaRes.json();
 const resSolta = await GET(new NextRequest(`http://localhost/api/objetivos/${soltaBody.task.id}`), {
-  params: { raizId: soltaBody.task.id },
+  params: Promise.resolve({ raizId: soltaBody.task.id }),
 });
 ok(resSolta.status === 404, "raiz sem filhos (tarefasDoCaso length===1) retorna 404");
 
@@ -64,7 +64,7 @@ await prisma.task.update({
   data: { createdAt: new Date(Date.now() - 60 * 60 * 1000) },
 });
 
-const resOk = await GET(new NextRequest(`http://localhost/api/objetivos/${raizId}`), { params: { raizId } });
+const resOk = await GET(new NextRequest(`http://localhost/api/objetivos/${raizId}`), { params: Promise.resolve({ raizId }) });
 ok(resOk.status === 200, "raiz com filhos retorna 200");
 const body = await resOk.json();
 ok(body.raiz.id === raizId, "resposta tem raiz correta");

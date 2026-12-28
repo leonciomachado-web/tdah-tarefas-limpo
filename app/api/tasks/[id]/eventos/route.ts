@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { listEventos } from "@/lib/tasks";
 
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const eventos = await listEventos(params.id);
+    const eventos = await listEventos((await params).id);
     return NextResponse.json({ eventos });
   } catch (err) {
     // Leitura pura (findMany) — qualquer erro aqui é falha de servidor

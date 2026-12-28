@@ -45,7 +45,7 @@ const resMalformado = await PATCH(
     headers: { origin: ORIGEM_VALIDA },
     body: "{invalido",
   }),
-  { params: { id: item1.id } }
+  { params: Promise.resolve({ id: item1.id }) }
 );
 ok(resMalformado.status === 400, "PATCH com JSON malformado retorna 400");
 
@@ -55,7 +55,7 @@ const resStatusErrado = await PATCH(
     headers: { origin: ORIGEM_VALIDA },
     body: JSON.stringify({ status: "pendente" }),
   }),
-  { params: { id: item1.id } }
+  { params: Promise.resolve({ id: item1.id }) }
 );
 ok(resStatusErrado.status === 400, "PATCH com status diferente de 'revisado' retorna 400");
 
@@ -65,7 +65,7 @@ const resOrigemHostil = await PATCH(
     headers: { origin: "http://evil.example.com" },
     body: JSON.stringify({ status: "revisado" }),
   }),
-  { params: { id: item1.id } }
+  { params: Promise.resolve({ id: item1.id }) }
 );
 ok(resOrigemHostil.status === 403, "PATCH com Origin cross-site retorna 403");
 
@@ -78,7 +78,7 @@ const resValido = await PATCH(
     headers: { origin: ORIGEM_VALIDA },
     body: JSON.stringify({ status: "revisado" }),
   }),
-  { params: { id: item1.id } }
+  { params: Promise.resolve({ id: item1.id }) }
 );
 ok(resValido.status === 200, "PATCH válido retorna 200");
 const bodyValido = await resValido.json();
@@ -97,7 +97,7 @@ const resIdInexistente = await PATCH(
     headers: { origin: ORIGEM_VALIDA },
     body: JSON.stringify({ status: "revisado" }),
   }),
-  { params: { id: "id-inexistente" } }
+  { params: Promise.resolve({ id: "id-inexistente" }) }
 );
 ok(resIdInexistente.status === 404, "PATCH com id inexistente retorna 404");
 

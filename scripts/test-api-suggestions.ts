@@ -24,7 +24,7 @@ const acceptRes = await PATCH(
     method: "PATCH",
     body: JSON.stringify({ accept: true }),
   }),
-  { params: { id: s1.id } }
+  { params: Promise.resolve({ id: s1.id }) }
 );
 ok(acceptRes.status === 200, "PATCH accept:true retorna 200");
 const acceptBody = await acceptRes.json();
@@ -38,7 +38,7 @@ const s2 = await createSuggestion({
 });
 const rejectRes = await PATCH(
   new NextRequest(`http://localhost/api/suggestions/${s2.id}`, { method: "PATCH", body: JSON.stringify({}) }),
-  { params: { id: s2.id } }
+  { params: Promise.resolve({ id: s2.id }) }
 );
 ok(rejectRes.status === 200, "PATCH sem accept:true rejeita a sugestão (200)");
 const rejectBody = await rejectRes.json();
@@ -47,7 +47,7 @@ ok(rejectBody.resultado.status === "rejected", "rejeitar marca status rejected")
 // M-1: malformed JSON becomes a clean 400, not a 500.
 const malformadoRes = await PATCH(
   new NextRequest(`http://localhost/api/suggestions/${s1.id}`, { method: "PATCH", body: "{invalido" }),
-  { params: { id: s1.id } }
+  { params: Promise.resolve({ id: s1.id }) }
 );
 ok(malformadoRes.status === 400, "PATCH com JSON malformado retorna 400");
 

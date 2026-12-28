@@ -33,7 +33,7 @@ const patchRes = await PATCH(
     method: "PATCH",
     body: JSON.stringify({ ocorrencia: { date: "2026-08-01", completed: true } }),
   }),
-  { params: { id: recorrente.id } }
+  { params: Promise.resolve({ id: recorrente.id }) }
 );
 ok(patchRes.status === 200, "PATCH com ocorrencia retorna 200");
 
@@ -208,7 +208,7 @@ ok(
 // Audit 2026-12-04, debt 2: a recurring task can't get plannedFor.
 const mudar = (id: string, body: object) =>
   PATCH(new NextRequest(`http://localhost/api/tasks/${id}`, { method: "PATCH", body: JSON.stringify(body) }), {
-    params: { id },
+    params: Promise.resolve({ id }),
   });
 const lerTarefa = (id: string) => prisma.task.findUniqueOrThrow({ where: { id } });
 

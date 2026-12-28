@@ -559,6 +559,11 @@ fn chrome_de_navegacao_aberto(linhas: &str) -> bool {
         .any(|l| !l.is_empty() && !l.contains("--type=") && !l.contains("--user-data-dir"))
 }
 
+/// Com o perfil: sem ele, o Chrome para na tela "Quem está usando o Chrome?", não minimiza e não
+/// carrega a extensão (24/12/2026).
+#[cfg(windows)]
+const ABRIR_CHROME: &str = "/c start \"\" /min chrome.exe --profile-directory=Default";
+
 /// Abre o Chrome de navegação, minimizado, se ele estiver fechado. Melhor esforço: falha só vai
 /// ao log. Sem conseguir listar os processos, não abre nada.
 #[cfg(windows)]
@@ -579,7 +584,7 @@ fn garantir_chrome() {
         return;
     }
     let r = Command::new("cmd.exe")
-        .raw_arg("/c start \"\" /min chrome.exe")
+        .raw_arg(ABRIR_CHROME)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())

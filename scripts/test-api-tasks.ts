@@ -43,7 +43,7 @@ const patchRes = await PATCH(
     method: "PATCH",
     body: JSON.stringify({ complete: true }),
   }),
-  { params: { id: createdBody.task.id } }
+  { params: Promise.resolve({ id: createdBody.task.id }) }
 );
 ok(patchRes.status === 200, "PATCH complete retorna 200");
 const patchBody = await patchRes.json();
