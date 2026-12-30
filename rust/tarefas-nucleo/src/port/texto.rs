@@ -203,6 +203,10 @@ pub fn carga_min(tasks: &[Value]) -> Result<f64, String> {
         if tem_hora(t)? || is_str(&get(t, "status")?, "waiting") {
             continue;
         }
+        // Evento de dia inteiro do calendário externo: só informa.
+        if get(t, "externo")? == Value::Bool(true) {
+            continue;
+        }
         let est = get(t, "estimateMin")?;
         soma += if dynv::is_nullish(&est) {
             30.0
@@ -250,25 +254,55 @@ fn somar(soma: Soma, x: &Value) -> Soma {
     }
 }
 
-/// Port of `capacidadeMin` (`lib/capacity.ts:20`).
+/// `HH:MM` em minutos; `None` para qualquer outra forma.
+fn hora_certa(hora: &Value) -> Option<f64> {
+    let b = hora.as_str()?.as_bytes();
+    let d = |i: usize| b[i].is_ascii_digit().then(|| f64::from(b[i] - b'0'));
+    if b.len() != 5 || b[2] != b':' {
+        return None;
+    }
+    Some((d(0)? * 10.0 + d(1)?) * 60.0 + d(3)? * 10.0 + d(4)?)
+}
+
+/// Port of `minutosRepetidos`: o que a soma conta mais de uma vez quando há sobreposição.
+fn minutos_repetidos(mut faixas: Vec<(f64, f64)>) -> f64 {
+    faixas.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let mut repetidos = 0.0;
+    let mut ocupado_ate = f64::NEG_INFINITY;
+    for (inicio, fim) in faixas {
+        if inicio < ocupado_ate {
+            repetidos += fim.min(ocupado_ate) - inicio;
+        }
+        ocupado_ate = ocupado_ate.max(fim);
+    }
+    repetidos
+}
+
+/// Port of `capacidadeMin` (`lib/capacity.ts`).
 pub fn capacidade_min(settings: &Value, tasks: &[Value]) -> Result<f64, String> {
     let fim = minutos_do_dia(&get(settings, "workEnd")?)?;
     let inicio = minutos_do_dia(&get(settings, "workStart")?)?;
     let jornada = fim - inicio - to_num(&get(settings, "lunchMin")?);
     let mut soma = Soma::Num(0.0);
+    let mut faixas = Vec::new();
     for t in tasks {
         if !tem_hora(t)? || is_str(&get(t, "status")?, "waiting") {
             continue;
         }
         let est = get(t, "estimateMin")?;
         let est = if dynv::is_nullish(&est) { js::number(30.0) } else { est };
+        if let (Some(inicio), J::Num(min)) = (hora_certa(&get(t, "plannedTime")?), kind(&est)) {
+            if min.is_finite() && min > 0.0 {
+                faixas.push((inicio, inicio + min));
+            }
+        }
         soma = somar(soma, &est);
     }
     let compromissos = match soma {
         Soma::Num(n) => n,
         Soma::Txt(s) => to_num(&Value::String(s)),
     };
-    Ok(jornada - compromissos)
+    Ok(jornada - (compromissos - minutos_repetidos(faixas)))
 }
 
 pub fn percentual_carga(carga: f64, capacidade: f64) -> f64 {
@@ -499,5 +533,13 @@ mod testes {
             }
         }
         assert!(falhas.is_empty(), "{} falhas:\n{}", falhas.len(), falhas.join("\n"));
+    }
+
+    #[test]
+    fn evento_de_dia_inteiro_nao_soma_carga() {
+        let evento = serde_json::json!({"plannedTime": null, "estimateMin": null, "status": "todo", "externo": true});
+        let minha = serde_json::json!({"plannedTime": null, "estimateMin": null, "status": "todo"});
+        assert_eq!(carga_min(&[evento.clone()]), Ok(0.0));
+        assert_eq!(carga_min(&[evento, minha]), Ok(30.0));
     }
 }

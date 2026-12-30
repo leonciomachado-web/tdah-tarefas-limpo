@@ -179,6 +179,20 @@ async fn contador_esquecido_nao_conta_e_nao_e_gravado() {
 }
 
 #[tokio::test]
+async fn dia_inteiro_nao_pesa_e_reunioes_sobrepostas_contam_uma_vez() {
+    let pool = banco("externo-sobreposto").await;
+    tarefas_dados::ics::definir_url(&pool, "http://127.0.0.1:9/c.ics").await.unwrap();
+    let cache = json!({"de": HOJE, "ate": HOJE, "eventos": [
+        {"inicio": "2026-09-16T00:00", "fim": "2026-09-17T00:00", "titulo": "feriado"},
+        {"inicio": "2026-09-16T10:00", "fim": "2026-09-16T11:00", "titulo": "reuniao a"},
+        {"inicio": "2026-09-16T10:30", "fim": "2026-09-16T11:30", "titulo": "reuniao b"}]});
+    tarefas_dados::ics::gravar_eventos(&pool, &cache.to_string()).await.unwrap();
+    let v = ver(&pool).await;
+    assert_eq!(v["carga"]["cargaMin"], 0, "o feriado só informa");
+    assert_eq!(v["carga"]["capacidadeMin"], 480 - 90, "10:00 às 11:30, uma vez só");
+}
+
+#[tokio::test]
 async fn externo_aparece_so_na_lista_propria_e_a_carga_vem_da_agenda() {
     let pool = banco("externo").await;
     tarefas_dados::ics::definir_url(&pool, "http://127.0.0.1:9/c.ics").await.unwrap();

@@ -11,7 +11,8 @@ use axum::response::Response;
 use chrono::{Datelike, NaiveDate};
 use serde_json::{Value, json};
 use tarefas_dados::modelos::Task;
-use tarefas_dados::{SqlitePool, ocorrencias, tasks};
+use tarefas_dados::{SqlitePool, ocorrencias, settings, tasks};
+use tarefas_nucleo::port;
 
 use crate::agora::bloqueada;
 use crate::escrita::erro400;
@@ -109,24 +110,23 @@ async fn dias_da_janela(pool: &SqlitePool, abertas: &[Task], de: &str, ate: &str
         .map(|o| (o.task_id, o.date))
         .collect();
 
+    let cfg = settings::get_settings(pool).await.map_err(|e| e.to_string())?;
+    let cfg = serde_json::to_value(cfg).map_err(|e| e.to_string())?;
+
     let mut dias = Vec::new();
     for d in agenda["dias"].as_array_mut().map(std::mem::take).unwrap_or_default() {
         let quando = d["data"].as_str().unwrap_or_default().to_string();
         let mut carga = d["cargaMin"].as_f64().unwrap_or(0.0) as i64;
         let mut capacidade = d["capacidadeMin"].as_f64().unwrap_or(0.0) as i64;
         let mut tarefas = d["tarefas"].as_array().cloned().unwrap_or_default();
-        // A agenda lista a repetição já feita quando ela tem este dia marcado: sai, com o tempo dela.
-        tarefas.retain(|t| {
-            let feita = t["id"].as_str().is_some_and(|id| feitas.contains(&(id.to_string(), quando.clone())));
-            if feita && t["status"] != "waiting" {
-                if campo(t, "plannedTime").is_some() {
-                    capacidade += estimativa(t);
-                } else {
-                    carga -= estimativa(t);
-                }
-            }
-            !feita
-        });
+        // A agenda lista a repetição já feita quando ela tem este dia marcado: sai, e a conta é
+        // refeita sem ela (devolver só a estimativa erraria quando há sobreposição).
+        let antes = tarefas.len();
+        tarefas.retain(|t| !t["id"].as_str().is_some_and(|id| feitas.contains(&(id.to_string(), quando.clone()))));
+        if tarefas.len() != antes {
+            carga = port::carga_min(tarefas.clone())? as i64;
+            capacidade = port::capacidade_min(cfg.clone(), tarefas.clone())? as i64;
+        }
         tarefas.sort_by(|a, b| posicao(a, &quando).cmp(&posicao(b, &quando)));
         dias.push(Dia { data: quando, carga, capacidade, tarefas });
     }

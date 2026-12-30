@@ -1511,7 +1511,7 @@
      "status": "todo"
     }
    ],
-   "r": -9007199254740524
+   "r": -9007199254740516
   },
   {
    "settings": {
@@ -1531,7 +1531,7 @@
      "status": "todo"
     }
    ],
-   "r": -9007199254740520
+   "r": -9007199254740512
   },
   {
    "settings": {
@@ -1870,6 +1870,206 @@
     }
    ],
    "r": 477
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 60,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 60,
+     "status": "todo"
+    }
+   ],
+   "r": 420
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 60,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 60,
+     "status": "todo"
+    }
+   ],
+   "r": 390
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:30",
+     "estimateMin": 30,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 120,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 90,
+     "status": "todo"
+    }
+   ],
+   "r": 330
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 60,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "11:00",
+     "estimateMin": 60,
+     "status": "todo"
+    }
+   ],
+   "r": 360
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": null,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:15",
+     "estimateMin": 22.5,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:20",
+     "estimateMin": 0.1,
+     "status": "todo"
+    }
+   ],
+   "r": 442.5
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 60,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 60,
+     "status": "waiting"
+    }
+   ],
+   "r": 420
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 60,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:00",
+     "estimateMin": "60",
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 60,
+     "status": "todo"
+    }
+   ],
+   "r": -605520
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "23:30",
+     "estimateMin": 120,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "23:45",
+     "estimateMin": 60,
+     "status": "todo"
+    }
+   ],
+   "r": 360
+  },
+  {
+   "settings": {
+    "workStart": "09:00",
+    "workEnd": "18:00",
+    "lunchMin": 60
+   },
+   "tasks": [
+    {
+     "plannedTime": "10:00",
+     "estimateMin": 60,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "10:00\n",
+     "estimateMin": 60,
+     "status": "todo"
+    },
+    {
+     "plannedTime": "1०:00",
+     "estimateMin": 60,
+     "status": "todo"
+    }
+   ],
+   "r": 300
   },
   {
    "settings": {
@@ -4011,7 +4211,7 @@
      "status": "waiting"
     }
    ],
-   "r": 90.5
+   "r": 113
   },
   {
    "settings": {
@@ -4231,7 +4431,7 @@
      "status": "doing"
     }
    ],
-   "r": 149.56666666666666
+   "r": 149.66666666666669
   },
   {
    "settings": {
@@ -4484,7 +4684,7 @@
      "status": "doing"
     }
    ],
-   "r": 376.5
+   "r": 376.70000000000005
   },
   {
    "settings": {
@@ -4531,7 +4731,7 @@
      "status": "doing"
     }
    ],
-   "r": 1.0999999999999943
+   "r": 1.200000000000017
   },
   {
    "settings": {
@@ -4629,7 +4829,7 @@
      "status": "waiting"
     }
    ],
-   "r": 331.3666666666667
+   "r": 344.66666666666663
   },
   {
    "settings": {
@@ -4856,7 +5056,7 @@
      "estimateMin": 7
     }
    ],
-   "r": 367.56666666666666
+   "r": 367.6666666666667
   },
   {
    "settings": {
@@ -4924,7 +5124,7 @@
      "status": "waiting"
     }
    ],
-   "r": 256.7
+   "r": 389.99999999999994
   },
   {
    "settings": {
@@ -4986,7 +5186,7 @@
      "status": "doing"
     }
    ],
-   "r": 472
+   "r": 494.5
   },
   {
    "settings": {
@@ -5456,7 +5656,7 @@
      "status": "doing"
     }
    ],
-   "r": 194.8
+   "r": 195.00000000000006
   },
   {
    "settings": {
@@ -5807,7 +6007,7 @@
      "id": 672
     }
    ],
-   "r": 645.3
+   "r": 652.5
   },
   {
    "settings": {
@@ -7181,7 +7381,7 @@
      "status": "doing"
     }
    ],
-   "r": 489.2
+   "r": 511.7
   },
   {
    "settings": {
@@ -7384,7 +7584,7 @@
      "status": "doing"
     }
    ],
-   "r": 517.3333333333334
+   "r": 539.6666666666667
   },
   {
    "settings": {
@@ -7602,7 +7802,7 @@
      "status": null
     }
    ],
-   "r": 361.2
+   "r": 391.2
   },
   {
    "settings": {
@@ -7809,7 +8009,7 @@
      "status": "waiting"
     }
    ],
-   "r": 637
+   "r": 638
   },
   {
    "settings": {
@@ -7973,7 +8173,7 @@
      "status": "doing"
     }
    ],
-   "r": 599.3
+   "r": 599.4
   },
   {
    "settings": {
@@ -8016,7 +8216,7 @@
      "status": "doing"
     }
    ],
-   "r": 343
+   "r": 380
   },
   {
    "settings": {
@@ -8239,7 +8439,7 @@
      "id": 13
     }
    ],
-   "r": 570
+   "r": 615
   },
   {
    "settings": {
@@ -8542,7 +8742,7 @@
      "status": "waiting"
     }
    ],
-   "r": 483.2
+   "r": 496.49999999999994
   },
   {
    "settings": {
@@ -8705,7 +8905,7 @@
      "status": "todo"
     }
    ],
-   "r": 494
+   "r": 495
   },
   {
    "settings": {
@@ -9215,7 +9415,7 @@
      "status": null
     }
    ],
-   "r": -29.5
+   "r": -7.5
   },
   {
    "settings": {
@@ -9847,7 +10047,7 @@
      "status": null
     }
    ],
-   "r": 81.69999999999999
+   "r": 111.69999999999999
   },
   {
    "settings": {

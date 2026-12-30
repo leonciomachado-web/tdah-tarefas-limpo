@@ -39,6 +39,21 @@ ok(
   "sem tasksDoDia, capacidadeMin mantém compatibilidade (só jornada − almoço)"
 );
 
+// Overlapping time-set items take the shared minutes out of the day only once.
+const comHora = (plannedTime: string, estimateMin: number | null, status = "todo") => ({ plannedTime, estimateMin, status });
+ok(capacidadeMin(settings, [comHora("10:00", 60), comHora("10:00", 60)]) === 420, "duas reuniões no mesmo horário descontam 60min, não 120");
+ok(capacidadeMin(settings, [comHora("10:00", 60), comHora("10:30", 60)]) === 390, "sobreposição parcial: 10:00-11:30 desconta 90min");
+ok(capacidadeMin(settings, [comHora("10:30", 30), comHora("10:00", 120), comHora("11:00", 90)]) === 330, "uma dentro da outra e fora de ordem: 10:00-12:30 desconta 150min");
+ok(capacidadeMin(settings, [comHora("10:00", 60), comHora("11:00", 60)]) === 360, "uma logo depois da outra não é sobreposição");
+ok(capacidadeMin(settings, [comHora("10:00", null), comHora("10:00", 60)]) === 420, "sem estimativa vale 30min também na sobreposição");
+ok(capacidadeMin(settings, [comHora("10:00", 60), comHora("10:00", 60, "waiting")]) === 420, "waiting não entra na sobreposição");
+
+// All-day calendar event: a card for information, no load. A task of mine without estimate still counts 30min.
+const diaInteiro = { plannedTime: null, estimateMin: null, status: "todo", externo: true };
+ok(cargaMin([diaInteiro]) === 0, "evento de dia inteiro não soma carga");
+ok(capacidadeMin(settings, [diaInteiro]) === 480, "evento de dia inteiro não muda a capacidade");
+ok(cargaMin([diaInteiro, { plannedTime: null, estimateMin: null, status: "todo" }]) === 30, "tarefa sem estimativa segue contando 30min");
+
 ok(percentualCarga(150, 480) < 80, "150/480 é < 80%");
 ok(corDaCarga(percentualCarga(150, 480)) === "verde", "< 80% é verde");
 ok(corDaCarga(85) === "ambar", "85% é âmbar");

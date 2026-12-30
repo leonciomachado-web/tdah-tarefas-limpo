@@ -79,6 +79,18 @@ async fn recorrente_concluida_no_dia_sai_so_daquele_dia() {
 }
 
 #[tokio::test]
+async fn repeticao_feita_e_sobreposta_nao_devolve_tempo_ocupado() {
+    let pool = banco("semana-sobreposta").await;
+    let id = criar(&pool, "r", json!({"frequency": "daily", "everyX": 1, "startDate": "2026-09-01", "deadline": HOJE, "plannedTime": "10:00", "estimateMin": 60})).await;
+    criar(&pool, "reuniao", json!({"plannedFor": HOJE, "plannedTime": "10:00", "estimateMin": 60})).await;
+    assert_eq!(ver(&pool).await["dias"][0]["capacidadeMin"], 420, "as duas ocupam a mesma hora");
+    ocorrencias::registrar(&pool, &id, HOJE, true, Some(true), None).await.unwrap();
+    let v = ver(&pool).await;
+    assert_eq!(titulos(&v["dias"][0]["tarefas"]), ["reuniao"]);
+    assert_eq!(v["dias"][0]["capacidadeMin"], 420, "a reunião segue ocupando a hora");
+}
+
+#[tokio::test]
 async fn atrasadas_sem_data_e_esperando() {
     let pool = banco("semana-blocos").await;
     criar(&pool, "atrasada", json!({"plannedFor": ONTEM})).await;
