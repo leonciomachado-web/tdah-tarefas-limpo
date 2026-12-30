@@ -13,14 +13,19 @@
 
 pub mod agenda;
 pub mod arquivo;
+pub mod avisos;
+pub mod capturas;
 pub mod casos;
 pub mod cuid;
 pub mod db;
+pub mod dia;
 pub mod email;
 pub mod erro;
+pub mod foco;
 pub mod goals;
 pub mod ics;
 pub mod jobrun;
+pub mod local;
 pub mod modelos;
 pub mod ocorrencias;
 pub mod orquestrador;

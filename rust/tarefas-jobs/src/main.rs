@@ -15,13 +15,18 @@ async fn main() {
             tarefas_jobs::executar(nome, &ctx).await
         }
         [cmd, origem, destino] if cmd == "snapshot" => tarefas_jobs::snapshot::executar(origem, destino).await,
+        [cmd] if cmd == "migrar" => tarefas_jobs::migrar::executar(None).await,
+        [cmd, pasta] if cmd == "migrar" => tarefas_jobs::migrar::executar(Some(pasta)).await,
+        [cmd] if cmd == "tem-caixa" => tarefas_jobs::tem_caixa().await,
+        // Gancho SessionStart do Claude Code: nunca falha.
+        [cmd, resto @ ..] if cmd == "contexto" => tarefas_jobs::contexto::executar(resto),
         // Coletor do `vigia-prazos`: só lê os bancos e grava os dois JSON.
         [cmd] if cmd == tarefas_jobs::vigia_coletar::NOME => tarefas_jobs::vigia_coletar::executar(None).await,
         [cmd, saida] if cmd == tarefas_jobs::vigia_coletar::NOME => {
             tarefas_jobs::vigia_coletar::executar(Some(saida)).await
         }
         _ => {
-            eprintln!("uso: tarefas-jobs job <nome>   (nomes: {})", tarefas_jobs::JOBS.join(", "));
+            eprintln!("uso: tarefas-jobs job <nome>   (nomes: {})\n     tarefas-jobs migrar [pasta]", tarefas_jobs::JOBS.join(", "));
             2
         }
     };

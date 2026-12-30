@@ -234,6 +234,21 @@ pub(crate) async fn mudar_status(pool: &SqlitePool, id: &str, corpo: &Value) -> 
     }
 }
 
+/// Só em Rust: `{ title, description }`, os dois juntos, para o "Editar" da tela Objetivos.
+pub(crate) async fn editar(pool: &SqlitePool, id: &str, corpo: &Value) -> Result<Goal, String> {
+    let title = corpo["title"].as_str().map(js_trim).filter(|t| !t.is_empty()).ok_or("O título não pode ficar vazio.")?;
+    let description = match corpo.get("description") {
+        Some(Value::Null) => None,
+        Some(Value::String(s)) => Some(js_trim(s)).filter(|d| !d.is_empty()).map(String::from),
+        _ => return Err("A descrição precisa ser um texto.".into()),
+    };
+    let parcial = goals::GoalParcial { title: Some(title.to_string()), description: Some(description), ..Default::default() };
+    goals::atualizar(pool, id, parcial).await.map_err(|e| match e {
+        Erro::NaoEncontrado(_) => "Este objetivo não existe mais.".into(),
+        e => e.to_string(),
+    })
+}
+
 #[derive(Serialize)]
 struct CorpoGoal {
     goal: Goal,
@@ -245,7 +260,12 @@ pub async fn patch(pool: &SqlitePool, id: &str, req: Request) -> Response {
         Ok(v) => v,
         Err(msg) => return erro400(&msg),
     };
-    match mudar_status(pool, id, &corpo).await {
+    let r = if corpo.get("title").is_some() && corpo.get("status").is_none() {
+        editar(pool, id, &corpo).await
+    } else {
+        mudar_status(pool, id, &corpo).await
+    };
+    match r {
         Ok(goal) => json(StatusCode::OK, &CorpoGoal { goal }),
         Err(msg) => erro400(&msg),
     }

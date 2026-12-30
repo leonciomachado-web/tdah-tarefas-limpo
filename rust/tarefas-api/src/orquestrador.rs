@@ -1,4 +1,4 @@
-//! Quadro do orquestrador (Fatia 1, espelho só de leitura): `/api/orquestrador*`.
+//! Quadro do orquestrador: `/api/orquestrador*`.
 //!
 //! Rota nova, sem contraparte no Node (a UI é export estático do Next: não há rota de API do Next
 //! em produção). Ideias de forma tiradas de estudos de dois quadros de código aberto (só o formato
@@ -10,6 +10,15 @@
 //! - `GET /api/orquestrador?rodada=<id>`: o quadro (puro: nenhuma escrita).
 //! - `GET /api/orquestrador/rodadas`: as 15 últimas, para o seletor.
 //!
+//! Fatia 3 (respostas do usuário):
+//! - `POST /api/orquestrador/acoes`: grava `ok`, `nao`, `vetar` ou `nota` (uma linha, até 500).
+//! - `GET /api/orquestrador/acoes?rodada=<id>&pendentes=1`: as respostas, sem marcar nada.
+//! - `POST /api/orquestrador/acoes/{id}/lida`: a primeira leitura ganha; depois, 409.
+//!
+//! O portão de origem barra página de fora, não um processo local (um subagente tem shell). Por
+//! isso o `ok` do quadro **não** autoriza envio para fora (e-mail, protocolo, publicação, push,
+//! deploy): a orquestradora pede a confirmação na janela dela. O quadro nunca executa envio.
+//!
 //! Fatia 2: numa rodada não fechada, o GET junta ao quadro o que os arquivos do Claude Code mostram
 //! dos subagentes (`orquestrador_ao_vivo`), sem escrever nada.
 //!
@@ -18,13 +27,14 @@
 //! Todo texto passa pela limpeza de controle e bidi do app (`sanitizar`); caminhos seguem a regra
 //! de `sourcePath`. `coluna`, `grupo` e `fase` fora da lista dão 400.
 
+use axum::body::{Body, to_bytes};
 use axum::extract::Request;
 use axum::http::StatusCode;
 use axum::response::Response;
 use serde::Serialize;
 use serde_json::{Map, Value};
 use tarefas_dados::orquestrador::{
-    self, Acao, Evento, Item, ItemComTarefa, ItemEntrada, Rodada, RodadaEntrada,
+    self, Acao, AcaoComItem, AcaoEntrada, Evento, Item, ItemComTarefa, ItemEntrada, Rodada, RodadaEntrada,
 };
 use tarefas_dados::{Erro, SqlitePool};
 
@@ -46,6 +56,10 @@ const MAX_TEXTO_LONGO: usize = 2000;
 const MAX_EVENTO: usize = 300;
 const EVENTOS_NO_QUADRO: i64 = 60;
 const RODADAS_NO_SELETOR: i64 = 15;
+pub(crate) const TIPOS_DE_ACAO: [&str; 4] = ["ok", "nao", "vetar", "nota"];
+const MAX_NOTA: usize = 500;
+/// O corpo de uma resposta cabe com folga: `acao` e `decisao` vistas têm até 2.000 caracteres.
+const LIMITE_CORPO_ACAO: usize = 32 * 1024;
 
 /// Falha de núcleo: o status e a mensagem do `{ error }`.
 pub(crate) type Falha = (StatusCode, String);
@@ -57,6 +71,7 @@ fn f400<T>(msg: impl Into<String>) -> Result<T, Falha> {
 fn de_dados(e: Erro) -> Falha {
     match e {
         Erro::NaoEncontrado(m) => (StatusCode::NOT_FOUND, format!("registro não encontrado: {m}")),
+        Erro::Recusa(m) => (StatusCode::CONFLICT, m),
         outro => (StatusCode::INTERNAL_SERVER_ERROR, outro.to_string()),
     }
 }
@@ -231,7 +246,55 @@ pub(crate) async fn gravar_evento(pool: &SqlitePool, corpo: &Value) -> Result<Ev
     orquestrador::registrar_evento(pool, &rodada_id, chave.as_deref(), &tipo, &texto).await.map_err(de_dados)
 }
 
+/// `POST /acoes`: `{ rodadaId, itemId?, tipo, texto?, acaoVista?, arquivoVisto?, decisaoVista? }`.
+pub(crate) async fn gravar_acao(pool: &SqlitePool, corpo: &Value) -> Result<Acao, Falha> {
+    let m = objeto(corpo, "corpo")?;
+    let tipo = da_lista(m, "tipo", &TIPOS_DE_ACAO, "")?;
+    let Some(tipo) = tipo else { return f400("tipo é obrigatório") };
+    let nota = linha(m, "texto", MAX_NOTA, "")?.filter(|t| !t.is_empty());
+    if tipo == "nota" && nota.is_none() {
+        return f400("texto é obrigatório na nota");
+    }
+    let vista = |campo: &str| Ok::<_, Falha>(texto(m, campo, MAX_TEXTO_LONGO, "")?.filter(|t| !t.is_empty()));
+    let entrada = AcaoEntrada {
+        rodada_id: obrigatorio_linha(m, "rodadaId", 100, "")?,
+        item_id: linha(m, "itemId", 100, "")?.filter(|i| !i.is_empty()),
+        tipo,
+        texto: nota,
+        acao_vista: vista("acaoVista")?,
+        arquivo_visto: caminho(m, "arquivoVisto", "")?.filter(|a| !a.is_empty()),
+        decisao_vista: vista("decisaoVista")?,
+    };
+    orquestrador::criar_acao(pool, entrada).await.map_err(de_dados)
+}
+
+/// `POST /acoes/{id}/lida`: `{ resultado? }`.
+pub(crate) async fn ler_acao(pool: &SqlitePool, id: &str, corpo: &Value) -> Result<Acao, Falha> {
+    let m = objeto(corpo, "corpo")?;
+    let resultado = linha(m, "resultado", MAX_PASSO, "")?.filter(|t| !t.is_empty());
+    orquestrador::marcar_lida(pool, id, resultado.as_deref()).await.map_err(de_dados)
+}
+
 // --- Núcleos de leitura (nenhuma escrita) -----------------------------------------------------
+
+/// `GET /acoes?rodada=<id>[&pendentes=1]`.
+pub(crate) async fn listar_acoes(pool: &SqlitePool, query: Option<&str>) -> Result<Vec<AcaoComItem>, Falha> {
+    let (mut rodada, mut pendentes) = (String::new(), false);
+    for (k, v) in form_urlencoded::parse(query.unwrap_or_default().as_bytes()) {
+        match k.as_ref() {
+            "rodada" => rodada = v.into_owned(),
+            "pendentes" => pendentes = v == "1",
+            _ => {}
+        }
+    }
+    if rodada.is_empty() {
+        return f400("rodada é obrigatória");
+    }
+    if orquestrador::rodada_por_id(pool, &rodada).await.map_err(de_dados)?.is_none() {
+        return Err((StatusCode::NOT_FOUND, "rodada não existe".to_string()));
+    }
+    orquestrador::acoes_da_rodada(pool, &rodada, pendentes).await.map_err(de_dados)
+}
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -430,6 +493,52 @@ pub async fn get(pool: &SqlitePool, query: Option<&str>) -> Response {
 pub async fn get_rodadas(pool: &SqlitePool) -> Response {
     match listar_rodadas(pool).await {
         Ok(rodadas) => json(StatusCode::OK, &CorpoRodadas { rodadas }),
+        Err(f) => resposta_falha(f),
+    }
+}
+
+/// O corpo das rotas de resposta: pequeno por desenho.
+#[allow(clippy::result_large_err)]
+async fn corpo_pequeno(req: Request) -> Result<Value, Response> {
+    let (partes, corpo) = req.into_parts();
+    let bytes = to_bytes(corpo, LIMITE_CORPO_ACAO).await.map_err(|_| erro400("corpo grande demais"))?;
+    corpo_json(Request::from_parts(partes, Body::from(bytes))).await
+}
+
+#[derive(Serialize)]
+struct CorpoAcao {
+    acao: Acao,
+}
+
+pub async fn post_acao(pool: &SqlitePool, req: Request) -> Response {
+    let corpo = match corpo_pequeno(req).await {
+        Ok(v) => v,
+        Err(r) => return r,
+    };
+    match gravar_acao(pool, &corpo).await {
+        Ok(acao) => json(StatusCode::OK, &CorpoAcao { acao }),
+        Err(f) => resposta_falha(f),
+    }
+}
+
+pub async fn post_acao_lida(pool: &SqlitePool, id: &str, req: Request) -> Response {
+    let corpo = match corpo_pequeno(req).await {
+        Ok(v) => v,
+        Err(r) => return r,
+    };
+    match ler_acao(pool, id, &corpo).await {
+        Ok(acao) => json(StatusCode::OK, &CorpoAcao { acao }),
+        Err(f) => resposta_falha(f),
+    }
+}
+
+pub async fn get_acoes(pool: &SqlitePool, query: Option<&str>) -> Response {
+    #[derive(Serialize)]
+    struct Corpo {
+        acoes: Vec<AcaoComItem>,
+    }
+    match listar_acoes(pool, query).await {
+        Ok(acoes) => json(StatusCode::OK, &Corpo { acoes }),
         Err(f) => resposta_falha(f),
     }
 }

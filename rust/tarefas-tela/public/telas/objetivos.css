@@ -1,0 +1,18 @@
+/* Tela objetivos: classes com prefixo .obj- */
+.obj{display:flex;flex-direction:column;gap:16px;max-width:900px;overflow-wrap:anywhere}
+.obj .obj-novo{margin-left:auto}
+.obj-form{display:flex;flex-direction:column;gap:8px}
+.obj-barra{height:14px;margin:8px 0 4px;border-radius:7px;background:var(--trilho);overflow:hidden}
+.obj-barra div{height:100%;background:var(--texto)}
+.obj-descricao{margin:8px 0;white-space:pre-line}
+.obj-tarefas,.obj-etapas{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding:0;list-style:none}
+.obj-tarefas li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border-bottom:1px solid var(--linha)}
+.obj .painel .obj-tarefa{flex:1 1 320px;display:block;padding:8px 0;border:0;border-radius:0}
+.obj-etapa{display:flex;flex-direction:column;gap:2px;width:100%;min-height:44px;padding:14px 20px;border:0;border-radius:14px;background:var(--branco);text-align:left}
+.obj-etapa:hover{background:var(--destaque)}
+.obj-etapa span{font-size:15px;color:var(--suave)}
+.obj summary{display:flex;align-items:center;min-height:44px;margin:0;font-size:18px;text-decoration:underline;text-underline-offset:4px}
+.obj-interno{margin:8px 0 14px;padding-left:16px;border-left:3px solid var(--linha)}
+.obj-interno h2{font-size:19px}
+.obj .acoes{margin-top:10px}
+.obj-caso{font-size:32px}

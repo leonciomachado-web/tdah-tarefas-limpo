@@ -1,0 +1,52 @@
+/* Começar e fechar o dia: classes com prefixo .dia- */
+.dia-tela{max-width:820px;margin:0 auto}
+.dia-cartao{padding:clamp(18px,4vw,48px);border-radius:24px;background:var(--branco);font-size:20px;overflow-wrap:anywhere}
+.dia-cartao h1{font-size:clamp(28px,3.6vw,44px);line-height:1.12;margin-bottom:22px}
+.dia-cartao h2{font-size:20px;margin:0 0 8px}
+.dia-cartao p{margin:0 0 12px}
+.dia-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:8px}
+.dia-conta{margin-left:auto;color:var(--suave);font-weight:700;font-size:17px}
+.dia-volta{font-weight:800}
+.dia-nota,.dia-cartao .dia-nota{font-size:16px;color:var(--suave)}
+.dia-nome{font-weight:700}
+.dia-opcoes,.dia-gatilhos{display:flex;flex-direction:column;gap:10px}
+.dia-gatilhos{flex-direction:row;flex-wrap:wrap}
+.dia-opcao{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 16px;border:2px solid var(--linha);border-radius:14px;cursor:pointer}
+.dia-opcao input{flex:none;width:22px;height:22px;min-height:0;margin:0}
+.dia-opcao small{display:block}
+.dia-opcao:has(input:checked){border-color:var(--botao);background:var(--destaque)}
+.dia-gatilhos .dia-opcao{min-height:48px;font-size:17px}
+.dia-grupo{margin:0 0 16px;padding:0;border:0;min-width:0}
+.dia-grupo legend{margin-bottom:8px;padding:0;font-weight:700}
+.dia-campo{display:flex;flex-direction:column;gap:5px;margin-top:12px;font-weight:700}
+.dia-campo input{width:100%;min-width:0;font-weight:400}
+.dia-lista{margin:0 0 16px;padding-left:1.4em}
+.dia-lista li{margin-bottom:10px}
+.dia-feita{margin-left:10px;font-size:16px;font-weight:700}
+.dia-frase,.dia-alvo{padding:14px 18px;border-radius:14px;background:var(--destaque)}
+.dia-marcado,.dia-escolhidas,.dia-troca ul,.dia-feitas ul,.dia-resto ul{margin:0 0 16px;padding:0;list-style:none}
+.dia-marcado li{padding:8px 0;border-bottom:1px solid var(--linha);font-size:17px}
+.dia-escolhidas li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--linha)}
+.dia-escolhidas li>div:first-child{flex:1 1 240px;min-width:0}
+.dia-escolhidas p{margin:4px 0 0}
+.dia-par{display:flex;flex-wrap:wrap;gap:8px}
+.dia-tela button{min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:12px;background:none;cursor:pointer}
+.dia-tela button:hover{background:var(--destaque)}
+.dia-tela button:disabled{background:none}
+.dia-troca,.dia-resto{margin:18px 0;padding:16px;border:2px solid var(--linha);border-radius:16px}
+.dia-troca li{margin-bottom:8px}
+.dia-troca li button{width:100%;padding:8px 14px;text-align:left}
+.dia-resto ul{max-height:240px;margin:0;overflow:auto;font-size:17px}
+.dia-resto li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:6px 0;border-bottom:1px solid var(--linha)}
+.dia-tela .dia-resto [aria-pressed=true]{background:var(--botao);color:var(--no-botao)}
+.dia-feitas{margin-bottom:8px}
+.dia-feitas li{padding:6px 0}
+.dia-feitas summary{display:flex;align-items:center;min-height:44px}
+.dia-botoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
+.dia-botoes button,.dia-botoes a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;border:2px solid currentColor;border-radius:14px;font-weight:760;text-decoration:none}
+.dia-tela .dia-principal,.dia-tela .dia-principal:hover{border:2px solid var(--botao);background:var(--botao);color:var(--no-botao)}
+.dia-tela .dia-leve{min-height:44px;padding:0 8px;border-color:transparent;font-size:17px;font-weight:400;text-decoration:underline;text-underline-offset:4px}
+.dia-tela [aria-busy=true]{opacity:.55;transition:opacity .2s .6s}
+.dia-data{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:12px}
+.dia-pular{margin:14px 0 0;text-align:center;font-size:17px}
+.dia-pular a{display:inline-flex;align-items:center;min-height:44px}

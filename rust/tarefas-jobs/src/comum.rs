@@ -4,8 +4,8 @@ use std::future::Future;
 use std::time::Duration;
 
 use chrono::{NaiveDate, TimeZone, Utc};
-use tarefas_dados::Erro;
 use tarefas_dados::tempo::Ms;
+use tarefas_dados::{Erro, Resultado, SqlitePool, dia, jobrun, perfil};
 
 /// `logicalDateForJob` / `todayCivilDate(new Date(agoraMs))`: o dia civil de
 /// America/Sao_Paulo no instante dado (nunca no relógio da máquina). Hoje todos
@@ -27,6 +27,60 @@ pub fn hora_local(agora: Ms) -> String {
         .with_timezone(&chrono_tz::America::Sao_Paulo)
         .format("%H:%M")
         .to_string()
+}
+
+/// O instante em que o dia civil de São Paulo começou.
+pub fn inicio_do_dia(hoje: &str) -> Ms {
+    NaiveDate::parse_from_str(hoje, "%Y-%m-%d")
+        .ok()
+        .and_then(|d| d.and_hms_opt(0, 0, 0))
+        .and_then(|d| chrono_tz::America::Sao_Paulo.from_local_datetime(&d).earliest())
+        .map_or(Ms(0), |d| Ms(d.timestamp_millis()))
+}
+
+/// `JobRun` das rotinas de poucos em poucos minutos: só quando há o que contar, ou erro novo. Erro
+/// igual ao anterior do dia não repete; o primeiro sucesso depois de um erro fica registrado, para o
+/// alerta sumir. Devolve se deu certo e a linha do log.
+pub async fn registrar_quieto(
+    pool: &SqlitePool,
+    nome: &str,
+    hoje: &str,
+    r: Result<Option<String>, String>,
+) -> Resultado<(bool, String)> {
+    let ultimo = com_retry(|| jobrun::buscar(pool, nome, hoje)).await?;
+    let falhava = ultimo.as_ref().is_some_and(|u| u.status == "error");
+    let (ok, status, detalhe) = match &r {
+        Ok(Some(d)) => (true, "ok", Some(d.as_str())),
+        Ok(None) => (true, "ok", falhava.then_some("voltou ao normal")),
+        Err(e) => {
+            let repetido = falhava && ultimo.and_then(|u| u.detail).as_deref() == Some(e.as_str());
+            (false, "error", (!repetido).then_some(e.as_str()))
+        }
+    };
+    if let Some(d) = detalhe {
+        let run = com_retry(|| jobrun::iniciar(pool, nome, hoje)).await?;
+        com_retry(|| jobrun::finalizar(pool, &run.id, status, Some(d))).await?;
+    }
+    let texto = match &r {
+        Ok(d) => d.as_deref().unwrap_or("nada a fazer"),
+        Err(e) => e,
+    };
+    Ok((ok, format!("job-{nome}: {status} ({texto})")))
+}
+
+/// O dia já começou no app, ou já há observação de manhã de hoje. Banco sem a tabela `Dia` vale como não.
+pub async fn manha_ja_feita(pool: &SqlitePool, hoje: &str) -> bool {
+    if dia::buscar(pool, hoje).await.ok().flatten().is_some_and(|d| d.comecou_em.is_some()) {
+        return true;
+    }
+    perfil::listar_observacoes(pool, None, Some(inicio_do_dia(hoje)))
+        .await
+        .is_ok_and(|v| v.iter().any(|o| o.texto.starts_with("check-in de manhã:")))
+}
+
+/// O dia já foi fechado no app.
+pub async fn dia_fechado(pool: &SqlitePool, hoje: &str) -> bool {
+    dia::buscar(pool, hoje).await.ok().flatten().is_some_and(|d| d.fechou_em.is_some())
 }
 
 /// `proximoDiaCivil`. A entrada é sempre o dia lógico, uma data válida.

@@ -30,25 +30,25 @@ function semVazios(corpo: Record<string, unknown>): Record<string, unknown> {
 }
 
 export function validarTarefa(f: FormTarefa, prazoDaMae: string | null): string | null {
-  if (!f.title.trim()) return "Escreva o que é a tarefa.";
-  if (!f.deadline) return "Escolha o prazo.";
-  if (f.plannedFor && f.plannedFor > f.deadline) return "O dia planejado passa do prazo.";
-  if (prazoDaMae && f.deadline > prazoDaMae) return "O prazo passa do prazo da tarefa maior.";
-  if (f.estimateMin && !/^\d{1,5}$/.test(f.estimateMin.trim())) return "Duração em minutos, só números.";
+  if (!f.title.trim()) return "Write what the task is.";
+  if (!f.deadline) return "Choose the due date.";
+  if (f.plannedFor && f.plannedFor > f.deadline) return "The planned day is after the due date.";
+  if (prazoDaMae && f.deadline > prazoDaMae) return "The due date is after the parent task's due date.";
+  if (f.estimateMin && !/^\d{1,5}$/.test(f.estimateMin.trim())) return "Duration in minutes, numbers only.";
   return null;
 }
 
 export function validarMeta(f: FormMeta): string | null {
-  return f.title.trim() ? null : "Escreva o nome da meta.";
+  return f.title.trim() ? null : "Write the goal's name.";
 }
 
 const preenchidas = (f: FormObjetivo) => f.etapas.filter((e) => e.title.trim());
 
 export function validarObjetivo(f: FormObjetivo): string | null {
-  if (!f.title.trim()) return "Escreva o nome do objetivo.";
-  if (!f.deadline) return "Escolha o prazo.";
-  if (preenchidas(f).length === 0) return "Escreva pelo menos uma etapa.";
-  if (preenchidas(f).some((e) => e.deadline && e.deadline > f.deadline)) return "Há etapa com prazo depois do objetivo.";
+  if (!f.title.trim()) return "Write the project's name.";
+  if (!f.deadline) return "Choose the due date.";
+  if (preenchidas(f).length === 0) return "Write at least one step.";
+  if (preenchidas(f).some((e) => e.deadline && e.deadline > f.deadline)) return "A step is due after the project.";
   return null;
 }
 

@@ -15,8 +15,10 @@ use crate::comum::{com_retry, dia_logico};
 
 pub const NOME: &str = "backstop";
 pub const VAR_PING: &str = "TAREFAS_BACKSTOP_PING";
-/// `RAIZ_PROJECTS` de `scripts/job-backstop.ts`.
-pub const RAIZ_PADRAO: &str = r"E:\work\_sistema\claude-home\Projects";
+/// `RAIZ_PROJECTS` de `scripts/job-backstop.ts`. `None`: não há pasta configurada.
+pub fn raiz_projetos() -> Option<String> {
+    tarefas_dados::local::transcripts_do_backstop(tarefas_transcripts::sistema::raiz_transcripts)
+}
 
 const SEIS_HORAS_MS: f64 = 6.0 * 60.0 * 60.0 * 1000.0;
 const PREFIXO_BYTES: usize = 65536;

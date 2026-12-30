@@ -16,6 +16,10 @@ folder the AI uses to auto-infer workspace**. Both live in a single file,
 `lib/config.ts`; for the web app nothing else needs to change (the Rust port and the
 terminal mod repeat the list).
 
+![The Now screen: one task, where you stopped and the next step](docs/screenshots/now.png)
+
+*All screenshots use made-up data.*
+
 ## What it does
 
 - **Column agenda** (day or week) with drag-and-drop between days, a fixed
@@ -28,6 +32,43 @@ terminal mod repeat the list).
 - **Hard deadline** (`deadline`) is always visually distinct from "planned
   date" (`plannedFor`); these are different concepts by design: one is a
   rigid commitment, the other is just where you intend to work on it.
+
+### Newer screens (Rust version, Windows)
+
+These are the screens I use every day now. They exist only in the Rust version
+(`rust/`), not in the Node version. See
+[Running the Rust version](#running-the-rust-version-windows).
+
+- **Now**: one task at a time, with where you stopped, the next step and when it
+  should end. A focus mode hides everything else.
+- **I'm stuck**: pick what is blocking you, get one small step and start with
+  5 minutes.
+
+  ![I'm stuck: pick what is in the way](docs/screenshots/stuck.png)
+
+- **Start and close the day**: up to 3 things that matter in the morning; at night,
+  a decision for each thing left over.
+- **Inbox**: press `N` on any screen to write a loose note without choosing a date
+  or an area. It waits there until you decide.
+- **Decide**: one question at a time. It includes AI proposals, tasks waiting too
+  long, and tasks postponed 3 times in 60 days ("is this still worth doing?": keep
+  it, or take it off the calendar).
+
+  ![Decide: a task postponed three times](docs/screenshots/decide.png)
+
+- **Folders**: reads the `_HANDOFF.md` and `CONTEXT.md` files in your work folders,
+  shows the next step and points out dates that don't match the task. It only reads;
+  it never writes in your folders.
+
+  ![Folders: the next step of each work folder](docs/screenshots/folders.png)
+
+- **Week**: the days side by side, with the load of each one.
+
+  ![Week: the load of each day](docs/screenshots/week.png)
+
+- **Continue in Claude**: opens Claude Code in the task's folder with a first message
+  about the task. A task without a folder opens in the folder of its workspace
+  (`<root>\<workspace>`), or in the root when that folder doesn't exist.
 
 ### AI layer (optional)
 
@@ -59,7 +100,8 @@ The phone connector has its [own guide](scripts/remote-connector/README.md).
 
 ## Running it
 
-Requirements: Node 20.9+.
+Requirements: Node 20.9+ (the minimum for Next.js 16). The `node-ical` package
+declares Node 22+, so prefer 22 or newer.
 
 First, create a file named `.env` in the repo root with this line
 (`db:migrate` needs it; the path is relative to `prisma/`):
@@ -77,9 +119,9 @@ npm run db:migrate
 npm run dev -- -p 3010
 ```
 
-These steps run the Node version. `rust/` holds a Rust port that the
-author uses; its build is not documented here yet, except for the
-[phone connector](scripts/remote-connector/README.md). The workspace list is
+These steps run the Node version. `rust/` holds the Rust version, with the
+[newer screens](#newer-screens-rust-version-windows); see
+[Running the Rust version](#running-the-rust-version-windows). The workspace list is
 also repeated in `rust/` and `mods/`.
 
 (`TAREFAS_WORKSPACE_ROOT`, used by the optional AI layer, isn't read from a
@@ -100,10 +142,68 @@ Open `http://localhost:3010`.
 
 On Windows, after the steps above, `iniciar-so-node.bat` builds when needed,
 starts the server and opens it in a real app window (Chrome/Edge `--app`,
-no address bar). `iniciar.bat` is the launcher for the Rust port and does
-not work on a fresh clone. There's no ready-made equivalent on Mac/Linux
+no address bar). `iniciar.bat` is the launcher for the Rust version and only
+works after the build steps below. There's no ready-made equivalent on Mac/Linux
 yet; `npm run dev -- -p 3010` plus opening the browser works the same, just
 without the dedicated window.
+
+### Running the Rust version (Windows)
+
+You need [Rust](https://rustup.rs) with the MSVC build tools, plus the WebAssembly
+target and `cargo-leptos`:
+
+```powershell
+rustup target add wasm32-unknown-unknown
+cargo install cargo-leptos --version 0.3.13 --locked
+```
+
+Do the `.env`, `npm install`, `db:generate` and `db:migrate` steps above first. Then,
+from the repo root, in PowerShell:
+
+```powershell
+node scripts/build-estatico.mjs
+Push-Location rust/app; cargo build --release; Pop-Location
+Push-Location rust/tarefas-tela; cargo leptos build --release --frontend-only; Pop-Location
+New-Item -ItemType Directory -Force .rust-frente | Out-Null
+Copy-Item rust/app/target/release/server.exe .rust-frente/
+Copy-Item rust/tarefas-tela/target/site .rust-frente/tela-agora -Recurse
+.\iniciar.bat
+```
+
+The first build takes a while. After that, `iniciar.bat` is enough. To update the
+screens, delete `.rust-frente/tela-agora` before you copy the new ones.
+
+Optional variables, set in the system environment before you start it:
+
+| Variable | What it does |
+|---|---|
+| `TAREFAS_WORKSPACE_ROOT` | Your work folder. Turns on Folders and "Continue in Claude". |
+| `TAREFAS_NOME_USUARIO` | How the texts call you. |
+
+To look around with made-up data instead of your own tasks:
+
+```powershell
+python scripts/maximo/semear-demo.py demo
+$env:PORT = "3015"; $env:TAREFAS_PORTA_PUBLICA = "3015"; $env:TAREFAS_SEM_NODE = "1"
+$env:DATABASE_URL = "file:" + (Resolve-Path demo/demo.db).Path.Replace("\", "/")
+$env:TAREFAS_ESTATICO = (Resolve-Path .next-estatico-bom).Path
+$env:TAREFAS_WORKSPACE_ROOT = (Resolve-Path demo/pastas).Path
+.\.rust-frente\server.exe
+```
+
+Then open `http://localhost:3015`. To go back to your own tasks, close that PowerShell window
+and use `iniciar.bat`.
+
+What is still in Portuguese or fixed to my setup:
+
+- The screens are in English, but code names, comments, some error messages, the
+  phone notifications and the descriptions of the MCP tools are in Portuguese.
+- The Folders screen looks for Portuguese markers in your files: `PRAZO: 2026-12-31 18:00 | what`
+  (due date), `PRÓXIMO: what | 2026-12-31` or a `## Próximo passo` heading (next step).
+- Typed dates are day first (`31/12`), and "today" follows the São Paulo time zone.
+- `TAREFAS_LISTEN_LAN` (next section) works only in the Node version.
+- The workspace ids are the example ones (`produtos`, `financas`, `atelier`, `musica`,
+  `comercial`, `pessoal`), shown as Products, Finance, Studio, Music, Sales and Personal.
 
 ### Network: localhost only by default
 

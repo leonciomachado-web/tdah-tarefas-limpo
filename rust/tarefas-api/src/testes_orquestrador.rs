@@ -91,7 +91,7 @@ async fn upsert_de_rodada_cria_e_atualiza_pelo_par_sessao_dia() {
     let q = como_json(&ler_quadro(&pool, Some(&a.id)).await.unwrap());
     let textos: Vec<&str> =
         q["eventosRecentes"].as_array().unwrap().iter().map(|e| e["texto"].as_str().unwrap()).collect();
-    assert!(textos.iter().any(|t| t.contains("triagem para executando")), "{textos:?}");
+    assert!(textos.iter().any(|t| t.contains("triagem to executando")), "{textos:?}");
 }
 
 #[tokio::test]
@@ -154,7 +154,7 @@ async fn mudanca_de_coluna_gera_evento_e_repetir_a_coluna_nao() {
     .fetch_all(&pool)
     .await
     .unwrap();
-    assert_eq!(de_coluna, vec!["fila para rodando", "rodando para pacote"]);
+    assert_eq!(de_coluna, vec!["fila to rodando", "rodando to pacote"]);
 
     // O evento solto, ligado ao item pela chave.
     let e = gravar_evento(

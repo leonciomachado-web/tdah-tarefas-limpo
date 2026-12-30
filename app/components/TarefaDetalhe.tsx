@@ -292,7 +292,7 @@ export default function TarefaDetalhe({ tarefa, todasTarefas, onClose, onSave, o
               type="text"
               defaultValue={tarefa.sourcePath ?? ""}
               key={tarefa.id + ":sourcePath"}
-              placeholder="e.g.: E:\work\financas\casos\my-case"
+              placeholder="e.g.: C:\work\my-project"
               onBlur={(e) => {
                 const valor = e.target.value.trim() || null;
                 if (valor !== (tarefa.sourcePath ?? null)) salvar({ sourcePath: valor });

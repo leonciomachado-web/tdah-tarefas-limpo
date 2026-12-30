@@ -22,9 +22,6 @@ use tarefas_dados::texto::js_trim;
 use crate::comum::dia_logico;
 
 pub const NOME: &str = "vigia-coletar";
-const VAR_ARQUIVO: &str = "TAREFAS_ARQUIVO_DB";
-const ARQUIVO_PADRAO: &str = "E:/work/_sistema/arquivo-tarefas/arquivo-tarefas.db";
-const SAIDA_PADRAO: &str = "E:/work/_sistema/rotinas/estado/tarefas-vigia.json";
 /// Só os workspaces que podem ter prazo a vigiar.
 const WORKSPACES: [&str; 4] = ["financas", "atelier", "comercial", "pessoal"];
 const JANELA_MS: i64 = 30 * 86_400_000;
@@ -170,8 +167,12 @@ pub async fn executar(saida: Option<&str>) -> i32 {
             .filter(|u| !u.is_empty())
             .ok_or_else(|| "DATABASE_URL não definido".to_string())?;
         // `??` do TS: só a variável ausente cai no default.
-        let arquivo = std::env::var(VAR_ARQUIVO).unwrap_or_else(|_| ARQUIVO_PADRAO.to_string());
-        rodar(&url, &arquivo, saida.unwrap_or(SAIDA_PADRAO), Ms::agora()).await
+        let arquivo = tarefas_dados::local::arquivo_db().unwrap_or_default();
+        let saida = saida
+            .map(str::to_string)
+            .or_else(tarefas_dados::local::vigia_saida)
+            .ok_or_else(|| "sem arquivo de saída: passe o caminho ou defina TAREFAS_VIGIA_SAIDA".to_string())?;
+        rodar(&url, &arquivo, &saida, Ms::agora()).await
     };
     match rodada.await {
         Ok(linha) => {

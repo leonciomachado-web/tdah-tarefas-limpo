@@ -102,3 +102,28 @@ pub async fn apagar(pool: &SqlitePool, ids: &[String]) -> Resultado<u64> {
     qb.push(")");
     Ok(qb.build().execute(pool).await.map_err(Erro::de_sqlx)?.rows_affected())
 }
+
+/// O instante do último registro de trabalho das conversas do Claude de cada tarefa. Só existe em Rust.
+pub async fn ultimo_por_tarefa(pool: &SqlitePool) -> Resultado<std::collections::HashMap<String, i64>> {
+    let v = sqlx::query_as::<_, (String, i64)>(
+        r#"SELECT s."taskId", MAX(w."createdAt") FROM "SessaoClaude" s JOIN "WorkLog" w ON w."sessionId" = s."claudeSessionId"
+           WHERE s."taskId" IS NOT NULL GROUP BY s."taskId""#,
+    )
+    .fetch_all(pool)
+    .await
+    .map_err(Erro::de_sqlx)?;
+    Ok(v.into_iter().collect())
+}
+
+/// Os últimos registros com resumo das conversas do Claude ligadas à tarefa.
+pub async fn ultimos_da_tarefa(pool: &SqlitePool, task_id: &str, n: i64) -> Resultado<Vec<WorkLog>> {
+    sqlx::query_as::<_, WorkLog>(
+        r#"SELECT * FROM "WorkLog" WHERE TRIM(COALESCE("summary", '')) <> '' AND "sessionId" IN
+           (SELECT "claudeSessionId" FROM "SessaoClaude" WHERE "taskId" = ?) ORDER BY "createdAt" DESC LIMIT ?"#,
+    )
+    .bind(task_id)
+    .bind(n)
+    .fetch_all(pool)
+    .await
+    .map_err(Erro::de_sqlx)
+}

@@ -3,6 +3,7 @@
 //! tudo vem do banco.
 
 use std::cmp::Ordering;
+use std::collections::HashSet;
 
 use axum::http::StatusCode;
 use axum::response::Response;
@@ -90,7 +91,9 @@ pub(crate) fn ultima_da_cadeia(tarefas: &[Task]) -> Option<&Task> {
 }
 
 /// `metricasDeCaso`: nunca inventa data ou número quando falta dado.
-fn metricas_de_caso(raiz: &Task, tarefas: &[Task], entradas: &[TimeEntry]) -> MetricaCaso {
+fn metricas_de_caso(raiz: &Task, tarefas: &[Task], entradas: &[TimeEntry], desistidas: &HashSet<String>) -> MetricaCaso {
+    // "Não vou fazer" termina em `done`, mas não é etapa feita nem protocolo.
+    let feita = |t: &Task| t.status == "done" && !desistidas.contains(&t.id);
     let tem_timer = !entradas.is_empty();
     let tempo_trabalho_ativo_ms = entradas
         .iter()
@@ -98,7 +101,7 @@ fn metricas_de_caso(raiz: &Task, tarefas: &[Task], entradas: &[TimeEntry]) -> Me
         .sum();
     let iniciado_at = entradas.iter().map(|e| e.started_at).min();
     let entregue_at = ultima_da_cadeia(tarefas)
-        .filter(|f| f.status == "done")
+        .filter(|f| feita(f))
         .and_then(|f| f.completed_at);
     MetricaCaso {
         raiz_id: raiz.id.clone(),
@@ -112,12 +115,13 @@ fn metricas_de_caso(raiz: &Task, tarefas: &[Task], entradas: &[TimeEntry]) -> Me
         tempo_trabalho_ativo_ms,
         tem_timer,
         qtd_tarefas: tarefas.len(),
-        etapas_concluidas: tarefas.iter().filter(|t| t.status == "done").count(),
+        etapas_concluidas: tarefas.iter().filter(|t| feita(t)).count(),
     }
 }
 
 /// `listarCasos`: candidatas (`parentId` nulo, sem ORDER BY), só as com filho.
 async fn listar_casos(pool: &SqlitePool) -> tarefas_dados::Resultado<Vec<MetricaCaso>> {
+    let desistidas = tarefas_dados::tasks::desistidas(pool).await?;
     let mut resultado = Vec::new();
     for raiz in casos::candidatas_a_raiz(pool).await? {
         if casos::contar_filhos(pool, &raiz.id).await? == 0 {
@@ -126,7 +130,7 @@ async fn listar_casos(pool: &SqlitePool) -> tarefas_dados::Resultado<Vec<Metrica
         let tarefas = casos::tarefas_do_caso(pool, &raiz.id).await?;
         let ids: Vec<String> = tarefas.iter().map(|t| t.id.clone()).collect();
         let entradas = timeentries::listar_das_tasks(pool, &ids).await?;
-        resultado.push(metricas_de_caso(&raiz, &tarefas, &entradas));
+        resultado.push(metricas_de_caso(&raiz, &tarefas, &entradas, &desistidas));
     }
     Ok(resultado)
 }

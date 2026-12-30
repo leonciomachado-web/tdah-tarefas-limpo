@@ -5,6 +5,7 @@
 //! A escada (`ehFatal`, `degrauDevido`, textos) é a do `tarefas-nucleo`. Não há
 //! JobRun: o que persiste é o JSON de estado. O banco é só lido.
 
+use std::io::Write;
 use std::time::Duration;
 
 use serde_json::{Map, Value, json};
@@ -17,6 +18,15 @@ use tarefas_nucleo::port;
 
 use crate::comum::hora_local;
 use crate::ntfy;
+
+/// `println!` e `eprintln!` derrubam o processo quando não dá para escrever (disco cheio no arquivo de
+/// log), e o alarme não sairia. Aqui a falha do log é ignorada.
+macro_rules! diz {
+    ($($a:tt)*) => {{ let _ = writeln!(std::io::stdout(), $($a)*); }};
+}
+macro_rules! queixa {
+    ($($a:tt)*) => {{ let _ = writeln!(std::io::stderr(), $($a)*); }};
+}
 
 pub const NOME: &str = "vigia-prazo-fatal";
 const PAUSA_MS: i64 = 2 * 60 * 60_000;
@@ -33,12 +43,13 @@ pub struct Caminhos {
 }
 
 impl Caminhos {
-    pub fn reais() -> Self {
-        Caminhos {
-            estado: "E:/work/_sistema/rotinas/estado/vigia-prazo-fatal.json".into(),
-            ligar: r"E:\work\_sistema\rotinas\twilio-ligar.ps1".into(),
+    /// `None` sem arquivo de estado: o job se recusa a rodar. Sem script, não há ligação.
+    pub fn reais() -> Option<Self> {
+        Some(Caminhos {
+            estado: tarefas_dados::local::vigia_estado()?,
+            ligar: tarefas_dados::local::vigia_ligar().unwrap_or_default(),
             simular: false,
-        }
+        })
     }
 }
 
@@ -70,14 +81,22 @@ struct Estado {
 }
 
 impl Estado {
-    /// Erro de leitura derruba a rodada, como o `JSON.parse` do TS.
+    /// `Err` = JSON quebrado ou de outra forma. Quem trata é `carregar`.
     fn de_json(texto: &str) -> Result<Estado, String> {
         let bruto: Value = serde_json::from_str(texto).map_err(|e| format!("estado ilegível: {e}"))?;
         let mapa = |v: Option<&Value>| v.and_then(Value::as_object).cloned().unwrap_or_default();
-        let Some(o) = bruto.as_object() else { return Ok(Estado::default()) };
+        let errado = || "estado ilegível: formato inesperado".to_string();
+        let o = bruto.as_object().ok_or_else(errado)?;
         // Formato antigo: o arquivo inteiro era o mapa chave -> degraus.
         if !o.contains_key("degraus") {
+            if !o.values().all(Value::is_array) {
+                return Err(errado());
+            }
             return Ok(Estado { degraus: o.clone(), ..Estado::default() });
+        }
+        let mapas = ["degraus", "ultimo", "inicio", "pausadoAte", "pausas"];
+        if mapas.iter().any(|k| o.get(*k).is_some_and(|v| !v.is_object() && !v.is_null())) {
+            return Err(errado());
         }
         let nao_nulo = |k: &str| o.get(k).filter(|v| !v.is_null());
         Ok(Estado {
@@ -104,20 +123,64 @@ impl Estado {
         serde_json::to_string_pretty(&Value::Object(o)).unwrap_or_default()
     }
 
-    fn carregar(caminho: &str) -> Result<Estado, String> {
-        match std::fs::read(caminho) {
-            Ok(bytes) => Estado::de_json(&String::from_utf8_lossy(&bytes)),
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Estado::default()),
-            Err(e) => Err(format!("não leu o estado: {e}")),
+    /// Nunca derruba a rodada. O segundo valor diz se a rodada pode gravar por cima do arquivo.
+    ///
+    /// Arquivo ruim vale o estado padrão (vazio). Efeito: o degrau vencido mais alto sai de novo, mesmo
+    /// já avisado, e as pausas do "Já enviei" somem. É de propósito: repetir um aviso é melhor que calar.
+    /// O arquivo ruim é renomeado, nunca apagado; no ensaio (`simular`) fica onde está.
+    fn carregar(caminho: &str, simular: bool, agora: Ms) -> (Estado, bool) {
+        let bytes = match std::fs::read(caminho) {
+            Ok(bytes) => bytes,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return (Estado::default(), true),
+            Err(e) => {
+                // Pode estar bom (preso por outro programa): não mexe nele.
+                queixa!("AVISO estado não lido ({e}): a rodada segue com o estado padrão e não grava");
+                return (Estado::default(), false);
+            }
+        };
+        let motivo = match Estado::de_json(&String::from_utf8_lossy(&bytes)) {
+            Ok(estado) => return (estado, true),
+            Err(motivo) => motivo,
+        };
+        queixa!("AVISO {motivo}: a rodada segue com o estado padrão (avisos já dados podem repetir)");
+        if simular {
+            return (Estado::default(), false);
+        }
+        let destino = format!("{caminho}.ruim-{}", agora.0);
+        // `rename` sobrescreve: nunca por cima de uma cópia guardada antes.
+        let livre = !std::path::Path::new(&destino).exists();
+        match livre.then(|| std::fs::rename(caminho, &destino)) {
+            Some(Ok(())) => {
+                queixa!("AVISO estado ruim guardado em {destino}");
+                (Estado::default(), true)
+            }
+            falha => {
+                let porque = falha.and_then(Result::err).map_or("o nome já existe".to_string(), |e| e.to_string());
+                queixa!("AVISO estado ruim não foi guardado ({porque}): fica onde está e a rodada não grava");
+                (Estado::default(), false)
+            }
         }
     }
 
+    /// Arquivo temporário na mesma pasta e troca de nome: disco cheio ou queda no meio deixam o
+    /// estado anterior inteiro, nunca um arquivo de 0 byte.
     fn salvar(&self, caminho: &str) -> Result<(), String> {
         let erro = |e: std::io::Error| format!("não gravou o estado: {e}");
         if let Some(pasta) = std::path::Path::new(caminho).parent() {
             std::fs::create_dir_all(pasta).map_err(erro)?;
         }
-        std::fs::write(caminho, self.para_json()).map_err(erro)
+        let temporario = format!("{caminho}.tmp");
+        let gravar = || {
+            let mut arquivo = std::fs::File::create(&temporario)?;
+            arquivo.write_all(self.para_json().as_bytes())?;
+            arquivo.sync_all()?;
+            drop(arquivo);
+            std::fs::rename(&temporario, caminho)
+        };
+        gravar().map_err(|e| {
+            let _ = std::fs::remove_file(&temporario);
+            erro(e)
+        })
     }
 }
 
@@ -337,14 +400,16 @@ async fn tratar_respostas(estado: &mut Estado, abertas: &[String], c: &Caminhos,
     let candidatas = chaves_pausadas(&tempos, &estado.inicio).into_iter().filter(|k| abertas.contains(k)).collect();
     let (pausar, ignoradas) = separar_pausas(candidatas, &estado.pausas);
     for k in ignoradas {
-        eprintln!("IGNORADA: resposta \"Já enviei\" para {k}: limite de {MAX_PAUSAS} pausas já usado; escada segue normal");
+        queixa!("IGNORADA: resposta \"Já enviei\" para {k}: limite de {MAX_PAUSAS} pausas já usado; escada segue normal");
     }
     if !pausar.is_empty() {
         let ate = Ms(agora.0 + PAUSA_MS);
         let (titulo, mensagem) = texto_confirmacao(ate, pausar.len());
         if c.simular {
-            println!("[simular] \"Já enviei\" pausaria o ntfy de {} escada(s) até {}: {mensagem}", pausar.len(), ate.iso());
+            diz!("[simular] \"Já enviei\" pausaria o ntfy de {} escada(s) até {}: {mensagem}", pausar.len(), ate.iso());
         } else {
+            // Pausa que não grava seria relida e renovada a cada rodada, calando o alarme: recusa.
+            estado.salvar(&c.estado).map_err(|e| format!("pausa recusada: {e}"))?;
             // Só registra a pausa se a confirmação chegou; senão a resposta é relida.
             push_ntfy(titulo, &mensagem, true).await?;
             for k in &pausar {
@@ -352,7 +417,7 @@ async fn tratar_respostas(estado: &mut Estado, abertas: &[String], c: &Caminhos,
                 let n = pausas_de(&estado.pausas, k) + 1;
                 estado.pausas.insert(k.clone(), n.into());
             }
-            println!(
+            diz!(
                 "\"Já enviei\": ntfy de {} escada(s) pausado até {}; menos o degrau ultima; tarefas seguem abertas",
                 pausar.len(),
                 ate.iso()
@@ -375,7 +440,7 @@ async fn alertar(g: &Grupo, estado: &Estado, c: &Caminhos, agora: Ms) -> Result<
     let chaves: Vec<&str> = g.itens.iter().map(|(k, _)| k.as_str()).collect();
     let pula = pausa_vale(&g.degrau) && ntfy_pulado(&chaves, &estado.pausado_ate, agora);
     if c.simular {
-        println!(
+        diz!(
             "[simular] push {}\"{titulo}: {mensagem}\"{}",
             if pula { "(ntfy PAUSADO) " } else { "ntfy 5 " },
             if com_ligacao { " + LIGAÇÃO" } else { "" }
@@ -386,15 +451,15 @@ async fn alertar(g: &Grupo, estado: &Estado, c: &Caminhos, agora: Ms) -> Result<
     let rn = if pula { Ok(()) } else { push_ntfy(&titulo, &mensagem, false).await };
     let degrau = &g.degrau;
     rn?;
-    if com_ligacao {
+    if com_ligacao && !c.ligar.is_empty() {
         ligar(&c.ligar, &texto("fala")).await?;
     }
     Ok(Some(format!("enviado: {degrau} ({} tarefa(s)) ntfy={}", g.itens.len(), if pula { "pausado" } else { "fulfilled" })))
 }
 
-/// A rodada inteira. `Ok(false)` = algum degrau falhou (tenta de novo na próxima).
+/// A rodada inteira. `Ok(false)` = algum degrau falhou (tenta de novo na próxima) ou o estado não grava.
 pub async fn rodar(pool: &SqlitePool, c: &Caminhos, agora: Ms) -> Result<bool, String> {
-    let mut estado = Estado::carregar(&c.estado)?;
+    let (mut estado, pode_gravar) = Estado::carregar(&c.estado, c.simular, agora);
     let abertas = vigias::abertas_com_prazo(pool).await.map_err(|e| format!("não leu as tarefas: {e}"))?;
     let mut fatais = Vec::new();
     for t in abertas.iter().filter(|t| eh_fatal(t)) {
@@ -404,7 +469,7 @@ pub async fn rodar(pool: &SqlitePool, c: &Caminhos, agora: Ms) -> Result<bool, S
     // Falha na leitura da resposta nunca derruba o alerta.
     let chaves_abertas: Vec<String> = fatais.iter().map(|(k, _)| k.clone()).collect();
     if let Err(e) = tratar_respostas(&mut estado, &chaves_abertas, c, agora).await {
-        eprintln!("ERRO lendo o tópico de resposta ou confirmando a pausa: {e}");
+        queixa!("ERRO lendo o tópico de resposta ou confirmando a pausa: {e}");
     }
 
     // Um alerta só por degrau, mesmo com vários prazos.
@@ -435,7 +500,7 @@ pub async fn rodar(pool: &SqlitePool, c: &Caminhos, agora: Ms) -> Result<bool, S
     }
 
     let devidos: Vec<&str> = grupos.iter().map(|g| g.degrau.as_str()).collect();
-    println!(
+    diz!(
         "{} fatais abertas: {}; degraus a disparar: {}; topico do alerta: {}",
         agora.iso(),
         fatais.len(),
@@ -443,7 +508,7 @@ pub async fn rodar(pool: &SqlitePool, c: &Caminhos, agora: Ms) -> Result<bool, S
         if ntfy::topico_alerta() == ntfy::TOPICO_ALERTA_PADRAO { "padrao (leitura exige login)" } else { "NTFY_TOPICO_PRAZO" },
     );
 
-    let mut tudo_certo = true;
+    let mut tudo_certo = c.simular || pode_gravar;
     for g in &grupos {
         match alertar(g, &estado, c, agora).await {
             Ok(None) => {}
@@ -459,26 +524,28 @@ pub async fn rodar(pool: &SqlitePool, c: &Caminhos, agora: Ms) -> Result<bool, S
                     estado.ultimo.insert(chave.clone(), agora.iso().into());
                     estado.inicio.entry(chave.clone()).or_insert_with(|| agora.iso().into());
                 }
-                println!("{linha}");
+                diz!("{linha}");
             }
             // Não marca como enviado: tenta de novo na próxima rodada.
             Err(e) => {
                 tudo_certo = false;
-                eprintln!("ERRO no degrau {}: {e}", g.degrau);
+                queixa!("ERRO no degrau {}: {e}", g.degrau);
             }
         }
     }
 
-    if !c.simular {
-        estado.salvar(&c.estado)?;
+    // Falha ao gravar não derruba a rodada: os alertas já saíram; o código de saída é 1.
+    if !c.simular && pode_gravar && let Err(e) = estado.salvar(&c.estado) {
+        queixa!("ERRO {e}; os avisos desta rodada vão repetir na próxima");
+        tudo_certo = false;
     }
 
     // Sinal "estou vivo": no fim, depois dos alertas, e só se a rodada chegou aqui.
     let sinal = montar_sinal(&abertas, agora);
     if c.simular {
-        println!("[simular] sinal vivo: {sinal}");
+        diz!("[simular] sinal vivo: {sinal}");
     } else if let Err(motivo) = enviar_sinal(&sinal).await {
-        eprintln!("AVISO sinal vivo nao enviado: {motivo}");
+        queixa!("AVISO sinal vivo nao enviado: {motivo}");
     }
     Ok(tudo_certo)
 }

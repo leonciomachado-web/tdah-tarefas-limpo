@@ -53,9 +53,14 @@ async fn fechar(con: &mut SqliteConnection, id: &str, quando: Ms, motivo: &str) 
     .map_err(Erro::de_sqlx)
 }
 
+/// A entrada aberta, se houver (no máximo uma no banco inteiro). Só lê.
+pub async fn aberta(pool: &SqlitePool) -> Resultado<Option<TimeEntry>> {
+    sqlx::query_as::<_, TimeEntry>(SO_ABERTA).fetch_optional(pool).await.map_err(Erro::de_sqlx)
+}
+
 /// `startTimeEntry`: abre o timer de `task_id`. `None` se a tarefa não existe.
 /// Ordem: corta as vencidas; reaproveita a aberta da MESMA tarefa; fecha a de
-/// OUTRA tarefa com "corte_automatico"; cria a nova. Depois, se criou, grava o
+/// OUTRA tarefa com "trocou" ("corte_automatico" fica só para o esquecimento); cria a nova. Depois, se criou, grava o
 /// marco "comecou" na raiz do caso quando esta é a 1ª entrada do caso
 /// inteiro. Falha no marco não impede o timer (o TS loga e segue; aqui também).
 pub async fn iniciar(pool: &SqlitePool, task_id: &str) -> Resultado<Option<TimeEntry>> {
@@ -80,7 +85,7 @@ pub async fn iniciar(pool: &SqlitePool, task_id: &str) -> Resultado<Option<TimeE
             tx.commit().await.map_err(Erro::de_sqlx)?;
             return Ok(aberta);
         }
-        fechar(&mut tx, &a.id, agora, "corte_automatico").await?;
+        fechar(&mut tx, &a.id, agora, "trocou").await?;
     }
     let nova = sqlx::query_as::<_, TimeEntry>(
         r#"INSERT INTO "TimeEntry" ("id", "taskId", "startedAt") VALUES (?, ?, ?) RETURNING *"#,

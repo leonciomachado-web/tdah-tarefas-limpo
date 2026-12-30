@@ -18,32 +18,46 @@ use tarefas_dados::SqlitePool;
 use tarefas_dados::modelos::Task;
 use tokio::sync::OnceCell;
 
+pub use abrir_pasta::raiz as raiz_do_app;
 pub use escrita::portao;
 
 mod abrir_claude;
 mod agenda;
+mod agora;
 mod abrir_pasta;
 mod ics_leitura;
 mod caminho_win32;
 mod email_digest;
+mod capturas;
+mod config;
+mod decidir;
+mod dia;
+mod estimativas;
 mod env_next;
 mod datas;
 mod escrita;
 mod eventos;
 mod feed_ics;
+mod ficha;
+mod foco;
 mod goals;
+pub mod icm;
 mod ics;
 mod jobruns;
 mod json_js;
 mod json_v8;
+mod lote_dia;
 mod metas;
 mod metricas;
 mod numero_js;
 mod objetivos;
 mod orquestrador;
 mod orquestrador_ao_vivo;
+mod pastas;
 mod perfil_tdah;
+mod preferencias;
 mod sanitizar;
+mod semana;
 mod sessoes;
 mod stat_win;
 mod suggestions;
@@ -77,6 +91,21 @@ pub async fn concluir_tarefa_json(pool: &SqlitePool, id: &str, origem: &str) -> 
     tarefa_em_texto(tasks_patch::completar(pool, id, origem).await).await
 }
 
+/// `PATCH` do foco para o MCP, sem o prazo fatal: grava com histórico e devolve o foco como ficou.
+pub async fn gravar_foco_json(
+    pool: &SqlitePool,
+    id: &str,
+    campos: &Map<String, Value>,
+    origem: &str,
+) -> Result<String, String> {
+    let parcial = foco::ler(campos)?;
+    if tarefas_dados::tasks::buscar_task(pool, id).await.map_err(|e| e.to_string())?.is_none() {
+        return Err("Tarefa não encontrada.".into());
+    }
+    let (_, depois) = foco::gravar(pool, id, parcial, origem).await?;
+    serde_json::to_string(&depois).map_err(|e| e.to_string())
+}
+
 /// O erro do domínio já vem pronto como `Response` `{ error }`: lê o texto de volta.
 async fn tarefa_em_texto(r: Result<Task, Response>) -> Result<String, String> {
     let resposta = match r {
@@ -89,6 +118,11 @@ async fn tarefa_em_texto(r: Result<Task, Response>) -> Result<String, String> {
         .as_ref()
         .and_then(|c| c["error"].as_str())
         .map_or_else(|| String::from_utf8_lossy(&bytes).into_owned(), str::to_string))
+}
+
+/// O que pode ser lido antes de alguém pedir. Chamar uma vez, depois de o servidor estar no ar.
+pub fn aquecer() {
+    std::thread::spawn(pastas::aquecer);
 }
 
 /// `limparLinha` de `lib/sanitizar.ts`.
@@ -164,6 +198,15 @@ pub async fn responder(rota: &str, params: HashMap<String, String>, req: Request
     match rota {
         "POST /api/abrir-claude" => abrir_claude::post(pool, req).await,
         "POST /api/abrir-pasta" => abrir_pasta::post(pool, req).await,
+        "GET /api/agora" => agora::get(pool).await,
+        "POST /api/agora/comecar" => agora::comecar(pool, req).await,
+        "POST /api/agora/parar" => agora::parar(pool, req).await,
+        "GET /api/decidir" => decidir::get(pool, req.uri().query()).await,
+        "POST /api/decidir" => decidir::manter(pool, req).await,
+        "GET /api/ficha/{id}" => ficha::get(pool, params.get("id").map_or("", String::as_str)).await,
+        "GET /api/semana" => semana::get(pool, req.uri().query()).await,
+        "POST /api/lote-dia" => lote_dia::post(pool, req).await,
+        "GET /api/config" => config::get(),
         "GET /api/email-digest" => email_digest::get(pool).await,
         "PATCH /api/email-digest/{id}" => {
             email_digest::patch(pool, params.get("id").map_or("", String::as_str), req).await
@@ -183,6 +226,11 @@ pub async fn responder(rota: &str, params: HashMap<String, String>, req: Request
         }
         "GET /api/orquestrador" => orquestrador::get(pool, req.uri().query()).await,
         "GET /api/orquestrador/rodadas" => orquestrador::get_rodadas(pool).await,
+        "GET /api/orquestrador/acoes" => orquestrador::get_acoes(pool, req.uri().query()).await,
+        "POST /api/orquestrador/acoes" => orquestrador::post_acao(pool, req).await,
+        "POST /api/orquestrador/acoes/{id}/lida" => {
+            orquestrador::post_acao_lida(pool, params.get("id").map_or("", String::as_str), req).await
+        }
         "POST /api/orquestrador/evento" => orquestrador::post_evento(pool, req).await,
         "POST /api/orquestrador/itens" => orquestrador::post_itens(pool, req).await,
         "POST /api/orquestrador/rodada" => orquestrador::post_rodada(pool, req).await,
@@ -198,14 +246,49 @@ pub async fn responder(rota: &str, params: HashMap<String, String>, req: Request
         "GET /api/tasks" => tasks_get::get(pool, req.uri().query()).await,
         "GET /api/tasks/{id}/eventos" => eventos::get(pool, params.get("id").map_or("", String::as_str)).await,
         "GET /api/worklog" => worklog::get(pool).await,
+        "PATCH /api/foco/{id}" => foco::patch(pool, params.get("id").map_or("", String::as_str), req).await,
+        "GET /api/capturas" => capturas::get(pool).await,
+        "POST /api/capturas" => capturas::post(pool, req).await,
+        "PATCH /api/capturas/{id}" => capturas::patch(pool, params.get("id").map_or("", String::as_str), req).await,
+        "GET /api/dia" => dia::get(pool).await,
+        "POST /api/dia/comecar" => dia::comecar(pool, req).await,
+        "POST /api/dia/fechar" => dia::fechar(pool, req).await,
+        "GET /api/pastas" => pastas::get(pool).await,
+        "GET /api/pastas/tarefa/{id}" => pastas::da_tarefa(pool, params.get("id").map_or("", String::as_str)).await,
+        "GET /api/settings/dia" => preferencias::get(pool).await,
+        "PATCH /api/settings/dia" => preferencias::patch(pool, req).await,
+        "GET /api/estimativas" => estimativas::get(pool).await,
+        "POST /api/email-digest/lote" => email_digest::lote(pool, req).await,
         outra => erro_interno(&format!("rota ligada sem handler: {outra}")),
     }
 }
 #[cfg(test)]
+mod testes_agora;
+#[cfg(test)]
+mod testes_base;
+#[cfg(test)]
+mod testes_capturas;
+#[cfg(test)]
+mod testes_dia;
+#[cfg(test)]
 mod testes_dividas;
+#[cfg(test)]
+mod testes_estimativas;
+#[cfg(test)]
+mod testes_ficha;
+#[cfg(test)]
+mod testes_foco;
 #[cfg(test)]
 mod testes_goals_patch;
 #[cfg(test)]
 mod testes_orquestrador;
 #[cfg(test)]
 mod testes_orquestrador_ao_vivo;
+#[cfg(test)]
+mod testes_orquestrador_acoes;
+#[cfg(test)]
+mod testes_pastas;
+#[cfg(test)]
+mod testes_decidir;
+#[cfg(test)]
+mod testes_semana;

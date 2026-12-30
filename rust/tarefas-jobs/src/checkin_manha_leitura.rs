@@ -14,7 +14,7 @@ use tarefas_dados::texto::js_trim;
 use tarefas_dados::{Resultado, SqlitePool, jobrun, perfil};
 use unicode_normalization::UnicodeNormalization;
 
-use crate::comum::{com_retry, dia_logico};
+use crate::comum::{com_retry, dia_logico, manha_ja_feita};
 use crate::{checkin_manha_envio, ntfy};
 
 pub const NOME: &str = "checkin-manha-leitura";
@@ -43,8 +43,8 @@ fn interpretar(texto: &str) -> Option<&'static str> {
     let limpo: String =
         js_trim(texto).to_lowercase().nfd().filter(|c| !('\u{300}'..='\u{36f}').contains(c)).collect();
     match limpo.as_str() {
-        "normal" => Some("normal"),
-        "disfuncao" => Some("disfuncao"),
+        "normal" | "1" | "n" | "ok" | "sim" => Some("normal"),
+        "disfuncao" | "2" | "d" | "dificil" | "ruim" => Some("disfuncao"),
         _ => None,
     }
 }
@@ -70,6 +70,9 @@ async fn tentar(pool: &SqlitePool, hoje: &str) -> Result<(Status, String), Strin
     let ja = com_retry(|| jobrun::algum_ok(pool, NOME, hoje)).await.map_err(|e| e.to_string())?;
     if ja.is_some() {
         return Ok((Status::Pulado, "já lido hoje".to_string()));
+    }
+    if manha_ja_feita(pool, hoje).await {
+        return Ok((Status::Pulado, "o dia já começou no app".to_string()));
     }
     let envio = com_retry(|| jobrun::primeiro_ok(pool, checkin_manha_envio::NOME, hoje))
         .await
@@ -121,5 +124,12 @@ mod testes {
         assert_eq!(interpretar("\u{feff}Disfunção\u{a0}"), Some("disfuncao"));
         assert_eq!(interpretar("normal\u{85}"), None);
         assert_eq!(interpretar("normal."), None);
+        for s in ["1", "n", "OK", " Sim "] {
+            assert_eq!(interpretar(s), Some("normal"), "{s}");
+        }
+        for s in ["2", "D", "Difícil", "ruim"] {
+            assert_eq!(interpretar(s), Some("disfuncao"), "{s}");
+        }
+        assert_eq!(interpretar("12"), None);
     }
 }

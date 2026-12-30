@@ -6,9 +6,10 @@ Uso: python scripts/transcrever_audio.py <caminho_do_audio>
 Saida: texto transcrito em stdout (unica coisa impressa em caso de sucesso).
 """
 
+import os
 import sys
 
-sys.path.insert(0, r"E:\ferramentas\transcritor-reels")
+sys.path.insert(0, os.environ.get("TAREFAS_TRANSCRITOR_DIR") or r"E:\ferramentas\transcritor-reels")
 from core import transcrever  # noqa: E402
 
 

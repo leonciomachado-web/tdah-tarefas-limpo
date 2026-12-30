@@ -25,7 +25,8 @@ use axum::extract::Request;
 use axum::http::StatusCode;
 use axum::response::Response;
 use serde_json::{Map, Value, json};
-use tarefas_dados::{Erro, SqlitePool, suggestions};
+use tarefas_dados::tempo::Ms;
+use tarefas_dados::{Erro, SqlitePool, capturas, suggestions};
 
 use crate::escrita::{erro400, ler_json_v8};
 use crate::json_v8::erro_json_v8;
@@ -67,6 +68,7 @@ fn sem_linha(e: Erro) -> Response {
 /// `rejectSuggestion`: sem guarda de status.
 async fn rejeitar(pool: &SqlitePool, id: &str) -> Passo<Value> {
     let s = suggestions::decidir(pool, id, "rejected", None).await.map_err(sem_linha)?;
+    capturas::decidida(pool, id, None, Ms::agora()).await.map_err(|e| erro400(&e.to_string()))?;
     Ok(json!(s))
 }
 
@@ -76,6 +78,26 @@ fn parse_v8(value: &str) -> Passo<Value> {
         return Err(erro400(&msg));
     }
     serde_json::from_str(value).map_err(|e| erro400(&e.to_string()))
+}
+
+/// Os campos do `propose_new_task`, todos mostrados antes do aceite. `propose_plan` aceita qualquer
+/// texto: um `sourcePath` escondido escolheria a pasta que o app abre.
+fn so_campos_visiveis(proposta: Value) -> Value {
+    match proposta {
+        Value::Object(mut m) => {
+            m.retain(|k, _| matches!(k.as_str(), "title" | "workspace" | "description" | "plannedFor" | "deadline"));
+            Value::Object(m)
+        }
+        outra => outra,
+    }
+}
+
+/// A pasta da proposta, só quando o motivo mostrado no cartão a escreve por extenso (varredura das pastas) e
+/// ela é uma pasta de trabalho com handoff.
+fn pasta_a_vista(proposta: &Value, motivo: &str) -> Option<String> {
+    let p = proposta["sourcePath"].as_str().filter(|p| motivo.contains(&format!("na pasta {p}.")))?;
+    let lida = tarefas_icm::abrir(&crate::icm::raiz(), p, &crate::tasks_get::hoje_sp()).ok()?;
+    (lida.subiu == 0 && lida.handoff.is_some() && !lida.area.is_empty()).then(|| p.to_string())
 }
 
 async fn aceitar(pool: &SqlitePool, id: &str) -> Passo<Value> {
@@ -123,8 +145,16 @@ async fn aceitar(pool: &SqlitePool, id: &str) -> Passo<Value> {
         }
         "newTask" => {
             let proposta = parse_v8(&s.value)?;
-            let task = tasks_post::criar(pool, &proposta, "ui").await?;
+            // Diferença do TS: só entram os campos que o cartão mostra (a proposta vem de fora).
+            let pasta = pasta_a_vista(&proposta, &s.rationale);
+            let mut proposta = so_campos_visiveis(proposta);
+            if let (Some(p), Some(m)) = (pasta, proposta.as_object_mut()) {
+                m.insert("sourcePath".into(), Value::String(p));
+            }
+            // Diferença do TS ("ui"): a origem fica gravada, e o `abrir_claude` a usa.
+            let task = tasks_post::criar(pool, &proposta, "sugestao").await?;
             suggestions::decidir(pool, id, "accepted", Some(Some(&task.id))).await.map_err(sem_linha)?;
+            capturas::decidida(pool, id, Some(&task.id), Ms::agora()).await.map_err(|e| erro400(&e.to_string()))?;
             Ok(json!(task))
         }
         "newGoal" => {
@@ -154,5 +184,17 @@ async fn aceitar(pool: &SqlitePool, id: &str) -> Passo<Value> {
             suggestions::decidir(pool, id, "accepted", None).await.map_err(sem_linha)?;
             Ok(json!(task))
         }
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn campo_que_o_cartao_nao_mostra_nao_entra() {
+        let p = json!({"title": "t", "workspace": "pessoal", "deadline": "2026-12-30", "sourcePath": "C:\\x", "frequency": "daily"});
+        assert_eq!(so_campos_visiveis(p), json!({"title": "t", "workspace": "pessoal", "deadline": "2026-12-30"}));
+        assert_eq!(so_campos_visiveis(Value::Null), Value::Null);
     }
 }

@@ -547,7 +547,7 @@ export default function AgendaPage() {
             TASKS
           </span>
           <button onClick={() => { setAvisoCriado(null); setNovoAberto(true); }} style={estiloBotao({ ativo: true })}>
-            + Novo
+            + New
           </button>
           {avisoCriado ? <span role="status" style={{ fontSize: 12, color: CORES.verde }}>{avisoCriado}</span> : null}
 
@@ -681,6 +681,11 @@ export default function AgendaPage() {
             {atualizando ? "refreshing…" : "↻ refresh"}
           </button>
 
+          {/* Tela feita em Rust (rust/tarefas-tela), fora do Next: por isso <a>, e não <Link>. */}
+          <a href="/agora" style={estiloLink()}>
+            Now
+          </a>
+
           <Link href="/historico" style={estiloLink()}>
             History
           </Link>
@@ -694,7 +699,7 @@ export default function AgendaPage() {
           </Link>
 
           <Link href="/orquestrador" style={estiloLink()}>
-            Orquestrador
+            Orchestrator
           </Link>
 
           <Link href="/roadmap" style={estiloLink()}>

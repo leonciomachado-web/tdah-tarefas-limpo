@@ -12,9 +12,9 @@ import {
 type Tipo = "tarefa" | "meta" | "objetivo";
 
 const TIPOS: Record<Tipo, { rotulo: string; ajuda: string }> = {
-  tarefa: { rotulo: "Tarefa", ajuda: "Uma coisa que você faz de uma vez. Ex.: enviar a proposta." },
-  meta: { rotulo: "Meta", ajuda: "Um resultado de longo prazo, no Roadmap. Ex.: lançar o curso." },
-  objetivo: { rotulo: "Objetivo", ajuda: "Um trabalho com etapas. Ex.: artigo (pesquisar, escrever, revisar)." },
+  tarefa: { rotulo: "Task", ajuda: "One thing you do in one go. Example: send the proposal." },
+  meta: { rotulo: "Goal", ajuda: "A long-term result, on the Roadmap. Example: launch the course." },
+  objetivo: { rotulo: "Project", ajuda: "Work with steps. Example: article (research, write, review)." },
 };
 
 interface TarefaOpcao { id: string; title: string; status: string; deadline: string | null }
@@ -29,7 +29,7 @@ const post: Post = async (url, corpo) => {
     body: JSON.stringify(corpo),
   });
   const body = await res.json().catch(() => null);
-  if (!res.ok) throw new Error(body?.error ?? "Não foi possível criar.");
+  if (!res.ok) throw new Error(body?.error ?? "Could not create it.");
   // /api/tasks responde { task }; /api/goals responde o próprio Goal.
   return (body.task ?? body).id as string;
 };
@@ -70,7 +70,7 @@ export default function NovoPainel({ onClose, onCriado }: { onClose: () => void;
   const [salvando, setSalvando] = useState(false);
 
   useEffect(() => {
-    const falha = () => setErro("Não carreguei as listas de vínculo. Dá para criar sem vínculo.");
+    const falha = () => setErro("I could not load the link lists. You can still create it without a link.");
     fetch("/api/tasks").then((r) => r.json())
       .then((b: { tasks: TarefaOpcao[] }) => setTarefas(b.tasks.filter((t) => t.status !== "done"))).catch(falha);
     fetch("/api/goals").then((r) => r.json())
@@ -103,9 +103,9 @@ export default function NovoPainel({ onClose, onCriado }: { onClose: () => void;
         const r = await gravarObjetivo(fObjetivo, progresso, post);
         setProgresso(r.progresso);
         if (r.erro) {
-          const feito = r.progresso.raizId ? `Já criado: o objetivo e ${r.progresso.etapaIds.length} etapa(s). ` : "";
-          setErro(`${feito}${r.erro} Clique em Criar para gravar só o que falta.`);
-          if (r.progresso.raizId) onCriado("Objetivo criado em parte.");
+          const feito = r.progresso.raizId ? `Already created: the project and ${r.progresso.etapaIds.length} step(s). ` : "";
+          setErro(`${feito}${r.erro} Click Create to save only what is missing.`);
+          if (r.progresso.raizId) onCriado("Project partly created.");
           return;
         }
       } else if (tipo === "meta") {
@@ -114,7 +114,7 @@ export default function NovoPainel({ onClose, onCriado }: { onClose: () => void;
         await post("/api/tasks", corpoTarefa(fTarefa));
       }
       if (tipo !== "meta") window.localStorage.setItem("novo-area", area);
-      onCriado(`${TIPOS[tipo].rotulo} ${tipo === "objetivo" ? "criado" : "criada"}: ${titulo.trim()}${tipo === "meta" ? " (veja no Roadmap)" : ""}`);
+      onCriado(`${TIPOS[tipo].rotulo} created: ${titulo.trim()}${tipo === "meta" ? " (see the Roadmap)" : ""}`);
       onClose();
     } catch (err) {
       setErro((err as Error).message);
@@ -132,7 +132,7 @@ export default function NovoPainel({ onClose, onCriado }: { onClose: () => void;
       <div onClick={onClose} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.08)", zIndex: 99 }} />
       <aside
         role="dialog"
-        aria-label="Novo"
+        aria-label="New"
         style={{
           position: "fixed", top: 0, right: 0, bottom: 0, width: 380, maxWidth: "90vw", background: CORES.branco,
           borderLeft: `1px solid ${CORES.borda}`, boxShadow: "-4px 0 16px rgba(0,0,0,0.12)", zIndex: 100,
@@ -150,22 +150,22 @@ export default function NovoPainel({ onClose, onCriado }: { onClose: () => void;
           </div>
           <p style={{ margin: 0, fontSize: 12, color: CORES.textoMuted }}>{TIPOS[tipo].ajuda}</p>
 
-          <Campo rotulo={tipo === "tarefa" ? "O que é?" : "Nome"}>
+          <Campo rotulo={tipo === "tarefa" ? "What is it?" : "Name"}>
             <input autoFocus value={titulo} disabled={parcial} onChange={(e) => setTitulo(e.target.value)} style={campo} />
           </Campo>
 
           {tipo !== "meta" ? (
             <>
-              <Campo rotulo="Área">
+              <Campo rotulo="Area">
                 <select value={area} disabled={parcial} onChange={(e) => setArea(e.target.value)} style={campo}>
                   {WORKSPACES_CONFIG.map((w) => <option key={w.id} value={w.id}>{w.id}</option>)}
                 </select>
               </Campo>
-              <Campo rotulo="Prazo">
+              <Campo rotulo="Due date">
                 <input type="date" value={prazo} disabled={parcial} onChange={(e) => setPrazo(e.target.value)} style={campo} />
               </Campo>
               <div style={{ display: "flex", gap: 4 }}>
-                {([["Hoje", atalhos.hoje], ["Amanhã", atalhos.amanha], ["Sexta", atalhos.sexta]] as const).map(([r, d]) => (
+                {([["Today", atalhos.hoje], ["Tomorrow", atalhos.amanha], ["Friday", atalhos.sexta]] as const).map(([r, d]) => (
                   <button key={r} type="button" disabled={parcial} onClick={() => setPrazo(d)} style={estiloBotao({ ativo: prazo === d })}>
                     {r}
                   </button>
@@ -174,17 +174,17 @@ export default function NovoPainel({ onClose, onCriado }: { onClose: () => void;
             </>
           ) : null}
 
-          <Campo rotulo={tipo === "meta" ? "Dentro de outra meta (opcional)" : "Meta (opcional)"}>
+          <Campo rotulo={tipo === "meta" ? "Inside another goal (optional)" : "Goal (optional)"}>
             <select value={metaId} disabled={parcial} onChange={(e) => setMetaId(e.target.value)} style={campo}>
-              <option value="">Nenhuma</option>
+              <option value="">None</option>
               {metas.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}
             </select>
           </Campo>
 
           {tipo === "tarefa" ? (
-            <Campo rotulo="Etapa de (opcional)">
+            <Campo rotulo="Step of (optional)">
               <select value={extra.parentId} onChange={mudarExtra("parentId")} style={campo}>
-                <option value="">Nenhuma</option>
+                <option value="">None</option>
                 {opcoesTarefa}
               </select>
             </Campo>
@@ -193,7 +193,7 @@ export default function NovoPainel({ onClose, onCriado }: { onClose: () => void;
           {tipo === "objetivo" ? (
             <>
               <span style={{ fontSize: 12, color: CORES.textoSecundario }}>
-                Etapas (sem data, a etapa usa o prazo do objetivo)
+                Steps (without a date, the step uses the project's due date)
               </span>
               {etapas.map((etapa, i) => {
                 // O índice gravado conta só linhas com título, como em gravarObjetivo.
@@ -203,59 +203,59 @@ export default function NovoPainel({ onClose, onCriado }: { onClose: () => void;
                   setEtapas((xs) => xs.map((x, j) => (j === i ? { ...x, ...parte } : x)));
                 return (
                   <div key={i} style={{ display: "flex", gap: 4 }}>
-                    <input aria-label={`etapa ${i + 1}`} placeholder={`Etapa ${i + 1}`} value={etapa.title} disabled={gravada}
+                    <input aria-label={`step ${i + 1}`} placeholder={`Step ${i + 1}`} value={etapa.title} disabled={gravada}
                       onChange={(e) => mudar({ title: e.target.value })} style={campo} />
-                    <input type="date" aria-label={`prazo da etapa ${i + 1}`} value={etapa.deadline} disabled={gravada}
+                    <input type="date" aria-label={`due date of step ${i + 1}`} value={etapa.deadline} disabled={gravada}
                       onChange={(e) => mudar({ deadline: e.target.value })} style={{ ...campo, width: 140 }} />
                   </div>
                 );
               })}
               <div>
                 <button type="button" onClick={() => setEtapas((xs) => [...xs, { title: "", deadline: "" }])} style={estiloBotao()}>
-                  + etapa
+                  + step
                 </button>
               </div>
             </>
           ) : null}
 
           {tipo === "meta" ? (
-            <Campo rotulo="Descrição (opcional)">
+            <Campo rotulo="Description (optional)">
               <textarea rows={3} value={descricao} onChange={(e) => setDescricao(e.target.value)} style={campo} />
             </Campo>
           ) : (
             <details>
-              <summary style={{ cursor: "pointer", fontSize: 12 }}>Mais opções</summary>
+              <summary style={{ cursor: "pointer", fontSize: 12 }}>More options</summary>
               <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 8 }}>
-                <Campo rotulo="Descrição">
+                <Campo rotulo="Description">
                   <textarea rows={3} value={descricao} disabled={parcial} onChange={(e) => setDescricao(e.target.value)} style={campo} />
                 </Campo>
                 {tipo === "objetivo" ? (
                   <label style={{ fontSize: 12 }}>
                     <input type="checkbox" checked={emSequencia} disabled={parcial} onChange={(e) => setEmSequencia(e.target.checked)} />{" "}
-                    Uma etapa depois da outra
+                    One step after another
                   </label>
                 ) : (
                   <>
-                    <Campo rotulo="Dia em que pretende fazer">
+                    <Campo rotulo="Day you plan to do it">
                       <input type="date" value={extra.plannedFor} onChange={mudarExtra("plannedFor")} style={campo} />
                     </Campo>
-                    <Campo rotulo="Hora">
+                    <Campo rotulo="Time">
                       <input type="time" value={extra.plannedTime} onChange={mudarExtra("plannedTime")} style={campo} />
                     </Campo>
-                    <Campo rotulo="Duração em minutos">
+                    <Campo rotulo="Duration in minutes">
                       <input inputMode="numeric" value={extra.estimateMin} onChange={mudarExtra("estimateMin")} style={campo} />
                     </Campo>
-                    <Campo rotulo="Prioridade">
+                    <Campo rotulo="Priority">
                       <select value={extra.priority} onChange={mudarExtra("priority")} style={campo}>
-                        <option value="">Nenhuma</option>
-                        <option value="alta">Alta</option>
-                        <option value="media">Média</option>
-                        <option value="baixa">Baixa</option>
+                        <option value="">None</option>
+                        <option value="alta">High</option>
+                        <option value="media">Medium</option>
+                        <option value="baixa">Low</option>
                       </select>
                     </Campo>
-                    <Campo rotulo="Só pode começar depois de">
+                    <Campo rotulo="Can only start after">
                       <select value={extra.dependsOnId} onChange={mudarExtra("dependsOnId")} style={campo}>
-                        <option value="">Nada</option>
+                        <option value="">Nothing</option>
                         {opcoesTarefa}
                       </select>
                     </Campo>
@@ -267,9 +267,9 @@ export default function NovoPainel({ onClose, onCriado }: { onClose: () => void;
 
           {erro ? <p role="alert" style={{ margin: 0, color: CORES.vermelho, fontSize: 13 }}>{erro}</p> : null}
           <div style={{ display: "flex", gap: 6, justifyContent: "flex-end" }}>
-            <button type="button" onClick={onClose} style={estiloBotao()}>Cancelar</button>
+            <button type="button" onClick={onClose} style={estiloBotao()}>Cancel</button>
             <button type="submit" disabled={salvando} style={estiloBotao({ ativo: true })}>
-              {salvando ? "Criando…" : "Criar"}
+              {salvando ? "Creating…" : "Create"}
             </button>
           </div>
         </form>

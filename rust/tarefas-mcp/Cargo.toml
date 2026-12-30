@@ -17,6 +17,8 @@ serde = "1"
 serde_json = { version = "1", features = ["preserve_order"] }
 tarefas-api = { path = "../tarefas-api" }
 tarefas-dados = { path = "../tarefas-dados" }
+tarefas-icm = { path = "../tarefas-icm" }
+tarefas-jobs = { path = "../tarefas-jobs" }
 tarefas-nucleo = { path = "../tarefas-nucleo" }
 tarefas-transcripts = { path = "../tarefas-transcripts" }
 tokio = { version = "1", features = ["io-std", "io-util", "macros", "rt"] }

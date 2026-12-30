@@ -163,6 +163,36 @@ pub fn nome_de_topico(t: &str) -> bool {
 /// `gzip`/`deflate` do reqwest), e `text()` tira o BOM e troca UTF-8 inválido por
 /// U+FFFD.
 pub async fn ler(desde_segundos: i64) -> Result<Vec<Value>, String> {
+    Ok(eventos(desde_segundos).await?.into_iter().map(|l| l.get("message").cloned().unwrap_or(Value::Null)).collect())
+}
+
+/// Uma mensagem do tópico, para a caixa do celular.
+#[derive(Debug, Default, PartialEq)]
+pub struct Mensagem {
+    pub id: String,
+    /// Segundos desde 1970.
+    pub hora: i64,
+    pub titulo: String,
+    pub texto: String,
+}
+
+/// Como [`ler`], com id, hora e título.
+pub async fn ler_completas(desde_segundos: i64) -> Result<Vec<Mensagem>, String> {
+    let campo = |l: &Value, k: &str| l.get(k).and_then(Value::as_str).unwrap_or_default().to_string();
+    Ok(eventos(desde_segundos)
+        .await?
+        .iter()
+        .map(|l| Mensagem {
+            id: campo(l, "id"),
+            hora: l.get("time").and_then(Value::as_i64).unwrap_or_default(),
+            titulo: campo(l, "title"),
+            texto: campo(l, "message"),
+        })
+        .collect())
+}
+
+/// Os eventos "message" do tópico, inteiros.
+async fn eventos(desde_segundos: i64) -> Result<Vec<Value>, String> {
     let url = std::env::var("NTFY_URL").ok().filter(|u| !u.is_empty());
     let Some(url) = url else {
         return Err("NTFY_URL not configured; nothing can be read".to_string());
@@ -192,7 +222,7 @@ fn interpretar_corpo(bytes: &[u8]) -> Result<Vec<Value>, String> {
             return Err("linha do ntfy que é null".to_string());
         }
         if l.get("event").and_then(Value::as_str) == Some("message") {
-            mensagens.push(l.get("message").cloned().unwrap_or(Value::Null));
+            mensagens.push(l);
         }
     }
     Ok(mensagens)

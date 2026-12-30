@@ -11,7 +11,14 @@ const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = resolve(process.argv[2] ?? join(aqui, "..", ".."));
 const p = spawn(process.execPath, [join(raiz, "node_modules", "tsx", "dist", "cli.mjs"), "mcp-server/index.ts"], {
   cwd: raiz,
-  env: { ...process.env, DATABASE_URL: `file:${join(tmpdir(), "contrato-mcp-sem-uso.db")}` },
+  // Os marcadores ficam no arquivo; o `tarefas-mcp` os preenche na partida.
+  env: {
+    ...process.env,
+    DATABASE_URL: `file:${join(tmpdir(), "contrato-mcp-sem-uso.db")}`,
+    TAREFAS_NOME_USUARIO: "{{NOME}}",
+    TAREFAS_CONTRATO_AREAS: "{{AREAS}}",
+    TAREFAS_CONTRATO_PASTAS: "{{PASTAS}}",
+  },
   stdio: ["pipe", "pipe", "inherit"],
 });
 const prazo = setTimeout(() => { p.kill(); console.error("sem resposta em 30 s"); process.exit(1); }, 30_000);

@@ -73,7 +73,7 @@ async fn banco(dir: &std::path::Path) -> sqlx::SqlitePool {
     let p = tarefas_dados::conectar(caminho.to_str().unwrap()).await.unwrap();
     sqlx::raw_sql(&sql).execute(&p).await.unwrap();
     for (id, titulo, ws, status, pasta) in [
-        ("boa", "Rever <b>relatório</b> & \"cia\"", "produtos", "todo", Some("E:\\work\\segredo-da-pasta")),
+        ("boa", "Rever <b>exemplo</b> & \"cia\"","produtos", "todo", Some("E:\\work\\segredo-da-pasta")),
         ("feita", "Feita", "produtos", "done", Some("E:\\work")),
         ("sempasta", "Sem pasta", "produtos", "todo", None),
         ("vetada", "Vetada", "financas", "todo", Some("E:\\work")),
@@ -186,7 +186,7 @@ async fn caminho_feliz() {
     let a = subir(true).await;
     let (cookie, csrf) = a.entrar().await;
     let p = a.get("/abrir?id=boa", &cookie).await;
-    assert!(p.texto.contains("Rever &lt;b&gt;relatório&lt;/b&gt; &amp; &quot;cia&quot;"));
+    assert!(p.texto.contains("Rever &lt;b&gt;exemplo&lt;/b&gt; &amp; &quot;cia&quot;"));
     assert!(p.texto.contains("linha 1\n&lt;script&gt;x&lt;/script&gt; FIM"), "a descrição inteira, escapada");
     assert!(p.texto.contains("E:\\work\\segredo-da-pasta") && !p.texto.contains("<script"));
     assert!(p.cab("content-security-policy").contains("default-src 'none'"));

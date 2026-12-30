@@ -9,13 +9,13 @@
 use tarefas_dados::tempo::Ms;
 use tarefas_dados::{Resultado, SqlitePool, jobrun, settings};
 
-use crate::comum::{com_retry, dia_logico, hora_local};
+use crate::comum::{com_retry, dia_logico, hora_local, manha_ja_feita};
 use crate::ntfy;
 
 pub const NOME: &str = "checkin-manha-envio";
 
 const TITULO: &str = "Tarefas: como está hoje?";
-const MENSAGEM: &str = "Modo normal ou disfunção hoje? Responda só com uma palavra: normal ou disfuncao. No app: abra o tópico e toque no botão de enviar. Prazo 09:50.";
+const MENSAGEM: &str = "Responda 1 (dia normal) ou 2 (dia difícil). Ou comece o dia no app.";
 
 #[derive(Debug, PartialEq)]
 pub enum Status {
@@ -40,6 +40,9 @@ async fn tentar(pool: &SqlitePool, agora: Ms, hoje: &str) -> Result<(Status, Str
     let ja = com_retry(|| jobrun::algum_ok(pool, NOME, hoje)).await.map_err(|e| e.to_string())?;
     if ja.is_some() {
         return Ok((Status::Pulado, "já enviado hoje".to_string()));
+    }
+    if manha_ja_feita(pool, hoje).await {
+        return Ok((Status::Pulado, "o dia já começou no app".to_string()));
     }
     let ajustes = com_retry(|| settings::get_settings(pool)).await.map_err(|e| e.to_string())?;
     // Comparação de texto, como no TS.

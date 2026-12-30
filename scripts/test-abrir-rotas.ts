@@ -364,7 +364,7 @@ ok(
   "montarConteudoPs1: linha de chamada nativa (& claude.exe ...) nunca tem aspa dupla desprotegida (toda aspa dupla vem precedida de \\\\)"
 );
 ok(
-  linhaChamadaNativa !== undefined && linhaChamadaNativa.includes('tarefa \\"Avaliar achado \\"Investigar\\" do radar\\"'),
+  linhaChamadaNativa !== undefined && linhaChamadaNativa.includes('task: \\"Avaliar achado \\"Investigar\\" do radar\\"'),
   "montarConteudoPs1: aspa dupla do titulo/prompt chega escapada (\\\") na linha que vira argumento do claude.exe"
 );
 
@@ -373,24 +373,24 @@ ok(
 
 ok(
   focoTarefa("Implementar X", "Descricao da tarefa") ===
-    'Voce esta retomando especificamente a tarefa "Implementar X". Descricao: Descricao da tarefa.',
+    'You are resuming this specific task: "Implementar X". Description: Descricao da tarefa.',
   "focoTarefa: com descricao, inclui titulo e descricao na frase"
 );
 ok(
-  focoTarefa("Implementar X", null) === 'Voce esta retomando especificamente a tarefa "Implementar X".',
+  focoTarefa("Implementar X", null) === 'You are resuming this specific task: "Implementar X".',
   "focoTarefa: sem descricao (null), so o titulo"
 );
 ok(
-  focoTarefa("Implementar X", "") === 'Voce esta retomando especificamente a tarefa "Implementar X".',
+  focoTarefa("Implementar X", "") === 'You are resuming this specific task: "Implementar X".',
   "focoTarefa: descricao string vazia trata igual a null (nunca 'Descricao: .')"
 );
 ok(
-  focoTarefa("Implementar X", "   ") === 'Voce esta retomando especificamente a tarefa "Implementar X".',
+  focoTarefa("Implementar X", "   ") === 'You are resuming this specific task: "Implementar X".',
   "focoTarefa: descricao só com espaço trata igual a vazio"
 );
 ok(
   focoTarefa("  Implementar X  ", "  Descricao  ") ===
-    'Voce esta retomando especificamente a tarefa "Implementar X". Descricao: Descricao.',
+    'You are resuming this specific task: "Implementar X". Description: Descricao.',
   "focoTarefa: apara espaco em volta de titulo e descricao"
 );
 

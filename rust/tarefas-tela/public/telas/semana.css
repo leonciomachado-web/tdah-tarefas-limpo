@@ -1,0 +1,40 @@
+.semana{display:flex;flex-direction:column;gap:14px}
+.semana .tela{margin-bottom:0}
+.controles{align-items:center}
+.controles button{min-height:46px;padding:0 18px;border:1px solid currentColor;border-radius:12px;background:var(--branco)}
+.recado{font-size:15px;color:var(--suave)}
+.dia{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start;border:3px solid transparent}
+.dia.hoje{background:var(--cartao);color:var(--no-cartao)}
+.dia.alvo{border:3px dashed var(--foco);background:var(--destaque);color:var(--texto)}
+.dia .lado{flex:0 0 190px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.dia .lado h2{margin:0}
+.dia .barra{width:100%;margin:0}
+.dia.hoje .barra div{background:currentColor}
+.dia.hoje .barra.cheia div{background:var(--alerta)}
+.dia .excesso{color:var(--alerta);font-weight:700}
+.dia .conteudo{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.grade{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:0;list-style:none}
+.grade li{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:10px 12px;border:1px solid var(--linha);border-radius:12px;overflow-wrap:anywhere}
+.dia.hoje .grade li{border-color:var(--divisa)}
+.grade li.arrastavel{cursor:grab}
+.grade li.escondida{display:none}
+.semana .painel .titulo{display:block;min-height:44px;padding:0;border:0;border-radius:4px;background:none;font-weight:760;line-height:1.25;text-align:left;overflow-wrap:anywhere}
+.semana .painel .titulo:hover{background:none;text-decoration:underline}
+.grade .pe{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:auto;padding-top:6px}
+.semana .painel .pe button{padding:0 12px;font-size:15px}
+.mudar{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.mudar .opcoes{display:flex;flex-wrap:wrap;gap:6px}
+.semana .painel .mudar .opcoes button{padding:0 12px;font-size:15px;background:var(--branco);color:var(--texto)}
+.semana .painel .mudar .opcoes button:hover{background:var(--destaque)}
+.proposta{display:flex;flex-direction:column;gap:10px;width:100%;padding:14px 16px;border:2px solid currentColor;border-radius:12px;overflow-wrap:anywhere}
+.proposta ul{padding-left:20px}
+.vence{display:flex;flex-wrap:wrap;align-items:center;gap:8px;overflow-wrap:anywhere}
+.semana-resto>summary{margin:0}
+.semana-resto[open]>summary{margin-bottom:12px}
+.semana-resto ul{margin-top:10px;padding:0;list-style:none}
+.semana-resto li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 0;border-bottom:1px solid var(--linha);overflow-wrap:anywhere}
+.semana-resto li .titulo{flex:1 0 100%}
+.semana-link{display:inline-flex;align-items:center;min-height:44px;font-weight:760}
+.semana-fatal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1 0 100%}
+/* Com o menu "Mudar dia" aberto, só aquele cartão cresce. */
+.semana .grade:has([aria-expanded="true"]) { align-items: start; }

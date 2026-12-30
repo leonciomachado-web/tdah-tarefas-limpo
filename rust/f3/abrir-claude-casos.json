@@ -4564,532 +4564,532 @@
   {
    "t": "",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"\"."
+   "r": "You are resuming this specific task: \"\"."
   },
   {
    "t": " t ",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"t\"."
+   "r": "You are resuming this specific task: \"t\"."
   },
   {
    "t": "t",
    "d": "",
-   "r": "Voce esta retomando especificamente a tarefa \"t\"."
+   "r": "You are resuming this specific task: \"t\"."
   },
   {
    "t": "t",
    "d": "  ",
-   "r": "Voce esta retomando especificamente a tarefa \"t\"."
+   "r": "You are resuming this specific task: \"t\"."
   },
   {
    "t": "t",
    "d": " d ",
-   "r": "Voce esta retomando especificamente a tarefa \"t\". Descricao: d."
+   "r": "You are resuming this specific task: \"t\". Description: d."
   },
   {
    "t": "﻿t　",
    "d": " d",
-   "r": "Voce esta retomando especificamente a tarefa \"t\". Descricao: d."
+   "r": "You are resuming this specific task: \"t\". Description: d."
   },
   {
    "t": "&>\t",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"&>\"."
+   "r": "You are resuming this specific task: \"&>\"."
   },
   {
    "t": "^\r<<\"",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"^\r<<\"\"."
+   "r": "You are resuming this specific task: \"^\r<<\"\"."
   },
   {
    "t": "^ \u000ba",
    "d": "﻿  &a",
-   "r": "Voce esta retomando especificamente a tarefa \"^ \u000ba\". Descricao: &a."
+   "r": "You are resuming this specific task: \"^ \u000ba\". Description: &a."
   },
   {
    "t": "é&",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"é&\"."
+   "r": "You are resuming this specific task: \"é&\"."
   },
   {
    "t": "\rx",
    "d": "<",
-   "r": "Voce esta retomando especificamente a tarefa \"x\". Descricao: <."
+   "r": "You are resuming this specific task: \"x\". Description: <."
   },
   {
    "t": "^x",
    "d": "y  😀",
-   "r": "Voce esta retomando especificamente a tarefa \"^x\". Descricao: y  😀."
+   "r": "You are resuming this specific task: \"^x\". Description: y  😀."
   },
   {
    "t": "\ray| x\n",
    "d": "\n \n<x",
-   "r": "Voce esta retomando especificamente a tarefa \"ay| x\". Descricao: <x."
+   "r": "You are resuming this specific task: \"ay| x\". Description: <x."
   },
   {
    "t": "><﻿",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"><\"."
+   "r": "You are resuming this specific task: \"><\"."
   },
   {
    "t": "\u000b b😀\n\r",
    "d": "aé|%",
-   "r": "Voce esta retomando especificamente a tarefa \"b😀\". Descricao: aé|%."
+   "r": "You are resuming this specific task: \"b😀\". Description: aé|%."
   },
   {
    "t": "%😀﻿ \" é",
    "d": "b^ b ",
-   "r": "Voce esta retomando especificamente a tarefa \"%😀﻿ \" é\". Descricao: b^ b."
+   "r": "You are resuming this specific task: \"%😀﻿ \" é\". Description: b^ b."
   },
   {
    "t": " \r>%^\u000b",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \">%^\"."
+   "r": "You are resuming this specific task: \">%^\"."
   },
   {
    "t": "",
    "d": "  ^^",
-   "r": "Voce esta retomando especificamente a tarefa \"\". Descricao: ^^."
+   "r": "You are resuming this specific task: \"\". Description: ^^."
   },
   {
    "t": "😀^ ",
    "d": " \n\t",
-   "r": "Voce esta retomando especificamente a tarefa \"😀^\"."
+   "r": "You are resuming this specific task: \"😀^\"."
   },
   {
    "t": "﻿",
    "d": ">  ",
-   "r": "Voce esta retomando especificamente a tarefa \"\". Descricao: >."
+   "r": "You are resuming this specific task: \"\". Description: >."
   },
   {
    "t": "é <😀^",
    "d": "%%b\"xxy ",
-   "r": "Voce esta retomando especificamente a tarefa \"é <😀^\". Descricao: %%b\"xxy."
+   "r": "You are resuming this specific task: \"é <😀^\". Description: %%b\"xxy."
   },
   {
    "t": "é|>\u000b\ny ",
    "d": "﻿|\u000b",
-   "r": "Voce esta retomando especificamente a tarefa \"é|>\u000b\ny \". Descricao: |."
+   "r": "You are resuming this specific task: \"é|>\u000b\ny \". Description: |."
   },
   {
    "t": "\r",
    "d": " %|^",
-   "r": "Voce esta retomando especificamente a tarefa \"\". Descricao: %|^."
+   "r": "You are resuming this specific task: \"\". Description: %|^."
   },
   {
    "t": "﻿\t||^&",
    "d": "😀<﻿é\n%﻿ ",
-   "r": "Voce esta retomando especificamente a tarefa \"||^&\". Descricao: 😀<﻿é\n%."
+   "r": "You are resuming this specific task: \"||^&\". Description: 😀<﻿é\n%."
   },
   {
    "t": "< % \"",
    "d": "  ﻿ &\"|%",
-   "r": "Voce esta retomando especificamente a tarefa \"< % \"\". Descricao: &\"|%."
+   "r": "You are resuming this specific task: \"< % \"\". Description: &\"|%."
   },
   {
    "t": " y ",
    "d": "\"&",
-   "r": "Voce esta retomando especificamente a tarefa \"y\". Descricao: \"&."
+   "r": "You are resuming this specific task: \"y\". Description: \"&."
   },
   {
    "t": "|x \r\r\u000b",
    "d": "\"%",
-   "r": "Voce esta retomando especificamente a tarefa \"|x\". Descricao: \"%."
+   "r": "You are resuming this specific task: \"|x\". Description: \"%."
   },
   {
    "t": "﻿&﻿>",
    "d": "﻿%y<😀y",
-   "r": "Voce esta retomando especificamente a tarefa \"&﻿>\". Descricao: %y<😀y."
+   "r": "You are resuming this specific task: \"&﻿>\". Description: %y<😀y."
   },
   {
    "t": "",
    "d": "\u000b|😀%\"",
-   "r": "Voce esta retomando especificamente a tarefa \"\". Descricao: |😀%\"."
+   "r": "You are resuming this specific task: \"\". Description: |😀%\"."
   },
   {
    "t": " ",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"\"."
+   "r": "You are resuming this specific task: \"\"."
   },
   {
    "t": "y>>",
    "d": "é |\t",
-   "r": "Voce esta retomando especificamente a tarefa \"y>>\". Descricao: é |."
+   "r": "You are resuming this specific task: \"y>>\". Description: é |."
   },
   {
    "t": "y&<a\r^%\t",
    "d": " \u000b",
-   "r": "Voce esta retomando especificamente a tarefa \"y&<a\r^%\"."
+   "r": "You are resuming this specific task: \"y&<a\r^%\"."
   },
   {
    "t": "^>",
    "d": "",
-   "r": "Voce esta retomando especificamente a tarefa \"^>\"."
+   "r": "You are resuming this specific task: \"^>\"."
   },
   {
    "t": " \"x>\r",
    "d": " ﻿|é &",
-   "r": "Voce esta retomando especificamente a tarefa \"\"x>\". Descricao: |é &."
+   "r": "You are resuming this specific task: \"\"x>\". Description: |é &."
   },
   {
    "t": "xx|^^\r",
    "d": "",
-   "r": "Voce esta retomando especificamente a tarefa \"xx|^^\"."
+   "r": "You are resuming this specific task: \"xx|^^\"."
   },
   {
    "t": " < \" |",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"< \" |\"."
+   "r": "You are resuming this specific task: \"< \" |\"."
   },
   {
    "t": " x",
    "d": "  ",
-   "r": "Voce esta retomando especificamente a tarefa \"x\"."
+   "r": "You are resuming this specific task: \"x\"."
   },
   {
    "t": "﻿ ",
    "d": "|😀%>\n",
-   "r": "Voce esta retomando especificamente a tarefa \"\". Descricao: |😀%>."
+   "r": "You are resuming this specific task: \"\". Description: |😀%>."
   },
   {
    "t": "😀<",
    "d": "a<^",
-   "r": "Voce esta retomando especificamente a tarefa \"😀<\". Descricao: a<^."
+   "r": "You are resuming this specific task: \"😀<\". Description: a<^."
   },
   {
    "t": "😀﻿ ",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"😀\"."
+   "r": "You are resuming this specific task: \"😀\"."
   },
   {
    "t": "\"é% >",
    "d": "\u000b|\u000b> a\" ",
-   "r": "Voce esta retomando especificamente a tarefa \"\"é% >\". Descricao: |\u000b> a\"."
+   "r": "You are resuming this specific task: \"\"é% >\". Description: |\u000b> a\"."
   },
   {
    "t": ">\u000b &> \t",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \">\u000b &>\"."
+   "r": "You are resuming this specific task: \">\u000b &>\"."
   },
   {
    "t": "a <ybb\t",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"a <ybb\"."
+   "r": "You are resuming this specific task: \"a <ybb\"."
   },
   {
    "t": "xé|y\n\"",
    "d": "    &  %",
-   "r": "Voce esta retomando especificamente a tarefa \"xé|y\n\"\". Descricao: &  %."
+   "r": "You are resuming this specific task: \"xé|y\n\"\". Description: &  %."
   },
   {
    "t": "éy\r",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"éy\"."
+   "r": "You are resuming this specific task: \"éy\"."
   },
   {
    "t": "",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"\"."
+   "r": "You are resuming this specific task: \"\"."
   },
   {
    "t": "^éx😀 ﻿",
    "d": "   ﻿x\"<",
-   "r": "Voce esta retomando especificamente a tarefa \"^éx😀\". Descricao: x\"<."
+   "r": "You are resuming this specific task: \"^éx😀\". Description: x\"<."
   },
   {
    "t": "b\n a",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"b\n a\"."
+   "r": "You are resuming this specific task: \"b\n a\"."
   },
   {
    "t": "  | x",
    "d": "﻿",
-   "r": "Voce esta retomando especificamente a tarefa \"| x\"."
+   "r": "You are resuming this specific task: \"| x\"."
   },
   {
    "t": "  |\"\t😀😀%",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"|\"\t😀😀%\"."
+   "r": "You are resuming this specific task: \"|\"\t😀😀%\"."
   },
   {
    "t": "y<xb\r",
    "d": ">﻿b﻿<",
-   "r": "Voce esta retomando especificamente a tarefa \"y<xb\". Descricao: >﻿b﻿<."
+   "r": "You are resuming this specific task: \"y<xb\". Description: >﻿b﻿<."
   },
   {
    "t": "😀\n&%a",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"😀\n&%a\"."
+   "r": "You are resuming this specific task: \"😀\n&%a\"."
   },
   {
    "t": "< \t\"<",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"< \t\"<\"."
+   "r": "You are resuming this specific task: \"< \t\"<\"."
   },
   {
    "t": "y",
    "d": " ",
-   "r": "Voce esta retomando especificamente a tarefa \"y\"."
+   "r": "You are resuming this specific task: \"y\"."
   },
   {
    "t": "\u000b^%😀x<",
    "d": "﻿",
-   "r": "Voce esta retomando especificamente a tarefa \"^%😀x<\"."
+   "r": "You are resuming this specific task: \"^%😀x<\"."
   },
   {
    "t": "a<é|\n",
    "d": "&",
-   "r": "Voce esta retomando especificamente a tarefa \"a<é|\". Descricao: &."
+   "r": "You are resuming this specific task: \"a<é|\". Description: &."
   },
   {
    "t": "%  %b😀\r",
    "d": "| \r\n\"",
-   "r": "Voce esta retomando especificamente a tarefa \"%  %b😀\". Descricao: | \r\n\"."
+   "r": "You are resuming this specific task: \"%  %b😀\". Description: | \r\n\"."
   },
   {
    "t": "%\t> xa\n",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"%\t> xa\"."
+   "r": "You are resuming this specific task: \"%\t> xa\"."
   },
   {
    "t": "\u000b%",
    "d": " x> ^",
-   "r": "Voce esta retomando especificamente a tarefa \"%\". Descricao: x> ^."
+   "r": "You are resuming this specific task: \"%\". Description: x> ^."
   },
   {
    "t": "éé>",
    "d": " é",
-   "r": "Voce esta retomando especificamente a tarefa \"éé>\". Descricao: é."
+   "r": "You are resuming this specific task: \"éé>\". Description: é."
   },
   {
    "t": "x|😀﻿ a",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"x|😀﻿ a\"."
+   "r": "You are resuming this specific task: \"x|😀﻿ a\"."
   },
   {
    "t": "\r\n| ",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"\n| \"."
+   "r": "You are resuming this specific task: \"\n| \"."
   },
   {
    "t": "^x ",
    "d": "<\r \r ",
-   "r": "Voce esta retomando especificamente a tarefa \"^x\". Descricao: <."
+   "r": "You are resuming this specific task: \"^x\". Description: <."
   },
   {
    "t": "😀a\ra",
    "d": "a<é^\"x",
-   "r": "Voce esta retomando especificamente a tarefa \"😀a\ra\". Descricao: a<é^\"x."
+   "r": "You are resuming this specific task: \"😀a\ra\". Description: a<é^\"x."
   },
   {
    "t": "\r\"\"^é",
    "d": "&a",
-   "r": "Voce esta retomando especificamente a tarefa \"\"\"^é\". Descricao: &a."
+   "r": "You are resuming this specific task: \"\"\"^é\". Description: &a."
   },
   {
    "t": "😀﻿%",
    "d": "😀 %😀\r\u000b ",
-   "r": "Voce esta retomando especificamente a tarefa \"😀﻿%\". Descricao: 😀 %😀."
+   "r": "You are resuming this specific task: \"😀﻿%\". Description: 😀 %😀."
   },
   {
    "t": "\u000b",
    "d": "<^% \u000b%",
-   "r": "Voce esta retomando especificamente a tarefa \"\". Descricao: <^% \u000b%."
+   "r": "You are resuming this specific task: \"\". Description: <^% \u000b%."
   },
   {
    "t": "\na ab <",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"a ab <\"."
+   "r": "You are resuming this specific task: \"a ab <\"."
   },
   {
    "t": "",
    "d": "é<é\r\"x",
-   "r": "Voce esta retomando especificamente a tarefa \"\". Descricao: é<é\r\"x."
+   "r": "You are resuming this specific task: \"\". Description: é<é\r\"x."
   },
   {
    "t": "﻿%\r>a% b",
    "d": "😀y",
-   "r": "Voce esta retomando especificamente a tarefa \"%\r>a% b\". Descricao: 😀y."
+   "r": "You are resuming this specific task: \"%\r>a% b\". Description: 😀y."
   },
   {
    "t": "\t%",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"%\"."
+   "r": "You are resuming this specific task: \"%\"."
   },
   {
    "t": "﻿",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"\"."
+   "r": "You are resuming this specific task: \"\"."
   },
   {
    "t": " x",
    "d": "é",
-   "r": "Voce esta retomando especificamente a tarefa \"x\". Descricao: é."
+   "r": "You are resuming this specific task: \"x\". Description: é."
   },
   {
    "t": "<",
    "d": " b<",
-   "r": "Voce esta retomando especificamente a tarefa \"<\". Descricao: b<."
+   "r": "You are resuming this specific task: \"<\". Description: b<."
   },
   {
    "t": "^|&     ",
    "d": "b a% y😀",
-   "r": "Voce esta retomando especificamente a tarefa \"^|&\". Descricao: b a% y😀."
+   "r": "You are resuming this specific task: \"^|&\". Description: b a% y😀."
   },
   {
    "t": "\r|>y   ",
    "d": "\n^a  <^\"",
-   "r": "Voce esta retomando especificamente a tarefa \"|>y\". Descricao: ^a  <^\"."
+   "r": "You are resuming this specific task: \"|>y\". Description: ^a  <^\"."
   },
   {
    "t": "\u000b& \t",
    "d": " ﻿﻿",
-   "r": "Voce esta retomando especificamente a tarefa \"&\"."
+   "r": "You are resuming this specific task: \"&\"."
   },
   {
    "t": "\u000b ",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"\"."
+   "r": "You are resuming this specific task: \"\"."
   },
   {
    "t": " |x  <&",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"|x  <&\"."
+   "r": "You are resuming this specific task: \"|x  <&\"."
   },
   {
    "t": "b\t^\"",
    "d": "",
-   "r": "Voce esta retomando especificamente a tarefa \"b\t^\"\"."
+   "r": "You are resuming this specific task: \"b\t^\"\"."
   },
   {
    "t": "\u000b😀|\t \n",
    "d": "",
-   "r": "Voce esta retomando especificamente a tarefa \"😀|\"."
+   "r": "You are resuming this specific task: \"😀|\"."
   },
   {
    "t": " b \t \u000b",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"b \t \"."
+   "r": "You are resuming this specific task: \"b \t \"."
   },
   {
    "t": ">y& <😀",
    "d": "\u000b>\t|\t",
-   "r": "Voce esta retomando especificamente a tarefa \">y& <😀\". Descricao: >\t|."
+   "r": "You are resuming this specific task: \">y& <😀\". Description: >\t|."
   },
   {
    "t": "\n\r>😀x ",
    "d": " \t\u000b>^&<%",
-   "r": "Voce esta retomando especificamente a tarefa \">😀x\". Descricao: >^&<%."
+   "r": "You are resuming this specific task: \">😀x\". Description: >^&<%."
   },
   {
    "t": ">\u000b",
    "d": "b&&\u000b| ",
-   "r": "Voce esta retomando especificamente a tarefa \">\". Descricao: b&&\u000b|."
+   "r": "You are resuming this specific task: \">\". Description: b&&\u000b|."
   },
   {
    "t": "﻿﻿\r ",
    "d": "",
-   "r": "Voce esta retomando especificamente a tarefa \"\"."
+   "r": "You are resuming this specific task: \"\"."
   },
   {
    "t": "",
    "d": "ax x  ",
-   "r": "Voce esta retomando especificamente a tarefa \"\". Descricao: ax x."
+   "r": "You are resuming this specific task: \"\". Description: ax x."
   },
   {
    "t": " \"<é >\" ",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"\"<é >\"\"."
+   "r": "You are resuming this specific task: \"\"<é >\"\"."
   },
   {
    "t": "",
    "d": "",
-   "r": "Voce esta retomando especificamente a tarefa \"\"."
+   "r": "You are resuming this specific task: \"\"."
   },
   {
    "t": " y%&",
    "d": "<﻿\" ",
-   "r": "Voce esta retomando especificamente a tarefa \"y%&\". Descricao: <﻿\"."
+   "r": "You are resuming this specific task: \"y%&\". Description: <﻿\"."
   },
   {
    "t": "\n",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"\"."
+   "r": "You are resuming this specific task: \"\"."
   },
   {
    "t": " \t﻿a﻿\u000b",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"a\"."
+   "r": "You are resuming this specific task: \"a\"."
   },
   {
    "t": "﻿éa",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"éa\"."
+   "r": "You are resuming this specific task: \"éa\"."
   },
   {
    "t": "",
    "d": "\ré \r\t",
-   "r": "Voce esta retomando especificamente a tarefa \"\". Descricao: é."
+   "r": "You are resuming this specific task: \"\". Description: é."
   },
   {
    "t": "\u000b>\n",
    "d": "\n😀 \n\r",
-   "r": "Voce esta retomando especificamente a tarefa \">\". Descricao: 😀."
+   "r": "You are resuming this specific task: \">\". Description: 😀."
   },
   {
    "t": "<\r\n<é <",
    "d": "\u000bb﻿﻿<a",
-   "r": "Voce esta retomando especificamente a tarefa \"<\r\n<é <\". Descricao: b﻿﻿<a."
+   "r": "You are resuming this specific task: \"<\r\n<é <\". Description: b﻿﻿<a."
   },
   {
    "t": "  | |^&",
    "d": "b",
-   "r": "Voce esta retomando especificamente a tarefa \"  | |^&\". Descricao: b."
+   "r": "You are resuming this specific task: \"  | |^&\". Description: b."
   },
   {
    "t": "%%x\t\"x>",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"%%x\t\"x>\"."
+   "r": "You are resuming this specific task: \"%%x\t\"x>\"."
   },
   {
    "t": " &a \t >",
    "d": "|<  ",
-   "r": "Voce esta retomando especificamente a tarefa \"&a \t >\". Descricao: |<."
+   "r": "You are resuming this specific task: \"&a \t >\". Description: |<."
   },
   {
    "t": " x<a",
    "d": "  \u000b^ é",
-   "r": "Voce esta retomando especificamente a tarefa \"x<a\". Descricao: ^ é."
+   "r": "You are resuming this specific task: \"x<a\". Description: ^ é."
   },
   {
    "t": "",
    "d": "by﻿^>",
-   "r": "Voce esta retomando especificamente a tarefa \"\". Descricao: by﻿^>."
+   "r": "You are resuming this specific task: \"\". Description: by﻿^>."
   },
   {
    "t": "^ 😀 ",
    "d": "\u000by <",
-   "r": "Voce esta retomando especificamente a tarefa \"^ 😀\". Descricao: y <."
+   "r": "You are resuming this specific task: \"^ 😀\". Description: y <."
   },
   {
    "t": "éa yx|b",
    "d": "<\t\r\"y y",
-   "r": "Voce esta retomando especificamente a tarefa \"éa yx|b\". Descricao: <\t\r\"y y."
+   "r": "You are resuming this specific task: \"éa yx|b\". Description: <\t\r\"y y."
   },
   {
    "t": "\u000b",
    "d": "<y^﻿",
-   "r": "Voce esta retomando especificamente a tarefa \"\". Descricao: <y^."
+   "r": "You are resuming this specific task: \"\". Description: <y^."
   },
   {
    "t": "",
    "d": "^a%%",
-   "r": "Voce esta retomando especificamente a tarefa \"\". Descricao: ^a%%."
+   "r": "You are resuming this specific task: \"\". Description: ^a%%."
   },
   {
    "t": " &yy \u000by&",
    "d": null,
-   "r": "Voce esta retomando especificamente a tarefa \"&yy \u000by&\"."
+   "r": "You are resuming this specific task: \"&yy \u000by&\"."
   }
  ],
  "pid": [

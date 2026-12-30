@@ -20,9 +20,11 @@ mod diario;
 mod entrada;
 mod escritas;
 mod leituras;
+mod rotinas;
 
 struct Servidor {
     pool: SqlitePool,
+    so_caixa: bool,
 }
 
 fn versao(v: &str) -> ProtocolVersion {
@@ -43,7 +45,19 @@ fn resultado(r: Result<String, String>) -> ServerResult {
 }
 
 impl Servidor {
+    /// Na rotina da caixa, só as quatro dela.
+    fn tools(&self) -> Value {
+        let mut v = contrato::tools().clone();
+        if self.so_caixa && let Some(a) = v.as_array_mut() {
+            a.retain(|t| t["name"].as_str().is_some_and(|n| rotinas::SO_CAIXA.contains(&n)));
+        }
+        v
+    }
+
     async fn chamar(&self, nome: &str, args: Option<Value>) -> Result<String, String> {
+        if self.so_caixa && !rotinas::SO_CAIXA.contains(&nome) {
+            return Err(format!("MCP error -32602: Tool {nome} not found"));
+        }
         let args = contrato::validar(nome, args)?;
         escritas::chamar(&self.pool, nome, args).await
     }
@@ -59,7 +73,7 @@ impl Service<RoleServer> for Servidor {
             ClientRequest::InitializeRequest(_) => Ok(ServerResult::InitializeResult(self.get_info())),
             ClientRequest::PingRequest(_) => Ok(ServerResult::empty(())),
             ClientRequest::ListToolsRequest(_) => Ok(ServerResult::CustomResult(CustomResult(
-                json!({ "tools": contrato::tools() }),
+                json!({ "tools": self.tools() }),
             ))),
             ClientRequest::CallToolRequest(r) => {
                 let args = r.params.arguments.map(Value::Object);
@@ -107,7 +121,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Sem padrão de propósito: nunca adivinhar o banco.
     let url = std::env::var("DATABASE_URL").map_err(|_| "DATABASE_URL ausente")?;
     let pool = tarefas_dados::conectar(&url).await?;
-    let servico = Servidor { pool }.serve((entrada::stdin_filtrado(), tokio::io::stdout())).await?;
+    let servico = Servidor { pool, so_caixa: rotinas::so_caixa() }.serve((entrada::stdin_filtrado(), tokio::io::stdout())).await?;
     servico.waiting().await?;
     Ok(())
 }

@@ -19,8 +19,8 @@ import { topicoAlerta, topicoAlertaEhPublicoPadrao } from "../lib/ntfy.ts";
 import { enviarSinalVivo, montarSinal } from "../lib/vigiaVivo.ts";
 import { botaoJaEnviei, chavesPausadas, MAX_PAUSAS, ntfyPulado, pausaVale, lerRespostas, pausaAte, separarPausas, textoConfirmacaoPausa, topicoRespostaValido } from "./vigia-prazo-fatal-resposta.ts";
 
-const ESTADO = "E:/work/_sistema/rotinas/estado/vigia-prazo-fatal.json";
-const LIGAR = "E:\\work\\_sistema\\rotinas\\twilio-ligar.ps1";
+const ESTADO = process.env.TAREFAS_VIGIA_ESTADO || "E:/work/_sistema/rotinas/estado/vigia-prazo-fatal.json";
+const LIGAR = process.env.TAREFAS_VIGIA_LIGAR || "E:\\work\\_sistema\\rotinas\\twilio-ligar.ps1";
 const simular = process.argv.includes("--simular");
 const argAgora = process.argv.find((a) => a.startsWith("--agora="));
 const agora = argAgora ? new Date(argAgora.slice(8)) : new Date();

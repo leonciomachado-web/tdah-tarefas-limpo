@@ -147,7 +147,7 @@ const C = [
   ["prazo ilegível", { tarefas: [{ deadline: "lixo" }, { deadlineTime: "99:99" }], agora: em("17:05") }],
   ["estado antigo plano", { agora: em("21:00"), estado: { [CH]: ["comecar"] } }],
   ["estado sem inicio, nada a disparar", { agora: em("17:20"), estado: { degraus: { [CH]: ["comecar"] }, ultimo: { [CH]: iso("17:00") } } }],
-  ["estado quebrado derruba", { agora: em("17:05"), estado: "{quebrado", erroLivre: true }],
+  // Estado quebrado diverge do TS de propósito (29/12/2026): o Rust segue a rodada. Ver tarefas-jobs/tests/alarme.rs.
   ["estado de outra chave é mantido", { agora: em("17:05"), estado: { ...jaComecou, degraus: { velha: ["ultima"] }, pausas: { velha: 2 }, respostaDesde: 5, lixo: 1 } }],
   ["ntfy 500: nada marcado", { agora: em("17:05"), srv: { alerta: 500 } }],
   ["só NTFY_URL, sem tópico vivo", { agora: em("17:05"), env: { NTFY_URL: `${HOST}/ntfy` } }],

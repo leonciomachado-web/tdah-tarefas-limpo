@@ -6656,252 +6656,252 @@
 {"fn":"montarConteudoFocoPs1","args":[{"pid":3}],"ok":"$ErrorActionPreference = 'Stop'\r\n$codigo = 1\r\ntry {\r\n  $proc = Get-Process -Id 3 -ErrorAction SilentlyContinue\r\n  if ($proc) {\r\n    $hwnd = $proc.MainWindowHandle\r\n    if ($hwnd -ne [IntPtr]::Zero) {\r\n      Add-Type -Name Win32Foco -Namespace Tarefas -MemberDefinition '\r\n        [DllImport(\"user32.dll\")] public static extern bool ShowWindowAsync(IntPtr hWnd, int nCmdShow);\r\n        [DllImport(\"user32.dll\")] public static extern bool SetForegroundWindow(IntPtr hWnd);\r\n        [DllImport(\"user32.dll\")] public static extern IntPtr GetForegroundWindow();\r\n        [DllImport(\"user32.dll\")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);\r\n        [DllImport(\"user32.dll\")] public static extern bool AttachThreadInput(uint idAttach, uint idAttachTo, bool fAttach);\r\n        [DllImport(\"kernel32.dll\")] public static extern uint GetCurrentThreadId();\r\n        [DllImport(\"user32.dll\")] public static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);\r\n      '\r\n      [Tarefas.Win32Foco]::ShowWindowAsync($hwnd, 9) | Out-Null\r\n      $fgAtual = [Tarefas.Win32Foco]::GetForegroundWindow()\r\n      $threadAtualId = [Tarefas.Win32Foco]::GetCurrentThreadId()\r\n      $threadFgId = 0\r\n      $anexou = $false\r\n      if ($fgAtual -ne [IntPtr]::Zero) {\r\n        $dummy = 0\r\n        $threadFgId = [Tarefas.Win32Foco]::GetWindowThreadProcessId($fgAtual, [ref]$dummy)\r\n        if ($threadFgId -ne 0 -and $threadFgId -ne $threadAtualId) {\r\n          $anexou = [Tarefas.Win32Foco]::AttachThreadInput($threadAtualId, $threadFgId, $true)\r\n        }\r\n      }\r\n      try {\r\n        for ($i = 0; $i -lt 5 -and $codigo -ne 0; $i++) {\r\n          [Tarefas.Win32Foco]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)\r\n          [Tarefas.Win32Foco]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)\r\n          [Tarefas.Win32Foco]::SetForegroundWindow($hwnd) | Out-Null\r\n          Start-Sleep -Milliseconds 120\r\n          if ([Tarefas.Win32Foco]::GetForegroundWindow() -eq $hwnd) { $codigo = 0 }\r\n        }\r\n      } finally {\r\n        if ($anexou) {\r\n          [Tarefas.Win32Foco]::AttachThreadInput($threadAtualId, $threadFgId, $false) | Out-Null\r\n        }\r\n      }\r\n    }\r\n  }\r\n} catch {\r\n  $Error.Clear()\r\n}\r\nRemove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue\r\nexit $codigo\r\n","post":true}
 {"fn":"montarConteudoFocoPs1","args":[[]],"error":"montarConteudoFocoPs1: PID inválido (undefined)","error_type":"Error","post":true}
 {"fn":"montarConteudoFocoPs1","args":[0],"error":"montarConteudoFocoPs1: PID inválido (undefined)","error_type":"Error","post":true}
-{"fn":"focoTarefa","args":[":","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":[".lead",".leading"],"ok":"Voce esta retomando especificamente a tarefa \".lead\". Descricao: .leading.","post":true}
-{"fn":"focoTarefa","args":["a..b","."],"ok":"Voce esta retomando especificamente a tarefa \"a..b\". Descricao: ..","post":true}
-{"fn":"focoTarefa","args":["key","key_name-1😀"],"ok":"Voce esta retomando especificamente a tarefa \"key\". Descricao: key_name-1😀.","post":true}
-{"fn":"focoTarefa","args":["straße","ra"],"ok":"Voce esta retomando especificamente a tarefa \"straße\". Descricao: ra.","post":true}
-{"fn":"focoTarefa","args":["straße",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"straße\".","post":true}
-{"fn":"focoTarefa","args":[":","﻿bom"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: bom.","post":true}
-{"fn":"focoTarefa","args":[".leading","N"],"ok":"Voce esta retomando especificamente a tarefa \".leading\". Descricao: N.","post":true}
-{"fn":"focoTarefa","args":["abc","b"],"ok":"Voce esta retomando especificamente a tarefa \"abc\". Descricao: b.","post":true}
-{"fn":"focoTarefa","args":["{name} has {count} items","é"],"ok":"Voce esta retomando especificamente a tarefa \"{name} has {count} items\". Descricao: é.","post":true}
-{"fn":"focoTarefa","args":["ΣΊΣΥΦΟΣ","./x/**/*.json"],"ok":"Voce esta retomando especificamente a tarefa \"ΣΊΣΥΦΟΣ\". Descricao: ./x/**/*.json.","post":true}
-{"fn":"focoTarefa","args":["hello world","src/a/b.ts"],"ok":"Voce esta retomando especificamente a tarefa \"hello world\". Descricao: src/a/b.ts.","post":true}
-{"fn":"focoTarefa","args":["tab\tseparated","src/a/b.ts"],"ok":"Voce esta retomando especificamente a tarefa \"tab\tseparated\". Descricao: src/a/b.ts.","post":true}
-{"fn":"focoTarefa","args":["a.b.c",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"a.b.c\".","post":true}
-{"fn":"focoTarefa","args":["a:b:c","trailing.abc"],"ok":"Voce esta retomando especificamente a tarefa \"a:b:c\". Descricao: trailing.abc.","post":true}
-{"fn":"focoTarefa","args":["ab","straße"],"ok":"Voce esta retomando especificamente a tarefa \"ab\". Descricao: straße.","post":true}
-{"fn":"focoTarefa","args":["src/a/b.ts",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"src/a/b.ts\".","post":true}
-{"fn":"focoTarefa","args":["﻿bom","straße"],"ok":"Voce esta retomando especificamente a tarefa \"bom\". Descricao: straße.","post":true}
-{"fn":"focoTarefa","args":["trailing.","😀"],"ok":"Voce esta retomando especificamente a tarefa \"trailing.\". Descricao: 😀.","post":true}
-{"fn":"focoTarefa","args":["Hello World",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"Hello World\".","post":true}
-{"fn":"focoTarefa","args":["a..b","..b"],"ok":"Voce esta retomando especificamente a tarefa \"a..b\". Descricao: ..b.","post":true}
-{"fn":"focoTarefa","args":["hello world./x/**/*.json","key_name-1{name} has {count} items"],"ok":"Voce esta retomando especificamente a tarefa \"hello world./x/**/*.json\". Descricao: key_name-1{name} has {count} items.","post":true}
-{"fn":"focoTarefa","args":["ünïcödé","ns:key.path.leading"],"ok":"Voce esta retomando especificamente a tarefa \"ünïcödé\". Descricao: ns:key.path.leading.","post":true}
-{"fn":"focoTarefa","args":["d","{name} has {count} itemstab\tseparated"],"ok":"Voce esta retomando especificamente a tarefa \"d\". Descricao: {name} has {count} itemstab\tseparated.","post":true}
-{"fn":"focoTarefa","args":["ns:key.path","{name} has {count} items"],"ok":"Voce esta retomando especificamente a tarefa \"ns:key.path\". Descricao: {name} has {count} items.","post":true}
-{"fn":"focoTarefa","args":["a:b:c","日本語のテキスト"],"ok":"Voce esta retomando especificamente a tarefa \"a:b:c\". Descricao: 日本語のテキスト.","post":true}
-{"fn":"focoTarefa","args":["hello","a😀b😀c"],"ok":"Voce esta retomando especificamente a tarefa \"hello\". Descricao: a😀b😀c.","post":true}
-{"fn":"focoTarefa","args":["ns:key.path","hello"],"ok":"Voce esta retomando especificamente a tarefa \"ns:key.path\". Descricao: hello.","post":true}
-{"fn":"focoTarefa","args":["trailing.","abc"],"ok":"Voce esta retomando especificamente a tarefa \"trailing.\". Descricao: abc.","post":true}
-{"fn":"focoTarefa","args":["  padded  ","ΣΊΣΥΦΟΣ{name} has {count} items"],"ok":"Voce esta retomando especificamente a tarefa \"padded\". Descricao: ΣΊΣΥΦΟΣ{name} has {count} items.","post":true}
-{"fn":"focoTarefa","args":["ünïcödé","a😀b😀c"],"ok":"Voce esta retomando especificamente a tarefa \"ünïcödé\". Descricao: a😀b😀c.","post":true}
-{"fn":"focoTarefa","args":["B\tS","tab\tseparated"],"ok":"Voce esta retomando especificamente a tarefa \"B\tS\". Descricao: tab\tseparated.","post":true}
-{"fn":"focoTarefa","args":["Hello World","İstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"Hello World\". Descricao: İstanbul.","post":true}
-{"fn":"focoTarefa","args":["é",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"é\".","post":true}
-{"fn":"focoTarefa","args":["Hello World","straße"],"ok":"Voce esta retomando especificamente a tarefa \"Hello World\". Descricao: straße.","post":true}
-{"fn":"focoTarefa","args":["straße","HELLO"],"ok":"Voce esta retomando especificamente a tarefa \"straße\". Descricao: HELLO.","post":true}
-{"fn":"focoTarefa","args":["Σ","ΣΊΣΥΦΟΣ"],"ok":"Voce esta retomando especificamente a tarefa \"Σ\". Descricao: ΣΊΣΥΦΟΣ.","post":true}
-{"fn":"focoTarefa","args":["a","a"],"ok":"Voce esta retomando especificamente a tarefa \"a\". Descricao: a.","post":true}
-{"fn":"focoTarefa","args":["é","a.b.c日本語のテキスト"],"ok":"Voce esta retomando especificamente a tarefa \"é\". Descricao: a.b.c日本語のテキスト.","post":true}
-{"fn":"focoTarefa","args":["c","tab\tseparatedünïcödé"],"ok":"Voce esta retomando especificamente a tarefa \"c\". Descricao: tab\tseparatedünïcödé.","post":true}
-{"fn":"focoTarefa","args":["trailing.","{name} has {count} items"],"ok":"Voce esta retomando especificamente a tarefa \"trailing.\". Descricao: {name} has {count} items.","post":true}
-{"fn":"focoTarefa","args":["İstanbul",".leading"],"ok":"Voce esta retomando especificamente a tarefa \"İstanbul\". Descricao: .leading.","post":true}
-{"fn":"focoTarefa","args":["key_name-1","am"],"ok":"Voce esta retomando especificamente a tarefa \"key_name-1\". Descricao: am.","post":true}
-{"fn":"focoTarefa","args":["é",""],"ok":"Voce esta retomando especificamente a tarefa \"é\".","post":true}
-{"fn":"focoTarefa","args":["emoji 👍🏽 mix","line1\nline2"],"ok":"Voce esta retomando especificamente a tarefa \"emoji 👍🏽 mix\". Descricao: line1\nline2.","post":true}
-{"fn":"focoTarefa","args":["  padded  abc","straße"],"ok":"Voce esta retomando especificamente a tarefa \"padded  abc\". Descricao: straße.","post":true}
-{"fn":"focoTarefa","args":[".leading.leading",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \".leading.leading\".","post":true}
-{"fn":"focoTarefa","args":["{name} has {count} items日本語のテキスト",""],"ok":"Voce esta retomando especificamente a tarefa \"{name} has {count} items日本語のテキスト\".","post":true}
-{"fn":"focoTarefa","args":["a😀b😀c日本語のテキスト","😀c日本"],"ok":"Voce esta retomando especificamente a tarefa \"a😀b😀c日本語のテキスト\". Descricao: 😀c日本.","post":true}
-{"fn":"focoTarefa","args":["ns:key.path","hello world"],"ok":"Voce esta retomando especificamente a tarefa \"ns:key.path\". Descricao: hello world.","post":true}
-{"fn":"focoTarefa","args":["﻿bom","a..b"],"ok":"Voce esta retomando especificamente a tarefa \"bom\". Descricao: a..b.","post":true}
-{"fn":"focoTarefa","args":["a😀b😀c","a"],"ok":"Voce esta retomando especificamente a tarefa \"a😀b😀c\". Descricao: a.","post":true}
-{"fn":"focoTarefa","args":["ünïcödé{name} has {count} items","straße"],"ok":"Voce esta retomando especificamente a tarefa \"ünïcödé{name} has {count} items\". Descricao: straße.","post":true}
-{"fn":"focoTarefa","args":["ab",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"ab\".","post":true}
-{"fn":"focoTarefa","args":["hello","ΣΊΣΥΦΟΣİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"hello\". Descricao: ΣΊΣΥΦΟΣİstanbul.","post":true}
-{"fn":"focoTarefa","args":["HELLO",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"HELLO\".","post":true}
-{"fn":"focoTarefa","args":[".leading","a..bİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \".leading\". Descricao: a..bİstanbul.","post":true}
-{"fn":"focoTarefa","args":["helloa😀b😀c","a"],"ok":"Voce esta retomando especificamente a tarefa \"helloa😀b😀c\". Descricao: a.","post":true}
-{"fn":"focoTarefa","args":["src/a/b.ts","trailing."],"ok":"Voce esta retomando especificamente a tarefa \"src/a/b.ts\". Descricao: trailing..","post":true}
-{"fn":"focoTarefa","args":["a","key_name-1"],"ok":"Voce esta retomando especificamente a tarefa \"a\". Descricao: key_name-1.","post":true}
-{"fn":"focoTarefa","args":["ns:key.path",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"ns:key.path\".","post":true}
-{"fn":"focoTarefa","args":["😀İstanbul","é"],"ok":"Voce esta retomando especificamente a tarefa \"😀İstanbul\". Descricao: é.","post":true}
-{"fn":"focoTarefa","args":["abc","İstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"abc\". Descricao: İstanbul.","post":true}
-{"fn":"focoTarefa","args":["abctab\tseparated","hellohello"],"ok":"Voce esta retomando especificamente a tarefa \"abctab\tseparated\". Descricao: hellohello.","post":true}
-{"fn":"focoTarefa","args":["./x/**/*.json",":"],"ok":"Voce esta retomando especificamente a tarefa \"./x/**/*.json\". Descricao: :.","post":true}
-{"fn":"focoTarefa","args":["ns:key.path","ns:key"],"ok":"Voce esta retomando especificamente a tarefa \"ns:key.path\". Descricao: ns:key.","post":true}
-{"fn":"focoTarefa","args":["  padded  ","hello world"],"ok":"Voce esta retomando especificamente a tarefa \"padded\". Descricao: hello world.","post":true}
-{"fn":"focoTarefa","args":["line1\nline2a:b:c","key_name-1HELLO"],"ok":"Voce esta retomando especificamente a tarefa \"line1\nline2a:b:c\". Descricao: key_name-1HELLO.","post":true}
-{"fn":"focoTarefa","args":["a:b:c",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"a:b:c\".","post":true}
-{"fn":"focoTarefa","args":["r","straße"],"ok":"Voce esta retomando especificamente a tarefa \"r\". Descricao: straße.","post":true}
-{"fn":"focoTarefa","args":["a.b.c","HELLO😀"],"ok":"Voce esta retomando especificamente a tarefa \"a.b.c\". Descricao: HELLO😀.","post":true}
-{"fn":"focoTarefa","args":["straßetab\tseparated",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"straßetab\tseparated\".","post":true}
-{"fn":"focoTarefa","args":["a:b:c","İstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"a:b:c\". Descricao: İstanbul.","post":true}
-{"fn":"focoTarefa","args":["ab","ünïcödé"],"ok":"Voce esta retomando especificamente a tarefa \"ab\". Descricao: ünïcödé.","post":true}
-{"fn":"focoTarefa","args":["emoji 👍🏽 mix",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"emoji 👍🏽 mix\".","post":true}
-{"fn":"focoTarefa","args":["ns:key.pathünïcödé",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"ns:key.pathünïcödé\".","post":true}
-{"fn":"focoTarefa","args":["😀","😀"],"ok":"Voce esta retomando especificamente a tarefa \"😀\". Descricao: 😀.","post":true}
-{"fn":"focoTarefa","args":["日本語のテキスト",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"日本語のテキスト\".","post":true}
-{"fn":"focoTarefa","args":[".leading","é"],"ok":"Voce esta retomando especificamente a tarefa \".leading\". Descricao: é.","post":true}
-{"fn":"focoTarefa","args":["İstanbul",":hello world"],"ok":"Voce esta retomando especificamente a tarefa \"İstanbul\". Descricao: :hello world.","post":true}
-{"fn":"focoTarefa","args":["a😀b😀c",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"a😀b😀c\".","post":true}
-{"fn":"focoTarefa","args":["abc","a.b.c"],"ok":"Voce esta retomando especificamente a tarefa \"abc\". Descricao: a.b.c.","post":true}
-{"fn":"focoTarefa","args":["",":日本語のテキスト"],"ok":"Voce esta retomando especificamente a tarefa \"\". Descricao: :日本語のテキスト.","post":true}
-{"fn":"focoTarefa","args":["hello world","﻿bom"],"ok":"Voce esta retomando especificamente a tarefa \"hello world\". Descricao: bom.","post":true}
-{"fn":"focoTarefa","args":["é",".leading"],"ok":"Voce esta retomando especificamente a tarefa \"é\". Descricao: .leading.","post":true}
-{"fn":"focoTarefa","args":["スト","日本語のテキスト"],"ok":"Voce esta retomando especificamente a tarefa \"スト\". Descricao: 日本語のテキスト.","post":true}
-{"fn":"focoTarefa","args":["abc",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"abc\".","post":true}
-{"fn":"focoTarefa","args":["a:b:cab","straßesrc/a/b.ts"],"ok":"Voce esta retomando especificamente a tarefa \"a:b:cab\". Descricao: straßesrc/a/b.ts.","post":true}
-{"fn":"focoTarefa","args":["abcemoji 👍🏽 mix",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"abcemoji 👍🏽 mix\".","post":true}
-{"fn":"focoTarefa","args":["a","hello"],"ok":"Voce esta retomando especificamente a tarefa \"a\". Descricao: hello.","post":true}
-{"fn":"focoTarefa","args":["﻿bom","{name} has {count} items"],"ok":"Voce esta retomando especificamente a tarefa \"bom\". Descricao: {name} has {count} items.","post":true}
-{"fn":"focoTarefa","args":["key_name-1",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"key_name-1\".","post":true}
-{"fn":"focoTarefa","args":["ΣΊΣΥΦΟΣtab\tseparated",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"ΣΊΣΥΦΟΣtab\tseparated\".","post":true}
-{"fn":"focoTarefa","args":["./x/**/*.json",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"./x/**/*.json\".","post":true}
-{"fn":"focoTarefa","args":["key_name-1","abc"],"ok":"Voce esta retomando especificamente a tarefa \"key_name-1\". Descricao: abc.","post":true}
-{"fn":"focoTarefa","args":["a","tab\tseparated"],"ok":"Voce esta retomando especificamente a tarefa \"a\". Descricao: tab\tseparated.","post":true}
-{"fn":"focoTarefa","args":["./x/**/*.json😀","a:b:c"],"ok":"Voce esta retomando especificamente a tarefa \"./x/**/*.json😀\". Descricao: a:b:c.","post":true}
-{"fn":"focoTarefa","args":["﻿bom","o"],"ok":"Voce esta retomando especificamente a tarefa \"bom\". Descricao: o.","post":true}
-{"fn":"focoTarefa","args":["hello","hello world"],"ok":"Voce esta retomando especificamente a tarefa \"hello\". Descricao: hello world.","post":true}
-{"fn":"focoTarefa","args":["hello",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"hello\".","post":true}
-{"fn":"focoTarefa","args":[":日本語のテキスト",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \":日本語のテキスト\".","post":true}
-{"fn":"focoTarefa","args":["é","line1\nline2﻿bom"],"ok":"Voce esta retomando especificamente a tarefa \"é\". Descricao: line1\nline2﻿bom.","post":true}
-{"fn":"focoTarefa","args":["abc","hello"],"ok":"Voce esta retomando especificamente a tarefa \"abc\". Descricao: hello.","post":true}
-{"fn":"focoTarefa","args":["line1\nline2","İstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"line1\nline2\". Descricao: İstanbul.","post":true}
-{"fn":"focoTarefa","args":["src/a/b.ts","İstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"src/a/b.ts\". Descricao: İstanbul.","post":true}
-{"fn":"focoTarefa","args":["tab\tseparated",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"tab\tseparated\".","post":true}
-{"fn":"focoTarefa","args":["a😀b😀cHELLO","hello"],"ok":"Voce esta retomando especificamente a tarefa \"a😀b😀cHELLO\". Descricao: hello.","post":true}
-{"fn":"focoTarefa","args":["aabc","ünïcödé"],"ok":"Voce esta retomando especificamente a tarefa \"aabc\". Descricao: ünïcödé.","post":true}
-{"fn":"focoTarefa","args":["hello worldHELLO","  padded  "],"ok":"Voce esta retomando especificamente a tarefa \"hello worldHELLO\". Descricao: padded.","post":true}
-{"fn":"focoTarefa","args":["é","É"],"ok":"Voce esta retomando especificamente a tarefa \"é\". Descricao: É.","post":true}
-{"fn":"focoTarefa","args":["ab","ab"],"ok":"Voce esta retomando especificamente a tarefa \"ab\". Descricao: ab.","post":true}
-{"fn":"focoTarefa","args":["rc/a/b.ts","src/a/b.ts"],"ok":"Voce esta retomando especificamente a tarefa \"rc/a/b.ts\". Descricao: src/a/b.ts.","post":true}
-{"fn":"focoTarefa","args":["ünïcödé","ab"],"ok":"Voce esta retomando especificamente a tarefa \"ünïcödé\". Descricao: ab.","post":true}
-{"fn":"focoTarefa","args":["moji ","helloemoji 👍🏽 mix"],"ok":"Voce esta retomando especificamente a tarefa \"moji\". Descricao: helloemoji 👍🏽 mix.","post":true}
-{"fn":"focoTarefa","args":["ΣΊΣΥΦΟΣ日本語のテキスト","テキ"],"ok":"Voce esta retomando especificamente a tarefa \"ΣΊΣΥΦΟΣ日本語のテキスト\". Descricao: テキ.","post":true}
-{"fn":"focoTarefa","args":["日本語のテキスト","キスト"],"ok":"Voce esta retomando especificamente a tarefa \"日本語のテキスト\". Descricao: キスト.","post":true}
-{"fn":"focoTarefa","args":["é",":"],"ok":"Voce esta retomando especificamente a tarefa \"é\". Descricao: :.","post":true}
-{"fn":"focoTarefa","args":["﻿bom","İstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"bom\". Descricao: İstanbul.","post":true}
-{"fn":"focoTarefa","args":["﻿bom","ünïcödé"],"ok":"Voce esta retomando especificamente a tarefa \"bom\". Descricao: ünïcödé.","post":true}
-{"fn":"focoTarefa","args":["./x/**/*.json","ΣΊΣΥΦΟΣ"],"ok":"Voce esta retomando especificamente a tarefa \"./x/**/*.json\". Descricao: ΣΊΣΥΦΟΣ.","post":true}
-{"fn":"focoTarefa","args":[".leading.leading","key_name-1hello world"],"ok":"Voce esta retomando especificamente a tarefa \".leading.leading\". Descricao: key_name-1hello world.","post":true}
-{"fn":"focoTarefa","args":["abc","c"],"ok":"Voce esta retomando especificamente a tarefa \"abc\". Descricao: c.","post":true}
-{"fn":"focoTarefa","args":["line1\nline2tab\tseparated","ΣΊΣΥΦΟΣ"],"ok":"Voce esta retomando especificamente a tarefa \"line1\nline2tab\tseparated\". Descricao: ΣΊΣΥΦΟΣ.","post":true}
-{"fn":"focoTarefa","args":["ns:key.path",".leading"],"ok":"Voce esta retomando especificamente a tarefa \"ns:key.path\". Descricao: .leading.","post":true}
-{"fn":"focoTarefa","args":["{name} has {count} itemsünïcödé","日本語のテキストline1\nline2"],"ok":"Voce esta retomando especificamente a tarefa \"{name} has {count} itemsünïcödé\". Descricao: 日本語のテキストline1\nline2.","post":true}
-{"fn":"focoTarefa","args":["om","﻿bom"],"ok":"Voce esta retomando especificamente a tarefa \"om\". Descricao: bom.","post":true}
-{"fn":"focoTarefa","args":[":","hello"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: hello.","post":true}
-{"fn":"focoTarefa","args":["a:b:cHELLO",".leading"],"ok":"Voce esta retomando especificamente a tarefa \"a:b:cHELLO\". Descricao: .leading.","post":true}
-{"fn":"focoTarefa","args":["src/a/b.tsa😀b😀c",":"],"ok":"Voce esta retomando especificamente a tarefa \"src/a/b.tsa😀b😀c\". Descricao: :.","post":true}
-{"fn":"focoTarefa","args":["line1\nline2HELLO",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"line1\nline2HELLO\".","post":true}
-{"fn":"focoTarefa","args":["HELLO","L"],"ok":"Voce esta retomando especificamente a tarefa \"HELLO\". Descricao: L.","post":true}
-{"fn":"focoTarefa","args":["Hello World",":"],"ok":"Voce esta retomando especificamente a tarefa \"Hello World\". Descricao: :.","post":true}
-{"fn":"focoTarefa","args":["a:b:c","﻿bomline1\nline2"],"ok":"Voce esta retomando especificamente a tarefa \"a:b:c\". Descricao: bomline1\nline2.","post":true}
-{"fn":"focoTarefa","args":["İstanbul",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"İstanbul\".","post":true}
-{"fn":"focoTarefa","args":["src/a/b.ts","a"],"ok":"Voce esta retomando especificamente a tarefa \"src/a/b.ts\". Descricao: a.","post":true}
-{"fn":"focoTarefa","args":["","a..b"],"ok":"Voce esta retomando especificamente a tarefa \"\". Descricao: a..b.","post":true}
-{"fn":"focoTarefa","args":["emoji 👍🏽 mix",":"],"ok":"Voce esta retomando especificamente a tarefa \"emoji 👍🏽 mix\". Descricao: :.","post":true}
-{"fn":"focoTarefa","args":["HELLO","a.b.c"],"ok":"Voce esta retomando especificamente a tarefa \"HELLO\". Descricao: a.b.c.","post":true}
-{"fn":"focoTarefa","args":["a:b:c","HELLOline1\nline2"],"ok":"Voce esta retomando especificamente a tarefa \"a:b:c\". Descricao: HELLOline1\nline2.","post":true}
-{"fn":"focoTarefa","args":["HELLO","ΣΊΣΥΦΟΣ"],"ok":"Voce esta retomando especificamente a tarefa \"HELLO\". Descricao: ΣΊΣΥΦΟΣ.","post":true}
-{"fn":"focoTarefa","args":["straße","tab\tseparatedabc"],"ok":"Voce esta retomando especificamente a tarefa \"straße\". Descricao: tab\tseparatedabc.","post":true}
-{"fn":"focoTarefa","args":["a😀b😀c","hello world"],"ok":"Voce esta retomando especificamente a tarefa \"a😀b😀c\". Descricao: hello world.","post":true}
-{"fn":"focoTarefa","args":["hello world",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"hello world\".","post":true}
-{"fn":"focoTarefa","args":["emoji 👍🏽 mix","﻿bom"],"ok":"Voce esta retomando especificamente a tarefa \"emoji 👍🏽 mix\". Descricao: bom.","post":true}
-{"fn":"focoTarefa","args":[".C","a.b.c"],"ok":"Voce esta retomando especificamente a tarefa \".C\". Descricao: a.b.c.","post":true}
-{"fn":"focoTarefa","args":["","é"],"ok":"Voce esta retomando especificamente a tarefa \"\". Descricao: é.","post":true}
-{"fn":"focoTarefa","args":["helloHello World","OHEL"],"ok":"Voce esta retomando especificamente a tarefa \"helloHello World\". Descricao: OHEL.","post":true}
-{"fn":"focoTarefa","args":["SS","straße"],"ok":"Voce esta retomando especificamente a tarefa \"SS\". Descricao: straße.","post":true}
-{"fn":"focoTarefa","args":["tab\tseparated","hello world"],"ok":"Voce esta retomando especificamente a tarefa \"tab\tseparated\". Descricao: hello world.","post":true}
-{"fn":"focoTarefa","args":["ünïcödé","İstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"ünïcödé\". Descricao: İstanbul.","post":true}
-{"fn":"focoTarefa","args":["straße","{name} has {count} items"],"ok":"Voce esta retomando especificamente a tarefa \"straße\". Descricao: {name} has {count} items.","post":true}
-{"fn":"focoTarefa","args":["é","hello worldé"],"ok":"Voce esta retomando especificamente a tarefa \"é\". Descricao: hello worldé.","post":true}
-{"fn":"focoTarefa","args":["","  padded  "],"ok":"Voce esta retomando especificamente a tarefa \"\". Descricao: padded.","post":true}
-{"fn":"focoTarefa","args":["tab\tseparated","line1\nline2line1\nline2"],"ok":"Voce esta retomando especificamente a tarefa \"tab\tseparated\". Descricao: line1\nline2line1\nline2.","post":true}
-{"fn":"focoTarefa","args":["HELLO","hello"],"ok":"Voce esta retomando especificamente a tarefa \"HELLO\". Descricao: hello.","post":true}
-{"fn":"focoTarefa","args":["ünïcödé",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"ünïcödé\".","post":true}
-{"fn":"focoTarefa","args":["trailing.",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"trailing.\".","post":true}
-{"fn":"focoTarefa","args":["İstanbul","ahello"],"ok":"Voce esta retomando especificamente a tarefa \"İstanbul\". Descricao: ahello.","post":true}
-{"fn":"focoTarefa","args":["line1\nline2","Hello World"],"ok":"Voce esta retomando especificamente a tarefa \"line1\nline2\". Descricao: Hello World.","post":true}
-{"fn":"focoTarefa","args":["straße日本語のテキスト",":  padded  "],"ok":"Voce esta retomando especificamente a tarefa \"straße日本語のテキスト\". Descricao: :  padded.","post":true}
-{"fn":"focoTarefa","args":["日本語のテキストé","straße"],"ok":"Voce esta retomando especificamente a tarefa \"日本語のテキストé\". Descricao: straße.","post":true}
-{"fn":"focoTarefa","args":["ΣΊΣΥΦΟΣ","{name} has {count} itemsa.b.c"],"ok":"Voce esta retomando especificamente a tarefa \"ΣΊΣΥΦΟΣ\". Descricao: {name} has {count} itemsa.b.c.","post":true}
-{"fn":"focoTarefa","args":["","a.b.c"],"ok":"Voce esta retomando especificamente a tarefa \"\". Descricao: a.b.c.","post":true}
-{"fn":"focoTarefa","args":["İstanbul","a😀b😀c"],"ok":"Voce esta retomando especificamente a tarefa \"İstanbul\". Descricao: a😀b😀c.","post":true}
-{"fn":"focoTarefa","args":["ünïcödé","{name} has {count} itemsé"],"ok":"Voce esta retomando especificamente a tarefa \"ünïcödé\". Descricao: {name} has {count} itemsé.","post":true}
-{"fn":"focoTarefa","args":["trailing.","tab\tseparated"],"ok":"Voce esta retomando especificamente a tarefa \"trailing.\". Descricao: tab\tseparated.","post":true}
-{"fn":"focoTarefa","args":[".leading","hellohello world"],"ok":"Voce esta retomando especificamente a tarefa \".leading\". Descricao: hellohello world.","post":true}
-{"fn":"focoTarefa","args":["  padded  ","{name} has {count} items{name} has {count} items"],"ok":"Voce esta retomando especificamente a tarefa \"padded\". Descricao: {name} has {count} items{name} has {count} items.","post":true}
-{"fn":"focoTarefa","args":["a.b.c","a😀b😀c"],"ok":"Voce esta retomando especificamente a tarefa \"a.b.c\". Descricao: a😀b😀c.","post":true}
-{"fn":"focoTarefa","args":[".leadingtab\tseparated",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \".leadingtab\tseparated\".","post":true}
-{"fn":"focoTarefa","args":[".leading","Hello Worldstraße"],"ok":"Voce esta retomando especificamente a tarefa \".leading\". Descricao: Hello Worldstraße.","post":true}
-{"fn":"focoTarefa","args":["ns:key.path","straßeemoji 👍🏽 mix"],"ok":"Voce esta retomando especificamente a tarefa \"ns:key.path\". Descricao: straßeemoji 👍🏽 mix.","post":true}
-{"fn":"focoTarefa","args":["a.b.c{name} has {count} items",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"a.b.c{name} has {count} items\".","post":true}
-{"fn":"focoTarefa","args":["😀İstanbul","hello world"],"ok":"Voce esta retomando especificamente a tarefa \"😀İstanbul\". Descricao: hello world.","post":true}
-{"fn":"focoTarefa","args":["{name} has {count} itemsa.b.c","abc"],"ok":"Voce esta retomando especificamente a tarefa \"{name} has {count} itemsa.b.c\". Descricao: abc.","post":true}
-{"fn":"focoTarefa","args":["  padded  ","key_name-1"],"ok":"Voce esta retomando especificamente a tarefa \"padded\". Descricao: key_name-1.","post":true}
-{"fn":"focoTarefa","args":["raß","straße"],"ok":"Voce esta retomando especificamente a tarefa \"raß\". Descricao: straße.","post":true}
-{"fn":"focoTarefa","args":["hello","trailing."],"ok":"Voce esta retomando especificamente a tarefa \"hello\". Descricao: trailing..","post":true}
-{"fn":"focoTarefa","args":["./x/**/*.json","/*.JSON"],"ok":"Voce esta retomando especificamente a tarefa \"./x/**/*.json\". Descricao: /*.JSON.","post":true}
-{"fn":"focoTarefa","args":["a",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"a\".","post":true}
-{"fn":"focoTarefa","args":["{name} has {count} items","{name} has {count} items"],"ok":"Voce esta retomando especificamente a tarefa \"{name} has {count} items\". Descricao: {name} has {count} items.","post":true}
-{"fn":"focoTarefa","args":["tab\tseparated","😀"],"ok":"Voce esta retomando especificamente a tarefa \"tab\tseparated\". Descricao: 😀.","post":true}
-{"fn":"focoTarefa","args":["LEADINGHELL",".leadingHELLO"],"ok":"Voce esta retomando especificamente a tarefa \"LEADINGHELL\". Descricao: .leadingHELLO.","post":true}
-{"fn":"focoTarefa","args":["line1\nline2","e1\n"],"ok":"Voce esta retomando especificamente a tarefa \"line1\nline2\". Descricao: e1.","post":true}
-{"fn":"focoTarefa","args":["./x/**/*.json","trailing."],"ok":"Voce esta retomando especificamente a tarefa \"./x/**/*.json\". Descricao: trailing..","post":true}
-{"fn":"focoTarefa","args":["a..btab\tseparated","straße"],"ok":"Voce esta retomando especificamente a tarefa \"a..btab\tseparated\". Descricao: straße.","post":true}
-{"fn":"focoTarefa","args":["hello worldünïcödé",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"hello worldünïcödé\".","post":true}
-{"fn":"focoTarefa","args":["😀./x/**/*.json","hello world"],"ok":"Voce esta retomando especificamente a tarefa \"😀./x/**/*.json\". Descricao: hello world.","post":true}
-{"fn":"focoTarefa","args":["HELLO",".leadingabc"],"ok":"Voce esta retomando especificamente a tarefa \"HELLO\". Descricao: .leadingabc.","post":true}
-{"fn":"focoTarefa","args":["Hello World","ΣΊΣΥΦΟΣ"],"ok":"Voce esta retomando especificamente a tarefa \"Hello World\". Descricao: ΣΊΣΥΦΟΣ.","post":true}
-{"fn":"focoTarefa","args":["a😀b😀ca:b:c",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"a😀b😀ca:b:c\".","post":true}
-{"fn":"focoTarefa","args":[".leading","line1\nline2"],"ok":"Voce esta retomando especificamente a tarefa \".leading\". Descricao: line1\nline2.","post":true}
-{"fn":"focoTarefa","args":["日本語のテキスト","İstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"日本語のテキスト\". Descricao: İstanbul.","post":true}
-{"fn":"focoTarefa","args":[":  padded  ","abc"],"ok":"Voce esta retomando especificamente a tarefa \":  padded\". Descricao: abc.","post":true}
-{"fn":"focoTarefa","args":["﻿bom","a.b.c"],"ok":"Voce esta retomando especificamente a tarefa \"bom\". Descricao: a.b.c.","post":true}
-{"fn":"focoTarefa","args":["lo","hello"],"ok":"Voce esta retomando especificamente a tarefa \"lo\". Descricao: hello.","post":true}
-{"fn":"focoTarefa","args":["{name} has {count} items  padded  ",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \"{name} has {count} items  padded\".","post":true}
-{"fn":"focoTarefa","args":["  padded  ","./x/**/*.json"],"ok":"Voce esta retomando especificamente a tarefa \"padded\". Descricao: ./x/**/*.json.","post":true}
-{"fn":"focoTarefa","args":["ns:key.pathtab\tseparated","ünïcödéline1\nline2"],"ok":"Voce esta retomando especificamente a tarefa \"ns:key.pathtab\tseparated\". Descricao: ünïcödéline1\nline2.","post":true}
-{"fn":"focoTarefa","args":["  padded  ns:key.path","a:b:c﻿bom"],"ok":"Voce esta retomando especificamente a tarefa \"padded  ns:key.path\". Descricao: a:b:c﻿bom.","post":true}
-{"fn":"focoTarefa","args":["héllo wörld","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"héllo wörld\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["👍🏽 thumbs","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"👍🏽 thumbs\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["日本語","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"日本語\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["é","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"é\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["İstanbul","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"İstanbul\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["straße","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"straße\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["ılık ırmak","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"ılık ırmak\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["👨‍👩‍👧 family","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"👨‍👩‍👧 family\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["a b","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"a b\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["ΣΊΣΥΦΟΣ","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"ΣΊΣΥΦΟΣ\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["a😀b","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"a😀b\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["﻿bom","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"bom\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["a²b x½ y①","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"a²b x½ y①\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["aⅠb Ⅻ","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"aⅠb Ⅻ\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["a𐐀b 𝐀bc","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"a𐐀b 𝐀bc\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["कि ٣٤","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"कि ٣٤\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["Iı İi","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"Iı İi\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["K K k","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"K K k\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["ſ s S","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"ſ s S\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["x‍y 👨‍👩‍👧","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"x‍y 👨‍👩‍👧\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["a b c　d","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"a b c　d\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["١٢٣ ٤٥","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"١٢٣ ٤٥\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["𝟘𝟙 ²³","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"𝟘𝟙 ²³\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["snake_case foo-bar o'neil","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"snake_case foo-bar o'neil\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["ǅungla Ǆ","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"ǅungla Ǆ\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["one\r\ntwo threefour","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"one\r\ntwo threefour\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["café café","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"café café\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":["ΣΑΣ σας ς","src/a/b.tsİstanbul"],"ok":"Voce esta retomando especificamente a tarefa \"ΣΑΣ σας ς\". Descricao: src/a/b.tsİstanbul.","post":true}
-{"fn":"focoTarefa","args":[":",{"$undefined":true}],"ok":"Voce esta retomando especificamente a tarefa \":\".","post":true}
-{"fn":"focoTarefa","args":[":","héllo wörld"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: héllo wörld.","post":true}
-{"fn":"focoTarefa","args":[":","👍🏽 thumbs"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: 👍🏽 thumbs.","post":true}
-{"fn":"focoTarefa","args":[":","日本語"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: 日本語.","post":true}
-{"fn":"focoTarefa","args":[":",""],"ok":"Voce esta retomando especificamente a tarefa \":\".","post":true}
-{"fn":"focoTarefa","args":[":","é"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: é.","post":true}
-{"fn":"focoTarefa","args":[":","İstanbul"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: İstanbul.","post":true}
-{"fn":"focoTarefa","args":[":","straße"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: straße.","post":true}
-{"fn":"focoTarefa","args":[":","ılık ırmak"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: ılık ırmak.","post":true}
-{"fn":"focoTarefa","args":[":","👨‍👩‍👧 family"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: 👨‍👩‍👧 family.","post":true}
-{"fn":"focoTarefa","args":[":","a b"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: a b.","post":true}
-{"fn":"focoTarefa","args":[":","ΣΊΣΥΦΟΣ"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: ΣΊΣΥΦΟΣ.","post":true}
-{"fn":"focoTarefa","args":[":","a😀b"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: a😀b.","post":true}
-{"fn":"focoTarefa","args":[":","a²b x½ y①"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: a²b x½ y①.","post":true}
-{"fn":"focoTarefa","args":[":","aⅠb Ⅻ"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: aⅠb Ⅻ.","post":true}
-{"fn":"focoTarefa","args":[":","a𐐀b 𝐀bc"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: a𐐀b 𝐀bc.","post":true}
-{"fn":"focoTarefa","args":[":","कि ٣٤"],"ok":"Voce esta retomando especificamente a tarefa \":\". Descricao: कि ٣٤.","post":true}
+{"fn":"focoTarefa","args":[":","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \":\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":[".lead",".leading"],"ok":"You are resuming this specific task: \".lead\". Description: .leading.","post":true}
+{"fn":"focoTarefa","args":["a..b","."],"ok":"You are resuming this specific task: \"a..b\". Description: ..","post":true}
+{"fn":"focoTarefa","args":["key","key_name-1😀"],"ok":"You are resuming this specific task: \"key\". Description: key_name-1😀.","post":true}
+{"fn":"focoTarefa","args":["straße","ra"],"ok":"You are resuming this specific task: \"straße\". Description: ra.","post":true}
+{"fn":"focoTarefa","args":["straße",{"$undefined":true}],"ok":"You are resuming this specific task: \"straße\".","post":true}
+{"fn":"focoTarefa","args":[":","﻿bom"],"ok":"You are resuming this specific task: \":\". Description: bom.","post":true}
+{"fn":"focoTarefa","args":[".leading","N"],"ok":"You are resuming this specific task: \".leading\". Description: N.","post":true}
+{"fn":"focoTarefa","args":["abc","b"],"ok":"You are resuming this specific task: \"abc\". Description: b.","post":true}
+{"fn":"focoTarefa","args":["{name} has {count} items","é"],"ok":"You are resuming this specific task: \"{name} has {count} items\". Description: é.","post":true}
+{"fn":"focoTarefa","args":["ΣΊΣΥΦΟΣ","./x/**/*.json"],"ok":"You are resuming this specific task: \"ΣΊΣΥΦΟΣ\". Description: ./x/**/*.json.","post":true}
+{"fn":"focoTarefa","args":["hello world","src/a/b.ts"],"ok":"You are resuming this specific task: \"hello world\". Description: src/a/b.ts.","post":true}
+{"fn":"focoTarefa","args":["tab\tseparated","src/a/b.ts"],"ok":"You are resuming this specific task: \"tab\tseparated\". Description: src/a/b.ts.","post":true}
+{"fn":"focoTarefa","args":["a.b.c",{"$undefined":true}],"ok":"You are resuming this specific task: \"a.b.c\".","post":true}
+{"fn":"focoTarefa","args":["a:b:c","trailing.abc"],"ok":"You are resuming this specific task: \"a:b:c\". Description: trailing.abc.","post":true}
+{"fn":"focoTarefa","args":["ab","straße"],"ok":"You are resuming this specific task: \"ab\". Description: straße.","post":true}
+{"fn":"focoTarefa","args":["src/a/b.ts",{"$undefined":true}],"ok":"You are resuming this specific task: \"src/a/b.ts\".","post":true}
+{"fn":"focoTarefa","args":["﻿bom","straße"],"ok":"You are resuming this specific task: \"bom\". Description: straße.","post":true}
+{"fn":"focoTarefa","args":["trailing.","😀"],"ok":"You are resuming this specific task: \"trailing.\". Description: 😀.","post":true}
+{"fn":"focoTarefa","args":["Hello World",{"$undefined":true}],"ok":"You are resuming this specific task: \"Hello World\".","post":true}
+{"fn":"focoTarefa","args":["a..b","..b"],"ok":"You are resuming this specific task: \"a..b\". Description: ..b.","post":true}
+{"fn":"focoTarefa","args":["hello world./x/**/*.json","key_name-1{name} has {count} items"],"ok":"You are resuming this specific task: \"hello world./x/**/*.json\". Description: key_name-1{name} has {count} items.","post":true}
+{"fn":"focoTarefa","args":["ünïcödé","ns:key.path.leading"],"ok":"You are resuming this specific task: \"ünïcödé\". Description: ns:key.path.leading.","post":true}
+{"fn":"focoTarefa","args":["d","{name} has {count} itemstab\tseparated"],"ok":"You are resuming this specific task: \"d\". Description: {name} has {count} itemstab\tseparated.","post":true}
+{"fn":"focoTarefa","args":["ns:key.path","{name} has {count} items"],"ok":"You are resuming this specific task: \"ns:key.path\". Description: {name} has {count} items.","post":true}
+{"fn":"focoTarefa","args":["a:b:c","日本語のテキスト"],"ok":"You are resuming this specific task: \"a:b:c\". Description: 日本語のテキスト.","post":true}
+{"fn":"focoTarefa","args":["hello","a😀b😀c"],"ok":"You are resuming this specific task: \"hello\". Description: a😀b😀c.","post":true}
+{"fn":"focoTarefa","args":["ns:key.path","hello"],"ok":"You are resuming this specific task: \"ns:key.path\". Description: hello.","post":true}
+{"fn":"focoTarefa","args":["trailing.","abc"],"ok":"You are resuming this specific task: \"trailing.\". Description: abc.","post":true}
+{"fn":"focoTarefa","args":["  padded  ","ΣΊΣΥΦΟΣ{name} has {count} items"],"ok":"You are resuming this specific task: \"padded\". Description: ΣΊΣΥΦΟΣ{name} has {count} items.","post":true}
+{"fn":"focoTarefa","args":["ünïcödé","a😀b😀c"],"ok":"You are resuming this specific task: \"ünïcödé\". Description: a😀b😀c.","post":true}
+{"fn":"focoTarefa","args":["B\tS","tab\tseparated"],"ok":"You are resuming this specific task: \"B\tS\". Description: tab\tseparated.","post":true}
+{"fn":"focoTarefa","args":["Hello World","İstanbul"],"ok":"You are resuming this specific task: \"Hello World\". Description: İstanbul.","post":true}
+{"fn":"focoTarefa","args":["é",{"$undefined":true}],"ok":"You are resuming this specific task: \"é\".","post":true}
+{"fn":"focoTarefa","args":["Hello World","straße"],"ok":"You are resuming this specific task: \"Hello World\". Description: straße.","post":true}
+{"fn":"focoTarefa","args":["straße","HELLO"],"ok":"You are resuming this specific task: \"straße\". Description: HELLO.","post":true}
+{"fn":"focoTarefa","args":["Σ","ΣΊΣΥΦΟΣ"],"ok":"You are resuming this specific task: \"Σ\". Description: ΣΊΣΥΦΟΣ.","post":true}
+{"fn":"focoTarefa","args":["a","a"],"ok":"You are resuming this specific task: \"a\". Description: a.","post":true}
+{"fn":"focoTarefa","args":["é","a.b.c日本語のテキスト"],"ok":"You are resuming this specific task: \"é\". Description: a.b.c日本語のテキスト.","post":true}
+{"fn":"focoTarefa","args":["c","tab\tseparatedünïcödé"],"ok":"You are resuming this specific task: \"c\". Description: tab\tseparatedünïcödé.","post":true}
+{"fn":"focoTarefa","args":["trailing.","{name} has {count} items"],"ok":"You are resuming this specific task: \"trailing.\". Description: {name} has {count} items.","post":true}
+{"fn":"focoTarefa","args":["İstanbul",".leading"],"ok":"You are resuming this specific task: \"İstanbul\". Description: .leading.","post":true}
+{"fn":"focoTarefa","args":["key_name-1","am"],"ok":"You are resuming this specific task: \"key_name-1\". Description: am.","post":true}
+{"fn":"focoTarefa","args":["é",""],"ok":"You are resuming this specific task: \"é\".","post":true}
+{"fn":"focoTarefa","args":["emoji 👍🏽 mix","line1\nline2"],"ok":"You are resuming this specific task: \"emoji 👍🏽 mix\". Description: line1\nline2.","post":true}
+{"fn":"focoTarefa","args":["  padded  abc","straße"],"ok":"You are resuming this specific task: \"padded  abc\". Description: straße.","post":true}
+{"fn":"focoTarefa","args":[".leading.leading",{"$undefined":true}],"ok":"You are resuming this specific task: \".leading.leading\".","post":true}
+{"fn":"focoTarefa","args":["{name} has {count} items日本語のテキスト",""],"ok":"You are resuming this specific task: \"{name} has {count} items日本語のテキスト\".","post":true}
+{"fn":"focoTarefa","args":["a😀b😀c日本語のテキスト","😀c日本"],"ok":"You are resuming this specific task: \"a😀b😀c日本語のテキスト\". Description: 😀c日本.","post":true}
+{"fn":"focoTarefa","args":["ns:key.path","hello world"],"ok":"You are resuming this specific task: \"ns:key.path\". Description: hello world.","post":true}
+{"fn":"focoTarefa","args":["﻿bom","a..b"],"ok":"You are resuming this specific task: \"bom\". Description: a..b.","post":true}
+{"fn":"focoTarefa","args":["a😀b😀c","a"],"ok":"You are resuming this specific task: \"a😀b😀c\". Description: a.","post":true}
+{"fn":"focoTarefa","args":["ünïcödé{name} has {count} items","straße"],"ok":"You are resuming this specific task: \"ünïcödé{name} has {count} items\". Description: straße.","post":true}
+{"fn":"focoTarefa","args":["ab",{"$undefined":true}],"ok":"You are resuming this specific task: \"ab\".","post":true}
+{"fn":"focoTarefa","args":["hello","ΣΊΣΥΦΟΣİstanbul"],"ok":"You are resuming this specific task: \"hello\". Description: ΣΊΣΥΦΟΣİstanbul.","post":true}
+{"fn":"focoTarefa","args":["HELLO",{"$undefined":true}],"ok":"You are resuming this specific task: \"HELLO\".","post":true}
+{"fn":"focoTarefa","args":[".leading","a..bİstanbul"],"ok":"You are resuming this specific task: \".leading\". Description: a..bİstanbul.","post":true}
+{"fn":"focoTarefa","args":["helloa😀b😀c","a"],"ok":"You are resuming this specific task: \"helloa😀b😀c\". Description: a.","post":true}
+{"fn":"focoTarefa","args":["src/a/b.ts","trailing."],"ok":"You are resuming this specific task: \"src/a/b.ts\". Description: trailing..","post":true}
+{"fn":"focoTarefa","args":["a","key_name-1"],"ok":"You are resuming this specific task: \"a\". Description: key_name-1.","post":true}
+{"fn":"focoTarefa","args":["ns:key.path",{"$undefined":true}],"ok":"You are resuming this specific task: \"ns:key.path\".","post":true}
+{"fn":"focoTarefa","args":["😀İstanbul","é"],"ok":"You are resuming this specific task: \"😀İstanbul\". Description: é.","post":true}
+{"fn":"focoTarefa","args":["abc","İstanbul"],"ok":"You are resuming this specific task: \"abc\". Description: İstanbul.","post":true}
+{"fn":"focoTarefa","args":["abctab\tseparated","hellohello"],"ok":"You are resuming this specific task: \"abctab\tseparated\". Description: hellohello.","post":true}
+{"fn":"focoTarefa","args":["./x/**/*.json",":"],"ok":"You are resuming this specific task: \"./x/**/*.json\". Description: :.","post":true}
+{"fn":"focoTarefa","args":["ns:key.path","ns:key"],"ok":"You are resuming this specific task: \"ns:key.path\". Description: ns:key.","post":true}
+{"fn":"focoTarefa","args":["  padded  ","hello world"],"ok":"You are resuming this specific task: \"padded\". Description: hello world.","post":true}
+{"fn":"focoTarefa","args":["line1\nline2a:b:c","key_name-1HELLO"],"ok":"You are resuming this specific task: \"line1\nline2a:b:c\". Description: key_name-1HELLO.","post":true}
+{"fn":"focoTarefa","args":["a:b:c",{"$undefined":true}],"ok":"You are resuming this specific task: \"a:b:c\".","post":true}
+{"fn":"focoTarefa","args":["r","straße"],"ok":"You are resuming this specific task: \"r\". Description: straße.","post":true}
+{"fn":"focoTarefa","args":["a.b.c","HELLO😀"],"ok":"You are resuming this specific task: \"a.b.c\". Description: HELLO😀.","post":true}
+{"fn":"focoTarefa","args":["straßetab\tseparated",{"$undefined":true}],"ok":"You are resuming this specific task: \"straßetab\tseparated\".","post":true}
+{"fn":"focoTarefa","args":["a:b:c","İstanbul"],"ok":"You are resuming this specific task: \"a:b:c\". Description: İstanbul.","post":true}
+{"fn":"focoTarefa","args":["ab","ünïcödé"],"ok":"You are resuming this specific task: \"ab\". Description: ünïcödé.","post":true}
+{"fn":"focoTarefa","args":["emoji 👍🏽 mix",{"$undefined":true}],"ok":"You are resuming this specific task: \"emoji 👍🏽 mix\".","post":true}
+{"fn":"focoTarefa","args":["ns:key.pathünïcödé",{"$undefined":true}],"ok":"You are resuming this specific task: \"ns:key.pathünïcödé\".","post":true}
+{"fn":"focoTarefa","args":["😀","😀"],"ok":"You are resuming this specific task: \"😀\". Description: 😀.","post":true}
+{"fn":"focoTarefa","args":["日本語のテキスト",{"$undefined":true}],"ok":"You are resuming this specific task: \"日本語のテキスト\".","post":true}
+{"fn":"focoTarefa","args":[".leading","é"],"ok":"You are resuming this specific task: \".leading\". Description: é.","post":true}
+{"fn":"focoTarefa","args":["İstanbul",":hello world"],"ok":"You are resuming this specific task: \"İstanbul\". Description: :hello world.","post":true}
+{"fn":"focoTarefa","args":["a😀b😀c",{"$undefined":true}],"ok":"You are resuming this specific task: \"a😀b😀c\".","post":true}
+{"fn":"focoTarefa","args":["abc","a.b.c"],"ok":"You are resuming this specific task: \"abc\". Description: a.b.c.","post":true}
+{"fn":"focoTarefa","args":["",":日本語のテキスト"],"ok":"You are resuming this specific task: \"\". Description: :日本語のテキスト.","post":true}
+{"fn":"focoTarefa","args":["hello world","﻿bom"],"ok":"You are resuming this specific task: \"hello world\". Description: bom.","post":true}
+{"fn":"focoTarefa","args":["é",".leading"],"ok":"You are resuming this specific task: \"é\". Description: .leading.","post":true}
+{"fn":"focoTarefa","args":["スト","日本語のテキスト"],"ok":"You are resuming this specific task: \"スト\". Description: 日本語のテキスト.","post":true}
+{"fn":"focoTarefa","args":["abc",{"$undefined":true}],"ok":"You are resuming this specific task: \"abc\".","post":true}
+{"fn":"focoTarefa","args":["a:b:cab","straßesrc/a/b.ts"],"ok":"You are resuming this specific task: \"a:b:cab\". Description: straßesrc/a/b.ts.","post":true}
+{"fn":"focoTarefa","args":["abcemoji 👍🏽 mix",{"$undefined":true}],"ok":"You are resuming this specific task: \"abcemoji 👍🏽 mix\".","post":true}
+{"fn":"focoTarefa","args":["a","hello"],"ok":"You are resuming this specific task: \"a\". Description: hello.","post":true}
+{"fn":"focoTarefa","args":["﻿bom","{name} has {count} items"],"ok":"You are resuming this specific task: \"bom\". Description: {name} has {count} items.","post":true}
+{"fn":"focoTarefa","args":["key_name-1",{"$undefined":true}],"ok":"You are resuming this specific task: \"key_name-1\".","post":true}
+{"fn":"focoTarefa","args":["ΣΊΣΥΦΟΣtab\tseparated",{"$undefined":true}],"ok":"You are resuming this specific task: \"ΣΊΣΥΦΟΣtab\tseparated\".","post":true}
+{"fn":"focoTarefa","args":["./x/**/*.json",{"$undefined":true}],"ok":"You are resuming this specific task: \"./x/**/*.json\".","post":true}
+{"fn":"focoTarefa","args":["key_name-1","abc"],"ok":"You are resuming this specific task: \"key_name-1\". Description: abc.","post":true}
+{"fn":"focoTarefa","args":["a","tab\tseparated"],"ok":"You are resuming this specific task: \"a\". Description: tab\tseparated.","post":true}
+{"fn":"focoTarefa","args":["./x/**/*.json😀","a:b:c"],"ok":"You are resuming this specific task: \"./x/**/*.json😀\". Description: a:b:c.","post":true}
+{"fn":"focoTarefa","args":["﻿bom","o"],"ok":"You are resuming this specific task: \"bom\". Description: o.","post":true}
+{"fn":"focoTarefa","args":["hello","hello world"],"ok":"You are resuming this specific task: \"hello\". Description: hello world.","post":true}
+{"fn":"focoTarefa","args":["hello",{"$undefined":true}],"ok":"You are resuming this specific task: \"hello\".","post":true}
+{"fn":"focoTarefa","args":[":日本語のテキスト",{"$undefined":true}],"ok":"You are resuming this specific task: \":日本語のテキスト\".","post":true}
+{"fn":"focoTarefa","args":["é","line1\nline2﻿bom"],"ok":"You are resuming this specific task: \"é\". Description: line1\nline2﻿bom.","post":true}
+{"fn":"focoTarefa","args":["abc","hello"],"ok":"You are resuming this specific task: \"abc\". Description: hello.","post":true}
+{"fn":"focoTarefa","args":["line1\nline2","İstanbul"],"ok":"You are resuming this specific task: \"line1\nline2\". Description: İstanbul.","post":true}
+{"fn":"focoTarefa","args":["src/a/b.ts","İstanbul"],"ok":"You are resuming this specific task: \"src/a/b.ts\". Description: İstanbul.","post":true}
+{"fn":"focoTarefa","args":["tab\tseparated",{"$undefined":true}],"ok":"You are resuming this specific task: \"tab\tseparated\".","post":true}
+{"fn":"focoTarefa","args":["a😀b😀cHELLO","hello"],"ok":"You are resuming this specific task: \"a😀b😀cHELLO\". Description: hello.","post":true}
+{"fn":"focoTarefa","args":["aabc","ünïcödé"],"ok":"You are resuming this specific task: \"aabc\". Description: ünïcödé.","post":true}
+{"fn":"focoTarefa","args":["hello worldHELLO","  padded  "],"ok":"You are resuming this specific task: \"hello worldHELLO\". Description: padded.","post":true}
+{"fn":"focoTarefa","args":["é","É"],"ok":"You are resuming this specific task: \"é\". Description: É.","post":true}
+{"fn":"focoTarefa","args":["ab","ab"],"ok":"You are resuming this specific task: \"ab\". Description: ab.","post":true}
+{"fn":"focoTarefa","args":["rc/a/b.ts","src/a/b.ts"],"ok":"You are resuming this specific task: \"rc/a/b.ts\". Description: src/a/b.ts.","post":true}
+{"fn":"focoTarefa","args":["ünïcödé","ab"],"ok":"You are resuming this specific task: \"ünïcödé\". Description: ab.","post":true}
+{"fn":"focoTarefa","args":["moji ","helloemoji 👍🏽 mix"],"ok":"You are resuming this specific task: \"moji\". Description: helloemoji 👍🏽 mix.","post":true}
+{"fn":"focoTarefa","args":["ΣΊΣΥΦΟΣ日本語のテキスト","テキ"],"ok":"You are resuming this specific task: \"ΣΊΣΥΦΟΣ日本語のテキスト\". Description: テキ.","post":true}
+{"fn":"focoTarefa","args":["日本語のテキスト","キスト"],"ok":"You are resuming this specific task: \"日本語のテキスト\". Description: キスト.","post":true}
+{"fn":"focoTarefa","args":["é",":"],"ok":"You are resuming this specific task: \"é\". Description: :.","post":true}
+{"fn":"focoTarefa","args":["﻿bom","İstanbul"],"ok":"You are resuming this specific task: \"bom\". Description: İstanbul.","post":true}
+{"fn":"focoTarefa","args":["﻿bom","ünïcödé"],"ok":"You are resuming this specific task: \"bom\". Description: ünïcödé.","post":true}
+{"fn":"focoTarefa","args":["./x/**/*.json","ΣΊΣΥΦΟΣ"],"ok":"You are resuming this specific task: \"./x/**/*.json\". Description: ΣΊΣΥΦΟΣ.","post":true}
+{"fn":"focoTarefa","args":[".leading.leading","key_name-1hello world"],"ok":"You are resuming this specific task: \".leading.leading\". Description: key_name-1hello world.","post":true}
+{"fn":"focoTarefa","args":["abc","c"],"ok":"You are resuming this specific task: \"abc\". Description: c.","post":true}
+{"fn":"focoTarefa","args":["line1\nline2tab\tseparated","ΣΊΣΥΦΟΣ"],"ok":"You are resuming this specific task: \"line1\nline2tab\tseparated\". Description: ΣΊΣΥΦΟΣ.","post":true}
+{"fn":"focoTarefa","args":["ns:key.path",".leading"],"ok":"You are resuming this specific task: \"ns:key.path\". Description: .leading.","post":true}
+{"fn":"focoTarefa","args":["{name} has {count} itemsünïcödé","日本語のテキストline1\nline2"],"ok":"You are resuming this specific task: \"{name} has {count} itemsünïcödé\". Description: 日本語のテキストline1\nline2.","post":true}
+{"fn":"focoTarefa","args":["om","﻿bom"],"ok":"You are resuming this specific task: \"om\". Description: bom.","post":true}
+{"fn":"focoTarefa","args":[":","hello"],"ok":"You are resuming this specific task: \":\". Description: hello.","post":true}
+{"fn":"focoTarefa","args":["a:b:cHELLO",".leading"],"ok":"You are resuming this specific task: \"a:b:cHELLO\". Description: .leading.","post":true}
+{"fn":"focoTarefa","args":["src/a/b.tsa😀b😀c",":"],"ok":"You are resuming this specific task: \"src/a/b.tsa😀b😀c\". Description: :.","post":true}
+{"fn":"focoTarefa","args":["line1\nline2HELLO",{"$undefined":true}],"ok":"You are resuming this specific task: \"line1\nline2HELLO\".","post":true}
+{"fn":"focoTarefa","args":["HELLO","L"],"ok":"You are resuming this specific task: \"HELLO\". Description: L.","post":true}
+{"fn":"focoTarefa","args":["Hello World",":"],"ok":"You are resuming this specific task: \"Hello World\". Description: :.","post":true}
+{"fn":"focoTarefa","args":["a:b:c","﻿bomline1\nline2"],"ok":"You are resuming this specific task: \"a:b:c\". Description: bomline1\nline2.","post":true}
+{"fn":"focoTarefa","args":["İstanbul",{"$undefined":true}],"ok":"You are resuming this specific task: \"İstanbul\".","post":true}
+{"fn":"focoTarefa","args":["src/a/b.ts","a"],"ok":"You are resuming this specific task: \"src/a/b.ts\". Description: a.","post":true}
+{"fn":"focoTarefa","args":["","a..b"],"ok":"You are resuming this specific task: \"\". Description: a..b.","post":true}
+{"fn":"focoTarefa","args":["emoji 👍🏽 mix",":"],"ok":"You are resuming this specific task: \"emoji 👍🏽 mix\". Description: :.","post":true}
+{"fn":"focoTarefa","args":["HELLO","a.b.c"],"ok":"You are resuming this specific task: \"HELLO\". Description: a.b.c.","post":true}
+{"fn":"focoTarefa","args":["a:b:c","HELLOline1\nline2"],"ok":"You are resuming this specific task: \"a:b:c\". Description: HELLOline1\nline2.","post":true}
+{"fn":"focoTarefa","args":["HELLO","ΣΊΣΥΦΟΣ"],"ok":"You are resuming this specific task: \"HELLO\". Description: ΣΊΣΥΦΟΣ.","post":true}
+{"fn":"focoTarefa","args":["straße","tab\tseparatedabc"],"ok":"You are resuming this specific task: \"straße\". Description: tab\tseparatedabc.","post":true}
+{"fn":"focoTarefa","args":["a😀b😀c","hello world"],"ok":"You are resuming this specific task: \"a😀b😀c\". Description: hello world.","post":true}
+{"fn":"focoTarefa","args":["hello world",{"$undefined":true}],"ok":"You are resuming this specific task: \"hello world\".","post":true}
+{"fn":"focoTarefa","args":["emoji 👍🏽 mix","﻿bom"],"ok":"You are resuming this specific task: \"emoji 👍🏽 mix\". Description: bom.","post":true}
+{"fn":"focoTarefa","args":[".C","a.b.c"],"ok":"You are resuming this specific task: \".C\". Description: a.b.c.","post":true}
+{"fn":"focoTarefa","args":["","é"],"ok":"You are resuming this specific task: \"\". Description: é.","post":true}
+{"fn":"focoTarefa","args":["helloHello World","OHEL"],"ok":"You are resuming this specific task: \"helloHello World\". Description: OHEL.","post":true}
+{"fn":"focoTarefa","args":["SS","straße"],"ok":"You are resuming this specific task: \"SS\". Description: straße.","post":true}
+{"fn":"focoTarefa","args":["tab\tseparated","hello world"],"ok":"You are resuming this specific task: \"tab\tseparated\". Description: hello world.","post":true}
+{"fn":"focoTarefa","args":["ünïcödé","İstanbul"],"ok":"You are resuming this specific task: \"ünïcödé\". Description: İstanbul.","post":true}
+{"fn":"focoTarefa","args":["straße","{name} has {count} items"],"ok":"You are resuming this specific task: \"straße\". Description: {name} has {count} items.","post":true}
+{"fn":"focoTarefa","args":["é","hello worldé"],"ok":"You are resuming this specific task: \"é\". Description: hello worldé.","post":true}
+{"fn":"focoTarefa","args":["","  padded  "],"ok":"You are resuming this specific task: \"\". Description: padded.","post":true}
+{"fn":"focoTarefa","args":["tab\tseparated","line1\nline2line1\nline2"],"ok":"You are resuming this specific task: \"tab\tseparated\". Description: line1\nline2line1\nline2.","post":true}
+{"fn":"focoTarefa","args":["HELLO","hello"],"ok":"You are resuming this specific task: \"HELLO\". Description: hello.","post":true}
+{"fn":"focoTarefa","args":["ünïcödé",{"$undefined":true}],"ok":"You are resuming this specific task: \"ünïcödé\".","post":true}
+{"fn":"focoTarefa","args":["trailing.",{"$undefined":true}],"ok":"You are resuming this specific task: \"trailing.\".","post":true}
+{"fn":"focoTarefa","args":["İstanbul","ahello"],"ok":"You are resuming this specific task: \"İstanbul\". Description: ahello.","post":true}
+{"fn":"focoTarefa","args":["line1\nline2","Hello World"],"ok":"You are resuming this specific task: \"line1\nline2\". Description: Hello World.","post":true}
+{"fn":"focoTarefa","args":["straße日本語のテキスト",":  padded  "],"ok":"You are resuming this specific task: \"straße日本語のテキスト\". Description: :  padded.","post":true}
+{"fn":"focoTarefa","args":["日本語のテキストé","straße"],"ok":"You are resuming this specific task: \"日本語のテキストé\". Description: straße.","post":true}
+{"fn":"focoTarefa","args":["ΣΊΣΥΦΟΣ","{name} has {count} itemsa.b.c"],"ok":"You are resuming this specific task: \"ΣΊΣΥΦΟΣ\". Description: {name} has {count} itemsa.b.c.","post":true}
+{"fn":"focoTarefa","args":["","a.b.c"],"ok":"You are resuming this specific task: \"\". Description: a.b.c.","post":true}
+{"fn":"focoTarefa","args":["İstanbul","a😀b😀c"],"ok":"You are resuming this specific task: \"İstanbul\". Description: a😀b😀c.","post":true}
+{"fn":"focoTarefa","args":["ünïcödé","{name} has {count} itemsé"],"ok":"You are resuming this specific task: \"ünïcödé\". Description: {name} has {count} itemsé.","post":true}
+{"fn":"focoTarefa","args":["trailing.","tab\tseparated"],"ok":"You are resuming this specific task: \"trailing.\". Description: tab\tseparated.","post":true}
+{"fn":"focoTarefa","args":[".leading","hellohello world"],"ok":"You are resuming this specific task: \".leading\". Description: hellohello world.","post":true}
+{"fn":"focoTarefa","args":["  padded  ","{name} has {count} items{name} has {count} items"],"ok":"You are resuming this specific task: \"padded\". Description: {name} has {count} items{name} has {count} items.","post":true}
+{"fn":"focoTarefa","args":["a.b.c","a😀b😀c"],"ok":"You are resuming this specific task: \"a.b.c\". Description: a😀b😀c.","post":true}
+{"fn":"focoTarefa","args":[".leadingtab\tseparated",{"$undefined":true}],"ok":"You are resuming this specific task: \".leadingtab\tseparated\".","post":true}
+{"fn":"focoTarefa","args":[".leading","Hello Worldstraße"],"ok":"You are resuming this specific task: \".leading\". Description: Hello Worldstraße.","post":true}
+{"fn":"focoTarefa","args":["ns:key.path","straßeemoji 👍🏽 mix"],"ok":"You are resuming this specific task: \"ns:key.path\". Description: straßeemoji 👍🏽 mix.","post":true}
+{"fn":"focoTarefa","args":["a.b.c{name} has {count} items",{"$undefined":true}],"ok":"You are resuming this specific task: \"a.b.c{name} has {count} items\".","post":true}
+{"fn":"focoTarefa","args":["😀İstanbul","hello world"],"ok":"You are resuming this specific task: \"😀İstanbul\". Description: hello world.","post":true}
+{"fn":"focoTarefa","args":["{name} has {count} itemsa.b.c","abc"],"ok":"You are resuming this specific task: \"{name} has {count} itemsa.b.c\". Description: abc.","post":true}
+{"fn":"focoTarefa","args":["  padded  ","key_name-1"],"ok":"You are resuming this specific task: \"padded\". Description: key_name-1.","post":true}
+{"fn":"focoTarefa","args":["raß","straße"],"ok":"You are resuming this specific task: \"raß\". Description: straße.","post":true}
+{"fn":"focoTarefa","args":["hello","trailing."],"ok":"You are resuming this specific task: \"hello\". Description: trailing..","post":true}
+{"fn":"focoTarefa","args":["./x/**/*.json","/*.JSON"],"ok":"You are resuming this specific task: \"./x/**/*.json\". Description: /*.JSON.","post":true}
+{"fn":"focoTarefa","args":["a",{"$undefined":true}],"ok":"You are resuming this specific task: \"a\".","post":true}
+{"fn":"focoTarefa","args":["{name} has {count} items","{name} has {count} items"],"ok":"You are resuming this specific task: \"{name} has {count} items\". Description: {name} has {count} items.","post":true}
+{"fn":"focoTarefa","args":["tab\tseparated","😀"],"ok":"You are resuming this specific task: \"tab\tseparated\". Description: 😀.","post":true}
+{"fn":"focoTarefa","args":["LEADINGHELL",".leadingHELLO"],"ok":"You are resuming this specific task: \"LEADINGHELL\". Description: .leadingHELLO.","post":true}
+{"fn":"focoTarefa","args":["line1\nline2","e1\n"],"ok":"You are resuming this specific task: \"line1\nline2\". Description: e1.","post":true}
+{"fn":"focoTarefa","args":["./x/**/*.json","trailing."],"ok":"You are resuming this specific task: \"./x/**/*.json\". Description: trailing..","post":true}
+{"fn":"focoTarefa","args":["a..btab\tseparated","straße"],"ok":"You are resuming this specific task: \"a..btab\tseparated\". Description: straße.","post":true}
+{"fn":"focoTarefa","args":["hello worldünïcödé",{"$undefined":true}],"ok":"You are resuming this specific task: \"hello worldünïcödé\".","post":true}
+{"fn":"focoTarefa","args":["😀./x/**/*.json","hello world"],"ok":"You are resuming this specific task: \"😀./x/**/*.json\". Description: hello world.","post":true}
+{"fn":"focoTarefa","args":["HELLO",".leadingabc"],"ok":"You are resuming this specific task: \"HELLO\". Description: .leadingabc.","post":true}
+{"fn":"focoTarefa","args":["Hello World","ΣΊΣΥΦΟΣ"],"ok":"You are resuming this specific task: \"Hello World\". Description: ΣΊΣΥΦΟΣ.","post":true}
+{"fn":"focoTarefa","args":["a😀b😀ca:b:c",{"$undefined":true}],"ok":"You are resuming this specific task: \"a😀b😀ca:b:c\".","post":true}
+{"fn":"focoTarefa","args":[".leading","line1\nline2"],"ok":"You are resuming this specific task: \".leading\". Description: line1\nline2.","post":true}
+{"fn":"focoTarefa","args":["日本語のテキスト","İstanbul"],"ok":"You are resuming this specific task: \"日本語のテキスト\". Description: İstanbul.","post":true}
+{"fn":"focoTarefa","args":[":  padded  ","abc"],"ok":"You are resuming this specific task: \":  padded\". Description: abc.","post":true}
+{"fn":"focoTarefa","args":["﻿bom","a.b.c"],"ok":"You are resuming this specific task: \"bom\". Description: a.b.c.","post":true}
+{"fn":"focoTarefa","args":["lo","hello"],"ok":"You are resuming this specific task: \"lo\". Description: hello.","post":true}
+{"fn":"focoTarefa","args":["{name} has {count} items  padded  ",{"$undefined":true}],"ok":"You are resuming this specific task: \"{name} has {count} items  padded\".","post":true}
+{"fn":"focoTarefa","args":["  padded  ","./x/**/*.json"],"ok":"You are resuming this specific task: \"padded\". Description: ./x/**/*.json.","post":true}
+{"fn":"focoTarefa","args":["ns:key.pathtab\tseparated","ünïcödéline1\nline2"],"ok":"You are resuming this specific task: \"ns:key.pathtab\tseparated\". Description: ünïcödéline1\nline2.","post":true}
+{"fn":"focoTarefa","args":["  padded  ns:key.path","a:b:c﻿bom"],"ok":"You are resuming this specific task: \"padded  ns:key.path\". Description: a:b:c﻿bom.","post":true}
+{"fn":"focoTarefa","args":["héllo wörld","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"héllo wörld\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["👍🏽 thumbs","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"👍🏽 thumbs\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["日本語","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"日本語\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["é","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"é\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["İstanbul","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"İstanbul\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["straße","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"straße\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["ılık ırmak","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"ılık ırmak\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["👨‍👩‍👧 family","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"👨‍👩‍👧 family\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["a b","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"a b\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["ΣΊΣΥΦΟΣ","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"ΣΊΣΥΦΟΣ\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["a😀b","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"a😀b\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["﻿bom","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"bom\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["a²b x½ y①","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"a²b x½ y①\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["aⅠb Ⅻ","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"aⅠb Ⅻ\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["a𐐀b 𝐀bc","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"a𐐀b 𝐀bc\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["कि ٣٤","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"कि ٣٤\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["Iı İi","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"Iı İi\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["K K k","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"K K k\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["ſ s S","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"ſ s S\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["x‍y 👨‍👩‍👧","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"x‍y 👨‍👩‍👧\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["a b c　d","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"a b c　d\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["١٢٣ ٤٥","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"١٢٣ ٤٥\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["𝟘𝟙 ²³","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"𝟘𝟙 ²³\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["snake_case foo-bar o'neil","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"snake_case foo-bar o'neil\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["ǅungla Ǆ","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"ǅungla Ǆ\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["one\r\ntwo threefour","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"one\r\ntwo threefour\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["café café","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"café café\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":["ΣΑΣ σας ς","src/a/b.tsİstanbul"],"ok":"You are resuming this specific task: \"ΣΑΣ σας ς\". Description: src/a/b.tsİstanbul.","post":true}
+{"fn":"focoTarefa","args":[":",{"$undefined":true}],"ok":"You are resuming this specific task: \":\".","post":true}
+{"fn":"focoTarefa","args":[":","héllo wörld"],"ok":"You are resuming this specific task: \":\". Description: héllo wörld.","post":true}
+{"fn":"focoTarefa","args":[":","👍🏽 thumbs"],"ok":"You are resuming this specific task: \":\". Description: 👍🏽 thumbs.","post":true}
+{"fn":"focoTarefa","args":[":","日本語"],"ok":"You are resuming this specific task: \":\". Description: 日本語.","post":true}
+{"fn":"focoTarefa","args":[":",""],"ok":"You are resuming this specific task: \":\".","post":true}
+{"fn":"focoTarefa","args":[":","é"],"ok":"You are resuming this specific task: \":\". Description: é.","post":true}
+{"fn":"focoTarefa","args":[":","İstanbul"],"ok":"You are resuming this specific task: \":\". Description: İstanbul.","post":true}
+{"fn":"focoTarefa","args":[":","straße"],"ok":"You are resuming this specific task: \":\". Description: straße.","post":true}
+{"fn":"focoTarefa","args":[":","ılık ırmak"],"ok":"You are resuming this specific task: \":\". Description: ılık ırmak.","post":true}
+{"fn":"focoTarefa","args":[":","👨‍👩‍👧 family"],"ok":"You are resuming this specific task: \":\". Description: 👨‍👩‍👧 family.","post":true}
+{"fn":"focoTarefa","args":[":","a b"],"ok":"You are resuming this specific task: \":\". Description: a b.","post":true}
+{"fn":"focoTarefa","args":[":","ΣΊΣΥΦΟΣ"],"ok":"You are resuming this specific task: \":\". Description: ΣΊΣΥΦΟΣ.","post":true}
+{"fn":"focoTarefa","args":[":","a😀b"],"ok":"You are resuming this specific task: \":\". Description: a😀b.","post":true}
+{"fn":"focoTarefa","args":[":","a²b x½ y①"],"ok":"You are resuming this specific task: \":\". Description: a²b x½ y①.","post":true}
+{"fn":"focoTarefa","args":[":","aⅠb Ⅻ"],"ok":"You are resuming this specific task: \":\". Description: aⅠb Ⅻ.","post":true}
+{"fn":"focoTarefa","args":[":","a𐐀b 𝐀bc"],"ok":"You are resuming this specific task: \":\". Description: a𐐀b 𝐀bc.","post":true}
+{"fn":"focoTarefa","args":[":","कि ٣٤"],"ok":"You are resuming this specific task: \":\". Description: कि ٣٤.","post":true}
 {"fn":"shouldDo","args":["é",{"frequency":"monthly","everyX":{"$num":"-Infinity"},"startDate":"a:b:cHELLO","repeatDays":["a..b","ünïcödé"]}],"ok":false,"post":true}
 {"fn":"shouldDo","args":["hello worldline1\nline2",{}],"ok":{"$undefined":true},"post":true}
 {"fn":"shouldDo","args":["ab",{"frequency":"monthly","everyX":{"$num":"NaN"},"startDate":":","repeatDays":["src/a/b.tsa","  padded  "]}],"ok":false,"post":true}
@@ -11553,11 +11553,11 @@
 {"fn":"montarConteudoFocoPs1","args":[{"pid":"12"}],"error":"montarConteudoFocoPs1: PID inválido (12)","error_type":"Error","post":true}
 {"fn":"montarConteudoFocoPs1","args":[{}],"error":"montarConteudoFocoPs1: PID inválido (undefined)","error_type":"Error","post":true}
 {"fn":"montarConteudoFocoPs1","args":[{"pid":null}],"error":"montarConteudoFocoPs1: PID inválido (null)","error_type":"Error","post":true}
-{"fn":"focoTarefa","args":["Revisar pedido 12/2026",null],"ok":"Voce esta retomando especificamente a tarefa \"Revisar pedido 12/2026\".","post":true}
-{"fn":"focoTarefa","args":["  Revisar pedido  ","  Conferir anexos e prazos.  "],"ok":"Voce esta retomando especificamente a tarefa \"Revisar pedido\". Descricao: Conferir anexos e prazos..","post":true}
-{"fn":"focoTarefa","args":["Titulo",""],"ok":"Voce esta retomando especificamente a tarefa \"Titulo\".","post":true}
-{"fn":"focoTarefa","args":["Titulo","   "],"ok":"Voce esta retomando especificamente a tarefa \"Titulo\".","post":true}
-{"fn":"focoTarefa","args":["","desc"],"ok":"Voce esta retomando especificamente a tarefa \"\". Descricao: desc.","post":true}
+{"fn":"focoTarefa","args":["Revisar pedido 12/2026",null],"ok":"You are resuming this specific task: \"Revisar pedido 12/2026\".","post":true}
+{"fn":"focoTarefa","args":["  Revisar pedido  ","  Conferir anexos e prazos.  "],"ok":"You are resuming this specific task: \"Revisar pedido\". Description: Conferir anexos e prazos..","post":true}
+{"fn":"focoTarefa","args":["Titulo",""],"ok":"You are resuming this specific task: \"Titulo\".","post":true}
+{"fn":"focoTarefa","args":["Titulo","   "],"ok":"You are resuming this specific task: \"Titulo\".","post":true}
+{"fn":"focoTarefa","args":["","desc"],"ok":"You are resuming this specific task: \"\". Description: desc.","post":true}
 {"fn":"parsearPidDoSidecar","args":["4321\r\n"],"ok":4321,"post":true}
 {"fn":"parsearPidDoSidecar","args":["  77  "],"ok":77,"post":true}
 {"fn":"parsearPidDoSidecar","args":["0"],"ok":null,"post":true}

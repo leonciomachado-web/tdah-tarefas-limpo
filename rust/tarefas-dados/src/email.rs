@@ -93,10 +93,48 @@ pub async fn buscar(pool: &SqlitePool, id: &str) -> Resultado<Option<EmailDigest
 
 /// `marcarEmailDigestItemRevisado` (o modelo não tem `updatedAt`).
 pub async fn marcar_revisado(pool: &SqlitePool, id: &str) -> Resultado<EmailDigestItem> {
-    sqlx::query_as::<_, EmailDigestItem>(r#"UPDATE "EmailDigestItem" SET "status" = 'revisado' WHERE "id" = ? RETURNING *"#)
+    mudar_status(pool, id, "revisado").await
+}
+
+/// `revisado` ou, no Desfazer da tela, de volta a `pendente`.
+pub async fn mudar_status(pool: &SqlitePool, id: &str, status: &str) -> Resultado<EmailDigestItem> {
+    sqlx::query_as::<_, EmailDigestItem>(r#"UPDATE "EmailDigestItem" SET "status" = ? WHERE "id" = ? RETURNING *"#)
+        .bind(status)
         .bind(id)
         .fetch_optional(pool)
         .await
         .map_err(Erro::de_sqlx)?
         .ok_or_else(|| Erro::NaoEncontrado(format!("EmailDigestItem {id}")))
+}
+
+/// Muda vários de uma vez, numa transação só. Devolve os ids que mudaram de fato.
+pub async fn mudar_status_lote(pool: &SqlitePool, ids: &[String], status: &str) -> Resultado<Vec<String>> {
+    let mut tx = pool.begin().await.map_err(Erro::de_sqlx)?;
+    let mut mudados = Vec::new();
+    for parte in ids.chunks(500) {
+        let mut qb = QueryBuilder::<Sqlite>::new(r#"UPDATE "EmailDigestItem" SET "status" = "#);
+        qb.push_bind(status).push(r#" WHERE "status" <> "#).push_bind(status).push(r#" AND "id" IN ("#);
+        let mut lista = qb.separated(", ");
+        for id in parte {
+            lista.push_bind(id);
+        }
+        qb.push(r#") RETURNING "id""#);
+        let novos: Vec<(String,)> = qb.build_query_as().fetch_all(&mut *tx).await.map_err(Erro::de_sqlx)?;
+        mudados.extend(novos.into_iter().map(|(id,)| id));
+    }
+    tx.commit().await.map_err(Erro::de_sqlx)?;
+    Ok(mudados)
+}
+
+/// O que foi classificado como "ignorar" e ninguém viu até `antes` passa a "revisado". Nada é apagado.
+pub async fn revisar_ignorados(pool: &SqlitePool, antes: Ms) -> Resultado<u64> {
+    sqlx::query(
+        r#"UPDATE "EmailDigestItem" SET "status" = 'revisado'
+           WHERE "classificacao" = 'ignorar' AND "status" = 'pendente' AND "recebidoEm" < ?"#,
+    )
+    .bind(antes)
+    .execute(pool)
+    .await
+    .map(|r| r.rows_affected())
+    .map_err(Erro::de_sqlx)
 }

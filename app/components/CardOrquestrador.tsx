@@ -29,8 +29,8 @@ export function LinhaAtividade({ a, agora }: { a: Atividade; agora: number }) {
     const ha = tempoNaColuna(a.ultimaFerramentaEm ?? a.ultimaAtividadeEm, agora);
     partes.push(ha ? `${a.ultimaFerramenta} (${ha})` : a.ultimaFerramenta);
   }
-  if (a.ferramentas != null) partes.push(`${a.ferramentas} ferramentas`);
-  if (a.duracaoMs != null) partes.push(`durou ${Math.round(a.duracaoMs / 60_000)} min`);
+  if (a.ferramentas != null) partes.push(`${a.ferramentas} tools`);
+  if (a.duracaoMs != null) partes.push(`took ${Math.round(a.duracaoMs / 60_000)} min`);
   return <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: cor }}>{partes.join(" · ")}</div>;
 }
 
@@ -61,18 +61,18 @@ export interface ItemQuadro {
 }
 
 const ROTULO_GRUPO: Record<string, string> = {
-  "1": "Grupo 1",
-  "2": "Grupo 2",
-  "3": "Grupo 3",
-  no_dia: "No dia",
-  fora: "Fora",
+  "1": "Group 1",
+  "2": "Group 2",
+  "3": "Group 3",
+  no_dia: "On the day",
+  fora: "Out",
 };
 
 export function tempoNaColuna(desde: string, agora: number): string {
   const ms = agora - new Date(desde).getTime();
   if (!Number.isFinite(ms) || ms < 0) return "";
   const min = Math.floor(ms / 60_000);
-  if (min < 1) return "agora";
+  if (min < 1) return "now";
   if (min < 60) return `${min} min`;
   const h = Math.floor(min / 60);
   return h < 24 ? `${h} h ${min % 60} min` : `${Math.floor(h / 24)} d`;
@@ -139,8 +139,8 @@ export default function CardOrquestrador({
       <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
         <span style={SELO}>{ROTULO_GRUPO[item.grupo] ?? item.grupo}</span>
         {item.onda != null && <span style={SELO}>onda {item.onda}</span>}
-        {decidiu && <span style={{ ...SELO, color: CORES.roxo, borderColor: CORES.roxo }}>Decidi por você</span>}
-        {item.horaMarcada && <span style={{ ...SELO, color: CORES.ambar, borderColor: CORES.ambar }}>às {item.horaMarcada}</span>}
+        {decidiu && <span style={{ ...SELO, color: CORES.roxo, borderColor: CORES.roxo }}>Decided for you</span>}
+        {item.horaMarcada && <span style={{ ...SELO, color: CORES.ambar, borderColor: CORES.ambar }}>at {item.horaMarcada}</span>}
         {item.deadline && (
           <span
             style={{ ...SELO, color: urgente ? CORES.vermelho : CORES.textoSecundario, borderColor: urgente ? CORES.vermelho : CORES.borda }}
@@ -168,7 +168,7 @@ export default function CardOrquestrador({
               onAbrirPasta(item.taskId as string);
             }}
             style={{ ...SELO, background: "transparent", cursor: "pointer" }}
-            title="Abre a pasta da tarefa no Explorer"
+            title="Opens the task's folder in Explorer"
           >
             abrir pasta
           </button>

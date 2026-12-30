@@ -10,7 +10,7 @@ use axum::routing::{get, post};
 use base64::Engine;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use jsonwebtoken::{EncodingKey, Header};
-use rsa::RsaPrivateKey;
+use rsa::PrivateKey;
 use rsa::pkcs1::EncodeRsaPrivateKey;
 use rsa::traits::PublicKeyParts;
 use serde_json::json;
@@ -29,12 +29,12 @@ struct Chave {
 }
 
 fn gerar_chave() -> Chave {
-    let k = RsaPrivateKey::new(&mut rand::thread_rng(), 2048).unwrap();
+    let k = PrivateKey::new(&mut rand::rng(), 2048).unwrap();
     let publica = k.to_public_key();
     Chave {
         privada: EncodingKey::from_rsa_der(k.to_pkcs1_der().unwrap().as_bytes()),
-        n: URL_SAFE_NO_PAD.encode(publica.n().to_bytes_be()),
-        e: URL_SAFE_NO_PAD.encode(publica.e().to_bytes_be()),
+        n: URL_SAFE_NO_PAD.encode(publica.n().to_be_bytes_trimmed_vartime()),
+        e: URL_SAFE_NO_PAD.encode(publica.e().to_be_bytes_trimmed_vartime()),
     }
 }
 

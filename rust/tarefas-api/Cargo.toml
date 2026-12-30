@@ -15,6 +15,7 @@ chrono-tz = "0.10.4"
 url = "2.5.4"
 unicode-normalization = "0.1.26"
 tarefas-dados = { path = "../tarefas-dados" }
+tarefas-icm = { path = "../tarefas-icm" }
 tarefas-transcripts = { path = "../tarefas-transcripts" }
 tarefas-nucleo = { path = "../tarefas-nucleo" }
 tokio = { version = "1", features = ["sync", "rt", "net", "time"] }

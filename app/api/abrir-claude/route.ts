@@ -34,14 +34,14 @@ function dentroDoWorkspace(caminhoResolvido: string, raizResolvida: string): boo
 // encontrarHandoffMaisRecente abaixo) — nesse caso, quem resolve é o Claude
 // que abre, lendo a pasta.
 const PROMPT_RETOMAR =
-  "Retome o trabalho deste diretorio a partir do handoff mais recente (HANDOFF*.md, _HANDOFF.md ou similar) que encontrar aqui.";
+  "Resume the work in this directory from the most recent handoff you find here (HANDOFF*.md, _HANDOFF.md or similar).";
 
 // Reforço curto pedido na correção 4 (auditoria 12/08/2026): mesmo quando o
 // prompt já aponta o handoff certo, vale garantir que a sessão carregue o
 // método do workspace antes de agir. Sem acento, mesmo motivo do resto deste
 // arquivo.
 const SUFIXO_METODO_CLAUDE_MD =
-  "Antes de agir, carregue e siga a instrucao de metodo do CLAUDE.md deste workspace.";
+  "Before acting, load and follow the instructions in this workspace's CLAUDE.md.";
 
 // Título da janela: usado em DOIS lugares que precisam bater byte-a-byte.
 // (1) argumento de `cmd.exe start "<título>"` mais abaixo — aqui é `cmd.exe`
@@ -362,7 +362,7 @@ export async function POST(request: NextRequest) {
   // o texto genérico; cai no genérico só se não achar nada.
   const handoff = encontrarHandoffMaisRecente(pastaAlvo);
   const promptBase = handoff
-    ? `Retome o trabalho deste diretorio a partir de ${handoff}.`
+    ? `Resume the work in this directory from ${handoff}.`
     : PROMPT_RETOMAR;
   const promptRetomar = `${promptBase} ${focoTarefa(tarefa.title, tarefa.description)} ${SUFIXO_METODO_CLAUDE_MD}`;
 

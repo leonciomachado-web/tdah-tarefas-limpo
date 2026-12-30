@@ -1,4 +1,4 @@
-//! Quadro do orquestrador (Fatia 1, espelho só de leitura): `OrqRodada`, `OrqItem`, `OrqEvento`
+//! Quadro do orquestrador (espelho e, na Fatia 3, respostas do usuário): `OrqRodada`, `OrqItem`, `OrqEvento`
 //! e `OrqAcao`. Não existe contraparte no TS: a rota e o emissor (`scripts/orquestrador/quadro.py`)
 //! nasceram no Rust.
 //!
@@ -7,7 +7,10 @@
 //! - campo ausente na entrada não apaga o valor antigo; texto vazio (`""`) apaga;
 //! - toda mudança de `coluna` grava um `OrqEvento` e zera `colunaDesde` (o "tempo na coluna");
 //! - as leituras (`rodada_*`, `itens_com_tarefa`, `eventos_recentes`, `acoes_pendentes`) só fazem
-//!   SELECT: o GET da rota nunca escreve.
+//!   SELECT: o GET da rota nunca escreve;
+//! - resposta (`OrqAcao`) não lida tem no máximo uma decisão por item (`ok` ou `nao`, a última
+//!   vale), e um `ok` é descartado se o item muda de coluna, de `acao` ou de `arquivo`: ele só vale
+//!   para o que estava na tela. A primeira leitura ganha.
 
 use serde::{Deserialize, Serialize};
 use sqlx::{FromRow, Row, SqlitePool};
@@ -239,7 +242,7 @@ pub async fn upsert_rodada(pool: &SqlitePool, e: RodadaEntrada) -> Resultado<Rod
                 .execute(&mut *tx)
                 .await,
             )?;
-            gravar_evento(&mut tx, &id, None, "fase", &format!("rodada aberta em {fase}"), agora).await?;
+            gravar_evento(&mut tx, &id, None, "fase", &format!("round opened in {fase}"), agora).await?;
             id
         }
         Some(r) => {
@@ -263,10 +266,10 @@ pub async fn upsert_rodada(pool: &SqlitePool, e: RodadaEntrada) -> Resultado<Rod
                 .await,
             )?;
             if let Some(nova) = e.fase.as_deref().filter(|f| *f != r.fase) {
-                gravar_evento(&mut tx, &r.id, None, "fase", &format!("fase: {} para {nova}", r.fase), agora).await?;
+                gravar_evento(&mut tx, &r.id, None, "fase", &format!("phase: {} to {nova}", r.fase), agora).await?;
             }
             if let Some(onda) = e.onda_atual.filter(|o| *o != r.onda_atual) {
-                gravar_evento(&mut tx, &r.id, None, "onda", &format!("onda {onda}"), agora).await?;
+                gravar_evento(&mut tx, &r.id, None, "onda", &format!("wave {onda}"), agora).await?;
             }
             r.id
         }
@@ -295,7 +298,7 @@ async fn task_existente(tx: &mut sqlx::SqliteConnection, task_id: Option<&str>) 
 /// domínio: rodada inexistente.
 pub async fn upsert_itens(pool: &SqlitePool, rodada_id: &str, itens: Vec<ItemEntrada>) -> Resultado<Vec<Item>> {
     let agora = Ms::agora();
-    let mut tx = banco(pool.begin().await)?;
+    let mut tx = banco(pool.begin_with("BEGIN IMMEDIATE").await)?;
     let achou = banco(
         sqlx::query(r#"SELECT 1 AS "x" FROM "OrqRodada" WHERE "id" = ?"#).bind(rodada_id).fetch_optional(&mut *tx).await,
     )?;
@@ -343,7 +346,7 @@ pub async fn upsert_itens(pool: &SqlitePool, rodada_id: &str, itens: Vec<ItemEnt
                     .execute(&mut *tx)
                     .await,
                 )?;
-                gravar_evento(&mut tx, rodada_id, Some(&id), "criado", &format!("entrou em {coluna}"), agora).await?;
+                gravar_evento(&mut tx, rodada_id, Some(&id), "criado", &format!("entered {coluna}"), agora).await?;
                 if let Some(p) = e.passo.as_deref().filter(|s| !s.is_empty()) {
                     gravar_evento(&mut tx, rodada_id, Some(&id), "passo", p, agora).await?;
                 }
@@ -390,8 +393,15 @@ pub async fn upsert_itens(pool: &SqlitePool, rodada_id: &str, itens: Vec<ItemEnt
                     .execute(&mut *tx)
                     .await,
                 )?;
+                // `""` apaga: compara o que vai ficar gravado, não o texto cru.
+                let muda = |novo: &Option<String>, antigo: &Option<String>| {
+                    novo.as_deref().is_some_and(|n| Some(n).filter(|n| !n.is_empty()) != antigo.as_deref())
+                };
+                if nova_coluna.is_some() || muda(&e.acao, &a.acao) || muda(&e.arquivo, &a.arquivo) {
+                    descartar_ok(&mut tx, rodada_id, &a.id, agora).await?;
+                }
                 if let Some(nova) = nova_coluna {
-                    gravar_evento(&mut tx, rodada_id, Some(&a.id), "coluna", &format!("{} para {nova}", a.coluna), agora)
+                    gravar_evento(&mut tx, rodada_id, Some(&a.id), "coluna", &format!("{} to {nova}", a.coluna), agora)
                         .await?;
                 }
                 if let Some(p) = e.passo.as_deref().filter(|p| !p.is_empty() && Some(*p) != a.passo.as_deref()) {
@@ -492,7 +502,7 @@ pub async fn eventos_recentes(pool: &SqlitePool, rodada_id: &str, limite: i64) -
     )
 }
 
-/// Ações ainda não lidas pela orquestradora (Fatia 3 grava; a Fatia 1 só lê).
+/// Ações ainda não lidas pela orquestradora.
 pub async fn acoes_pendentes(pool: &SqlitePool, rodada_id: &str) -> Resultado<Vec<Acao>> {
     banco(
         sqlx::query_as::<_, Acao>(
@@ -502,4 +512,215 @@ pub async fn acoes_pendentes(pool: &SqlitePool, rodada_id: &str) -> Resultado<Ve
         .fetch_all(pool)
         .await,
     )
+}
+
+/// O item mudou antes da leitura: o `ok` pendente era para outra coisa e não é entregue.
+async fn descartar_ok(tx: &mut sqlx::SqliteConnection, rodada_id: &str, item_id: &str, agora: Ms) -> Resultado<()> {
+    let r = banco(
+        sqlx::query(
+            r#"UPDATE "OrqAcao" SET "lidaEm" = ?, "resultado" = 'descartada: o item mudou'
+               WHERE "itemId" = ? AND "tipo" = 'ok' AND "lidaEm" IS NULL"#,
+        )
+        .bind(agora)
+        .bind(item_id)
+        .execute(&mut *tx)
+        .await,
+    )?;
+    if r.rows_affected() > 0 {
+        gravar_evento(tx, rodada_id, Some(item_id), "acao", "your Ok was discarded: the item changed before it was read", agora)
+            .await?;
+    }
+    Ok(())
+}
+
+/// Máximo de respostas não lidas numa rodada: limita o que um processo local empurra para o
+/// contexto da orquestradora.
+const MAX_PENDENTES: i64 = 100;
+
+/// Entrada de `POST /api/orquestrador/acoes`. A rota já validou o `tipo` e limpou os textos.
+/// `*_vista` é o que estava na tela quando o usuário clicou.
+#[derive(Debug, Default, Clone)]
+pub struct AcaoEntrada {
+    pub rodada_id: String,
+    pub item_id: Option<String>,
+    pub tipo: String,
+    pub texto: Option<String>,
+    pub acao_vista: Option<String>,
+    pub arquivo_visto: Option<String>,
+    pub decisao_vista: Option<String>,
+}
+
+fn recusa<T>(msg: &str) -> Resultado<T> {
+    Err(Erro::Recusa(msg.to_string()))
+}
+
+/// O que cada tipo exige do item, conferido dentro da transação.
+fn conferir_acao(e: &AcaoEntrada, item: Option<&Item>) -> Resultado<()> {
+    let Some(i) = item else {
+        return if e.tipo == "nota" { Ok(()) } else { recusa("This reply needs an item.") };
+    };
+    match e.tipo.as_str() {
+        "ok" | "nao" if i.coluna != "pacote" => recusa("The item is no longer waiting for your ok."),
+        "ok" if i.acao.is_none() => recusa("The item doesn't say what will be done: Ok stays off."),
+        "ok" if e.acao_vista != i.acao || e.arquivo_visto != i.arquivo => {
+            recusa("The item changed since the screen was loaded. Check the text and reply again.")
+        }
+        "vetar" if i.decisao.is_none() => recusa("The item has no decision to veto."),
+        "vetar" if e.decisao_vista != i.decisao => {
+            recusa("The decision changed since the screen was loaded. Check the text and reply again.")
+        }
+        _ => Ok(()),
+    }
+}
+
+/// Grava a resposta. Repetir a mesma resposta ainda não lida devolve a que já existe (clique duplo);
+/// `ok` e `nao` se substituem. Não toca `atualizadaEm`: ela é o sinal de vida da orquestradora.
+pub async fn criar_acao(pool: &SqlitePool, e: AcaoEntrada) -> Resultado<Acao> {
+    let agora = Ms::agora();
+    let mut tx = banco(pool.begin_with("BEGIN IMMEDIATE").await)?;
+    let rodada = banco(
+        sqlx::query_as::<_, Rodada>(r#"SELECT * FROM "OrqRodada" WHERE "id" = ?"#)
+            .bind(&e.rodada_id)
+            .fetch_optional(&mut *tx)
+            .await,
+    )?;
+    let Some(rodada) = rodada else {
+        return Err(Erro::NaoEncontrado(format!("round {}", e.rodada_id)));
+    };
+    if rodada.fase == "fechada" {
+        return recusa("This round is closed: the reply would not be read.");
+    }
+    let item = match &e.item_id {
+        None => None,
+        Some(id) => {
+            let achado = banco(
+                sqlx::query_as::<_, Item>(r#"SELECT * FROM "OrqItem" WHERE "id" = ? AND "rodadaId" = ?"#)
+                    .bind(id)
+                    .bind(&e.rodada_id)
+                    .fetch_optional(&mut *tx)
+                    .await,
+            )?;
+            Some(achado.ok_or_else(|| Erro::NaoEncontrado(format!("item {id}")))?)
+        }
+    };
+    conferir_acao(&e, item.as_ref())?;
+    let repetida = banco(
+        sqlx::query_as::<_, Acao>(
+            r#"SELECT * FROM "OrqAcao" WHERE "rodadaId" = ? AND "itemId" IS ? AND "tipo" = ? AND "texto" IS ?
+               AND "lidaEm" IS NULL LIMIT 1"#,
+        )
+        .bind(&e.rodada_id)
+        .bind(e.item_id.as_deref())
+        .bind(&e.tipo)
+        .bind(e.texto.as_deref())
+        .fetch_optional(&mut *tx)
+        .await,
+    )?;
+    if let Some(a) = repetida {
+        return Ok(a);
+    }
+    if matches!(e.tipo.as_str(), "ok" | "nao") {
+        banco(
+            sqlx::query(
+                r#"UPDATE "OrqAcao" SET "lidaEm" = ?, "resultado" = 'substituída pela resposta seguinte'
+                   WHERE "itemId" = ? AND "tipo" IN ('ok', 'nao') AND "lidaEm" IS NULL"#,
+            )
+            .bind(agora)
+            .bind(e.item_id.as_deref())
+            .execute(&mut *tx)
+            .await,
+        )?;
+    }
+    let pendentes: i64 = banco(
+        sqlx::query_scalar(r#"SELECT COUNT(*) FROM "OrqAcao" WHERE "rodadaId" = ? AND "lidaEm" IS NULL"#)
+            .bind(&e.rodada_id)
+            .fetch_one(&mut *tx)
+            .await,
+    )?;
+    if pendentes >= MAX_PENDENTES {
+        return recusa("There are too many unread replies in this round.");
+    }
+    let id = cuid::novo();
+    banco(
+        sqlx::query(
+            r#"INSERT INTO "OrqAcao" ("id", "rodadaId", "itemId", "tipo", "texto", "criadaEm") VALUES (?, ?, ?, ?, ?, ?)"#,
+        )
+        .bind(&id)
+        .bind(&e.rodada_id)
+        .bind(e.item_id.as_deref())
+        .bind(&e.tipo)
+        .bind(e.texto.as_deref())
+        .bind(agora)
+        .execute(&mut *tx)
+        .await,
+    )?;
+    let resumo = match (e.tipo.as_str(), e.texto.as_deref()) {
+        ("ok", _) => "you replied Ok".to_string(),
+        ("nao", _) => "you replied Not now".to_string(),
+        ("vetar", _) => "you vetoed the decision".to_string(),
+        (_, t) => format!("your note: {}", t.unwrap_or_default()),
+    };
+    gravar_evento(&mut tx, &e.rodada_id, e.item_id.as_deref(), "acao", &resumo, agora).await?;
+    let a = banco(
+        sqlx::query_as::<_, Acao>(r#"SELECT * FROM "OrqAcao" WHERE "id" = ?"#).bind(&id).fetch_one(&mut *tx).await,
+    )?;
+    banco(tx.commit().await)?;
+    Ok(a)
+}
+
+/// A ação mais a `chave` e o `titulo` do item (`null` na nota sem item).
+#[derive(Debug, Clone, Serialize, FromRow, PartialEq)]
+#[serde(rename_all = "camelCase")]
+#[sqlx(rename_all = "camelCase")]
+pub struct AcaoComItem {
+    #[sqlx(flatten)]
+    #[serde(flatten)]
+    pub acao: Acao,
+    pub chave: Option<String>,
+    pub titulo: Option<String>,
+}
+
+/// As ações da rodada, da mais antiga para a mais nova; só SELECT.
+pub async fn acoes_da_rodada(pool: &SqlitePool, rodada_id: &str, so_pendentes: bool) -> Resultado<Vec<AcaoComItem>> {
+    banco(
+        sqlx::query_as::<_, AcaoComItem>(
+            r#"SELECT a.*, i."chave" AS "chave", i."titulo" AS "titulo"
+               FROM "OrqAcao" a LEFT JOIN "OrqItem" i ON i."id" = a."itemId"
+               WHERE a."rodadaId" = ?1 AND (NOT ?2 OR a."lidaEm" IS NULL)
+               ORDER BY a."criadaEm" ASC, a.rowid ASC"#,
+        )
+        .bind(rodada_id)
+        .bind(so_pendentes)
+        .fetch_all(pool)
+        .await,
+    )
+}
+
+/// Marca como lida. O `WHERE "lidaEm" IS NULL` decide a corrida: só a primeira leitura muda a linha;
+/// as outras recebem `Recusa`.
+pub async fn marcar_lida(pool: &SqlitePool, id: &str, resultado: Option<&str>) -> Resultado<Acao> {
+    let agora = Ms::agora();
+    let mut tx = banco(pool.begin_with("BEGIN IMMEDIATE").await)?;
+    let mudou = banco(
+        sqlx::query(r#"UPDATE "OrqAcao" SET "lidaEm" = ?, "resultado" = ? WHERE "id" = ? AND "lidaEm" IS NULL"#)
+            .bind(agora)
+            .bind(resultado)
+            .bind(id)
+            .execute(&mut *tx)
+            .await,
+    )?
+    .rows_affected();
+    let a = banco(
+        sqlx::query_as::<_, Acao>(r#"SELECT * FROM "OrqAcao" WHERE "id" = ?"#).bind(id).fetch_optional(&mut *tx).await,
+    )?;
+    let Some(a) = a else {
+        return Err(Erro::NaoEncontrado(format!("ação {id}")));
+    };
+    if mudou == 0 {
+        return recusa("This reply was already read.");
+    }
+    let texto = format!("reply withdrawn: {}", resultado.unwrap_or("lida"));
+    gravar_evento(&mut tx, &a.rodada_id, a.item_id.as_deref(), "acao", &texto, agora).await?;
+    banco(tx.commit().await)?;
+    Ok(a)
 }

@@ -9,6 +9,21 @@ use tarefas_dados::{SqlitePool, email, tasks};
 
 use crate::leituras::{self, data, erro, json};
 
+/// Toda tarefa deve ter resumo (regra do usuário, 28/12/2026). Sem ele a tarefa entra assim mesmo, para o
+/// radar e as rotinas não perderem nada, e a resposta pede a correção.
+fn com_aviso_de_resumo(criada: String) -> String {
+    match serde_json::from_str::<Value>(&criada) {
+        Ok(Value::Object(mut t)) => {
+            t.insert(
+                "aviso".into(),
+                "Tarefa sem resumo. Preencha description com update_task: uma ou duas frases sobre do que se trata e em que pé está.".into(),
+            );
+            Value::Object(t).to_string()
+        }
+        _ => criada,
+    }
+}
+
 pub async fn chamar(pool: &SqlitePool, nome: &str, mut args: Map<String, Value>) -> Result<String, String> {
     match nome {
         "create_task" => {
@@ -16,7 +31,9 @@ pub async fn chamar(pool: &SqlitePool, nome: &str, mut args: Map<String, Value>)
             let auto = std::env::var("TAREFAS_ORIGEM_AUTO").is_ok_and(|v| v == "1");
             let origem = if auto { "auto" } else { "mcp" };
             validar_prazo_criacao(pool, &args).await?;
-            tarefas_api::criar_tarefa_json(pool, &Value::Object(args), origem).await
+            let sem_resumo = js_trim(args.get("description").and_then(Value::as_str).unwrap_or_default()).is_empty();
+            let criada = tarefas_api::criar_tarefa_json(pool, &Value::Object(args), origem).await?;
+            Ok(if sem_resumo { com_aviso_de_resumo(criada) } else { criada })
         }
         "update_task" => {
             let id = texto(&args, "id");
@@ -88,6 +105,11 @@ pub async fn chamar(pool: &SqlitePool, nome: &str, mut args: Map<String, Value>)
         }
         "mark_session_dirty" => crate::diario::marcar_suja(),
         "log_work" => crate::diario::log_work(pool, &args).await,
+        "contexto_da_pasta" => crate::rotinas::contexto_da_pasta(pool, &tarefas_jobs::pasta::raiz(), &texto(&args, "caminho")).await,
+        "registrar_parada" => crate::rotinas::registrar_parada(pool, &args).await,
+        "atualizar_foco" => crate::rotinas::atualizar_foco(pool, args).await,
+        "list_capturas" => crate::rotinas::list_capturas(pool, crate::rotinas::so_caixa()).await,
+        "resolver_captura" => crate::rotinas::resolver_captura(pool, &args, crate::rotinas::so_caixa()).await,
         _ => leituras::chamar(pool, nome, &args).await,
     }
 }
@@ -264,7 +286,10 @@ mod testes {
         let e = chamar(&pool, "create_task", obj(serde_json::json!({"title": "a", "workspace": "pessoal"}))).await.unwrap_err();
         assert!(e.contains("deadline obrigatório"), "{e}");
         // mãe com prazo
+        let com = chamar(&pool, "create_task", obj(serde_json::json!({"title": "c", "description": "r", "workspace": "pessoal", "deadline": "2026-12-20"}))).await.unwrap();
+        assert!(!com.contains("\"aviso\""));
         let mae = chamar(&pool, "create_task", obj(serde_json::json!({"title": "mae", "workspace": "pessoal", "deadline": "2026-12-20"}))).await.unwrap();
+        assert!(mae.contains("Tarefa sem resumo"));
         let mae_id = serde_json::from_str::<Value>(&mae).unwrap()["id"].as_str().unwrap().to_string();
         // filha depois da mãe: recusa
         let e = chamar(&pool, "create_task", obj(serde_json::json!({"title": "f", "workspace": "pessoal", "deadline": "2026-12-21", "parentId": mae_id}))).await.unwrap_err();

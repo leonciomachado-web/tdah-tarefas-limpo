@@ -10,12 +10,12 @@ if exist %CHROME% (set BROWSER=%CHROME%) else (set BROWSER=%EDGE%)
 
 powershell -NoProfile -Command "if (Get-NetTCPConnection -State Listen -LocalPort %PORT% -ErrorAction SilentlyContinue) { exit 1 } else { exit 0 }"
 if %ERRORLEVEL%==1 (
-    echo Tarefas ja esta rodando. Abrindo a janela do app...
+    echo Tarefas is already running. Opening the app window...
     start "" %BROWSER% --user-data-dir="%LOCALAPPDATA%\ChromeAppTarefas" --app=http://localhost:%PORT% --window-size=1400,900
     goto :fim
 )
 
-echo Iniciando o Tarefas...
+echo Starting Tarefas...
 cd /d "%DIR%"
 
 rem Havendo interface ja exportada, o servidor sobe primeiro e a compilacao vem depois, com
@@ -31,7 +31,7 @@ rem package.json. node_modules fica de fora de proposito (custo de varrer um
 rem diretorio enorme toda vez que o app abre) -- se so uma dependencia mudou
 rem (ex.: npm install manual, sem tocar em codigo do projeto), rode
 rem "npm run build" a mao uma vez depois.
-echo Verificando se e preciso recompilar...
+echo Checking if a new build is needed...
 set PRECISA_BUILD=0
 if not exist "%DIR%\.next\BUILD_ID" (
     set PRECISA_BUILD=1
@@ -41,18 +41,18 @@ if not exist "%DIR%\.next\BUILD_ID" (
 )
 
 if %PRECISA_BUILD%==1 (
-    echo Codigo mudou desde o ultimo build ^(ou build nao existe^). Compilando...
+    echo The code changed since the last build ^(or there is no build^). Building...
     call npm run build
     if errorlevel 1 if not exist ".next-estatico-bom\index.html" (
         echo.
-        echo ERRO: a compilacao falhou -- veja a mensagem acima.
-        echo O servidor NAO foi iniciado. Corrija o erro e rode iniciar.bat de novo.
+        echo ERROR: the build failed -- see the message above.
+        echo The server was NOT started. Fix the error and run this file again.
         goto :fim
     )
 )
 
 :ambiente
-rem Projeto Rust (30/11/2026, ok do usuário): a porta 3010 e do servidor Rust
+rem Projeto Rust: a porta 3010 e do servidor Rust
 rem (.rust-frente\server.exe). No modo com Node ele sobe o node server.mjs numa porta
 rem interna e repassa o que nao foi portado. TAREFAS_PORTA_PUBLICA
 rem diz que o navegador fala com a 3010. DATABASE_URL explicito para o
@@ -68,13 +68,13 @@ set TAREFAS_ESTATICO=
 set TAREFAS_SEM_NODE=
 if defined COMPILA_DEPOIS goto :servidor
 node scripts\build-estatico.mjs
-if errorlevel 1 echo AVISO: a interface nao foi recompilada. Vale a ultima que deu certo, se houver.
+if errorlevel 1 echo WARNING: the interface was not rebuilt. The last good one is used, if there is one.
 :servidor
 if exist "%DIR%\.next-estatico-bom\index.html" set TAREFAS_ESTATICO=%DIR%\.next-estatico-bom
 if defined TAREFAS_ESTATICO if not defined RUST_ANYTHING_UNIT_TAREFAS_API set TAREFAS_SEM_NODE=1
-start "Tarefas - servidor (feche esta janela para parar)" cmd /k ""%DIR%\.rust-frente\server.exe""
+start "Tarefas - server (close this window to stop)" cmd /k ""%DIR%\.rust-frente\server.exe""
 
-echo Aguardando o servidor ficar pronto...
+echo Waiting for the server...
 set TENTATIVAS=0
 :espera
 set /a TENTATIVAS+=1
@@ -88,20 +88,21 @@ rem girando rapido; o timeout longo so pesa depois que ele sobe.
 powershell -NoProfile -Command "try { Invoke-WebRequest -Uri http://localhost:%PORT% -UseBasicParsing -TimeoutSec 120 | Out-Null; exit 0 } catch { exit 1 }"
 if not errorlevel 1 goto abrir
 if %TENTATIVAS% GEQ 5 (
-    echo O servidor demorou demais para responder. Abrindo a janela assim mesmo.
-    echo Se aparecer erro de conexao, espere alguns segundos e recarregue com F5.
+    echo The server took too long to answer. Opening the window anyway.
+    echo If you see a connection error, wait a few seconds and press F5.
     goto abrir
 )
 goto espera
 
 :abrir
-rem Perfil proprio (--user-data-dir): a janela do app nao divide o processo do Chrome de navegacao.
+rem Perfil proprio (--user-data-dir): a janela do app nao divide o processo do
+rem Chrome de navegacao.
 start "" %BROWSER% --user-data-dir="%LOCALAPPDATA%\ChromeAppTarefas" --app=http://localhost:%PORT% --window-size=1400,900
 
 if not defined COMPILA_DEPOIS goto :fim
-echo Conferindo a interface. O app ja esta no ar.
+echo Checking the interface. The app is already running.
 node scripts\build-estatico.mjs
-if errorlevel 1 echo AVISO: a interface nao foi recompilada. Vale a anterior.
+if errorlevel 1 echo WARNING: the interface was not rebuilt. The previous one is used.
 if errorlevel 1 pause
 
 :fim

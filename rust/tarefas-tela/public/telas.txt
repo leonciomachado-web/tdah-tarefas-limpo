@@ -1,0 +1,16 @@
+# Endereços atendidos pelas telas em Rust, um por linha. Apagar a linha devolve a tela ao React.
+/
+/semana
+/decidir
+/historico
+/metricas
+/roadmap
+/objetivos/*
+/email
+/sessoes
+/orquestrador
+/caixa
+/pastas
+/comecar
+/fechar
+/perfil

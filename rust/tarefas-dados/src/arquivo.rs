@@ -22,6 +22,7 @@ use serde::{Deserialize, Serialize};
 use sqlx::sqlite::{SqliteConnectOptions, SqliteConnection, SqliteJournalMode};
 use sqlx::{Connection, QueryBuilder, Row, Sqlite, SqlitePool};
 
+use crate::foco::Foco;
 use crate::modelos::{Suggestion, Task, TaskEvento, TaskOcorrencia, TimeEntry};
 use crate::tempo::Ms;
 use crate::{Erro, Resultado, sessoes, suggestions, tasks, worklog};
@@ -266,6 +267,18 @@ struct PayloadRef<'a> {
     time_entries: &'a [TimeEntry],
     suggestions: &'a [Suggestion],
     sessao_ids: Vec<String>,
+    /// Ausente no payload quando a tarefa não tinha linha (e nos payloads antigos).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    foco: Option<Foco>,
+}
+
+/// Binário novo com banco velho: sem a tabela `TaskFoco`, vale como vazio.
+async fn tem_tabela_foco(pool: &SqlitePool) -> Resultado<bool> {
+    sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'TaskFoco'")
+        .fetch_one(pool)
+        .await
+        .map(|n| n > 0)
+        .map_err(Erro::de_sqlx)
 }
 
 /// `arquivarTarefa`: "arquivada" | "ja-nao-existe" | "mudou-durante-a-rodada".
@@ -298,6 +311,15 @@ pub async fn arquivar_tarefa(
         .map_err(Erro::de_sqlx)?;
     let sugestoes = suggestions::listar_da_task(pool, id).await?;
     let sessao_ids = sessoes::ids_da_task(pool, id).await?.into_iter().map(|s| s.id).collect();
+    let foco = if tem_tabela_foco(pool).await? {
+        sqlx::query_as::<_, Foco>(r#"SELECT * FROM "TaskFoco" WHERE "taskId" = ?"#)
+            .bind(id)
+            .fetch_optional(pool)
+            .await
+            .map_err(Erro::de_sqlx)?
+    } else {
+        None
+    };
     let payload = PayloadRef {
         task: &tarefa,
         eventos: &eventos,
@@ -305,6 +327,7 @@ pub async fn arquivar_tarefa(
         time_entries: &time_entries,
         suggestions: &sugestoes,
         sessao_ids,
+        foco,
     };
     let json = serde_json::to_string(&payload).map_err(|e| Erro::Recusa(format!("payload: {e}")))?;
 
@@ -546,6 +569,8 @@ struct Payload {
     time_entries: Vec<TimeEntry>,
     suggestions: Vec<Suggestion>,
     sessao_ids: Vec<String>,
+    #[serde(default)]
+    foco: Option<Foco>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -571,6 +596,7 @@ pub async fn restaurar_tarefa(pool: &SqlitePool, arq: &mut SqliteConnection, id:
     }
     let p: Payload = serde_json::from_str(&linha).map_err(|e| Erro::Recusa(format!("payload: {e}")))?;
     let mut vinculos_limpos = Vec::new();
+    let tem_foco = tem_tabela_foco(pool).await?;
 
     let mut tx = pool.begin_with("BEGIN IMMEDIATE").await.map_err(Erro::de_sqlx)?;
     let mut t = p.task.clone();
@@ -680,6 +706,21 @@ pub async fn restaurar_tarefa(pool: &SqlitePool, arq: &mut SqliteConnection, id:
         .bind(&s.status)
         .bind(s.created_at)
         .bind(s.decided_at)
+        .execute(&mut *tx)
+        .await
+        .map_err(Erro::de_sqlx)?;
+    }
+    if let Some(foco) = p.foco.as_ref().filter(|_| tem_foco) {
+        sqlx::query(
+            r#"INSERT INTO "TaskFoco" ("taskId", "proximoPasso", "ondeParei", "ondePareiEm", "quemFaz", "prazoTipo", "atualizadoEm") VALUES (?, ?, ?, ?, ?, ?, ?)"#,
+        )
+        .bind(&foco.task_id)
+        .bind(&foco.proximo_passo)
+        .bind(&foco.onde_parei)
+        .bind(foco.onde_parei_em)
+        .bind(&foco.quem_faz)
+        .bind(&foco.prazo_tipo)
+        .bind(foco.atualizado_em)
         .execute(&mut *tx)
         .await
         .map_err(Erro::de_sqlx)?;

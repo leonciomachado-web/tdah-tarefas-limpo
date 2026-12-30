@@ -76,14 +76,14 @@ export default function ObjetivoCliente() {
     try {
       const res = await fetch(`/api/objetivos/${raizId}`);
       if (!res.ok) {
-        setErro(res.status === 404 ? "Objetivo não encontrado." : "Não foi possível carregar o objetivo.");
+        setErro(res.status === 404 ? "Project not found." : "Could not load the project.");
         return;
       }
       const body: ObjetivoResponse = await res.json();
       setDados(body);
       setErro(null);
     } catch {
-      setErro("Não foi possível carregar o objetivo.");
+      setErro("Could not load the project.");
     }
   }
 
@@ -106,12 +106,12 @@ export default function ObjetivoCliente() {
       });
       if (!res.ok) {
         const b = await res.json().catch(() => null);
-        return { ok: false, error: b?.error ?? "Não foi possível salvar." };
+        return { ok: false, error: b?.error ?? "Could not save." };
       }
       await carregar();
       return { ok: true };
     } catch {
-      return { ok: false, error: "Não foi possível salvar." };
+      return { ok: false, error: "Could not save." };
     }
   }
 
@@ -126,7 +126,7 @@ export default function ObjetivoCliente() {
       </p>
 
       {erro ? <p style={{ color: CORES.vermelho }}>{erro}</p> : null}
-      {!dados && !erro ? <p>Carregando…</p> : null}
+      {!dados && !erro ? <p>Loading…</p> : null}
 
       {dados ? (
         <>
@@ -134,7 +134,7 @@ export default function ObjetivoCliente() {
             {dados.raiz.title}
           </h1>
           <p style={{ fontSize: 13, color: CORES.textoSecundario, marginBottom: 16 }}>
-            {dados.etapas.filter((e) => e.status === "done").length} de {dados.etapas.length} etapas concluídas
+            {dados.etapas.filter((e) => e.status === "done").length} of {dados.etapas.length} steps done
           </p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>

@@ -1,0 +1,8 @@
+/* Tela email: classes com prefixo .ema- */
+.ema{display:flex;flex-direction:column;gap:30px;max-width:900px;overflow-wrap:anywhere}
+.ema h3{margin:10px 0 8px;font-size:18px}
+.ema h4{margin:0;font-size:20px;line-height:1.3}
+.ema-lista{display:flex;flex-direction:column;gap:10px;margin:0 0 10px;padding:0;list-style:none}
+.ema-lista li>p{margin:6px 0}
+.ema summary{display:flex;align-items:center;min-height:44px;margin:0;font-size:18px;text-decoration:underline;text-underline-offset:4px}
+.ema-todos{margin:6px 0}

@@ -63,9 +63,9 @@ pub async fn source_path(pool: &SqlitePool, id: &str) -> Resultado<Option<Option
 
 /// `select: { sourcePath: true, title: true, description: true }` (rota `abrir-claude`).
 /// `None` = tarefa inexistente.
-pub async fn para_abrir_claude(pool: &SqlitePool, id: &str) -> Resultado<Option<(Option<String>, String, Option<String>)>> {
-    sqlx::query_as::<_, (Option<String>, String, Option<String>)>(
-        r#"SELECT "sourcePath", "title", "description" FROM "Task" WHERE "id" = ? LIMIT 1"#,
+pub async fn para_abrir_claude(pool: &SqlitePool, id: &str) -> Resultado<Option<(Option<String>, String, Option<String>, String)>> {
+    sqlx::query_as::<_, (Option<String>, String, Option<String>, String)>(
+        r#"SELECT "sourcePath", "title", "description", "workspace" FROM "Task" WHERE "id" = ? LIMIT 1"#,
     )
     .bind(id)
     .fetch_optional(pool)
@@ -317,12 +317,36 @@ pub async fn atualizar_task(pool: &SqlitePool, id: &str, d: TaskParcial) -> Resu
 }
 
 /// `listEventos`: `findMany({ where: { taskId }, orderBy: { createdAt: "desc" } })`.
+/// As concluídas por "Não vou fazer" (ou por desfazer a anotação): o evento é da conclusão atual, não de uma já desfeita.
+pub async fn desistidas(pool: &SqlitePool) -> Resultado<std::collections::HashSet<String>> {
+    let v: Vec<(String,)> = sqlx::query_as(
+        r#"SELECT DISTINCT t."id" FROM "Task" t JOIN "TaskEvento" e ON e."taskId" = t."id"
+           WHERE t."status" = 'done' AND e."campo" = 'desistiu' AND e."createdAt" >= COALESCE(t."completedAt", 0)"#,
+    )
+    .fetch_all(pool)
+    .await
+    .map_err(Erro::de_sqlx)?;
+    Ok(v.into_iter().map(|(id,)| id).collect())
+}
+
 pub async fn listar_eventos(pool: &SqlitePool, task_id: &str) -> Resultado<Vec<TaskEvento>> {
     sqlx::query_as::<_, TaskEvento>(r#"SELECT * FROM "TaskEvento" WHERE "taskId" = ? ORDER BY "createdAt" DESC"#)
         .bind(task_id)
         .fetch_all(pool)
         .await
         .map_err(Erro::de_sqlx)
+}
+
+/// Mudanças de situação e de dia, e os "Manter", de todas as tarefas não concluídas, da mais nova para a mais velha,
+/// numa consulta só (a fila da tela Decidir).
+pub async fn listar_eventos_das_abertas(pool: &SqlitePool) -> Resultado<Vec<TaskEvento>> {
+    sqlx::query_as::<_, TaskEvento>(
+        r#"SELECT e.* FROM "TaskEvento" e JOIN "Task" t ON t."id" = e."taskId"
+           WHERE t."status" <> 'done' AND e."campo" IN ('status', 'plannedFor', 'manter') ORDER BY e."createdAt" DESC"#,
+    )
+    .fetch_all(pool)
+    .await
+    .map_err(Erro::de_sqlx)
 }
 
 /// `searchTasks`: `findMany({ orderBy: [{ updatedAt: "desc" }] })`. O filtro de

@@ -615,9 +615,9 @@ pub fn foco_tarefa(titulo: &str, descricao: Option<&str>) -> String {
     let titulo = js_trim(titulo);
     match descricao.map(js_trim).filter(|d| !d.is_empty()) {
         Some(d) => {
-            format!("Voce esta retomando especificamente a tarefa \"{titulo}\". Descricao: {d}.")
+            format!("You are resuming this specific task: \"{titulo}\". Description: {d}.")
         }
-        None => format!("Voce esta retomando especificamente a tarefa \"{titulo}\"."),
+        None => format!("You are resuming this specific task: \"{titulo}\"."),
     }
 }
 

@@ -118,3 +118,41 @@ pub async fn ids_da_task(pool: &SqlitePool, task_id: &str) -> Resultado<Vec<SoId
         .await
         .map_err(Erro::de_sqlx)
 }
+
+/// Tarefas cujo texto pode ter vindo de fora (sugestão aceita, inclusive de e-mail, e as filhas dela):
+/// a mesma regra do `veio_de_sugestao` do "Abrir no Claude", para todas de uma vez.
+pub async fn nascidas_de_sugestao(pool: &SqlitePool) -> Resultado<std::collections::HashSet<String>> {
+    use std::collections::{HashMap, HashSet};
+    let ids = async |sql: &str| {
+        sqlx::query_scalar::<_, String>(sql).fetch_all(pool).await.map(HashSet::<String>::from_iter).map_err(Erro::de_sqlx)
+    };
+    let nasceram = ids(
+        r#"SELECT "taskId" FROM "TaskEvento" WHERE "campo" = 'criada' AND "origem" = 'sugestao'
+           UNION SELECT "taskId" FROM "Suggestion" WHERE "kind" = 'newTask' AND "taskId" IS NOT NULL"#,
+    )
+    .await?;
+    let divididas = ids(r#"SELECT "taskId" FROM "Suggestion" WHERE "kind" = 'breakdown' AND "taskId" IS NOT NULL"#).await?;
+    let maes: HashMap<String, Option<String>> = sqlx::query_as::<_, (String, Option<String>)>(r#"SELECT "id", "parentId" FROM "Task""#)
+        .fetch_all(pool)
+        .await
+        .map_err(Erro::de_sqlx)?
+        .into_iter()
+        .collect();
+    Ok(maes
+        .keys()
+        .filter(|id| {
+            let mut atual = id.as_str();
+            for nivel in 0..20 {
+                if nasceram.contains(atual) || (nivel > 0 && divididas.contains(atual)) {
+                    return true;
+                }
+                match maes.get(atual).and_then(|m| m.as_deref()) {
+                    Some(mae) => atual = mae,
+                    None => return false,
+                }
+            }
+            true
+        })
+        .cloned()
+        .collect())
+}

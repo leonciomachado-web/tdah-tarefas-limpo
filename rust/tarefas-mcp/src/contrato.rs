@@ -4,9 +4,36 @@ use std::sync::LazyLock;
 
 use serde_json::{Map, Value};
 
-static CONTRATO: LazyLock<Value> = LazyLock::new(|| {
-    serde_json::from_str(include_str!("../../f5/contrato-mcp.json")).expect("contrato-mcp.json")
-});
+const BRUTO: &str = include_str!("../../f5/contrato-mcp.json");
+/// Os exemplos das descrições seguem as pastas desta instalação; no pacote ficam neutros.
+const EXEMPLOS: (&str, &str) = match option_env!("TAREFAS_PACOTE") {
+    Some(_) => ("", "um projeto ou assunto com pasta própria, etc."),
+    None => (" (financas/atelier/musica/produtos/comercial)", "um caso em financas/casos/, um projeto em produtos/, etc."),
+};
+
+/// O contrato com os marcadores `{{NOME}}`, `{{AREAS}}` e `{{PASTAS}}` preenchidos.
+fn montar(nome: &str, (areas, pastas): (&str, &str)) -> Value {
+    // O nome entra dentro de um texto JSON: escapado como tal.
+    let nome = serde_json::to_string(nome).expect("texto");
+    let texto = BRUTO.replace("{{AREAS}}", areas).replace("{{PASTAS}}", pastas).replace("{{NOME}}", &nome[1..nome.len() - 1]);
+    serde_json::from_str(&texto).expect("contrato-mcp.json")
+}
+
+static CONTRATO: LazyLock<Value> = LazyLock::new(|| montar(&tarefas_dados::local::nome(), EXEMPLOS));
+
+#[cfg(test)]
+mod testes_montagem {
+    use super::*;
+
+    #[test]
+    fn nome_e_exemplos_entram_nas_descricoes() {
+        let texto = montar("Ana \"A\"", ("", "uma pasta qualquer")).to_string();
+        assert!(texto.contains("Ana") && texto.contains("uma pasta qualquer"));
+        assert!(!texto.contains("{{") && !texto.contains("the user") && !texto.contains("financas/casos"));
+        let casa = montar("the user", (" (financas)", "um caso em financas/casos/")).to_string();
+        assert!(casa.contains("pedido explícito do the user") && casa.contains("CLAUDE.md raiz (financas);"));
+    }
+}
 
 pub fn tools() -> &'static Value {
     &CONTRATO["tools"]

@@ -1,0 +1,18 @@
+/* Tela metricas: classes com prefixo .met- */
+.met{display:flex;flex-direction:column;gap:16px;max-width:900px}
+.met>.acoes{align-items:center}
+.met-lista{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.met-lista h2{overflow-wrap:anywhere}
+.met-dados{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:10px}
+.met-tempo span{display:block;font-size:15px;color:var(--suave)}
+.met-tempo strong{font-size:34px;line-height:1.15}
+.met details{margin:10px 0}
+.met summary{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;font-size:17px;font-weight:700}
+.met summary::before{content:"+"}
+.met details[open]>summary::before{content:"-"}
+.met-ver{display:inline-flex;align-items:center;min-height:44px}
+.met-previsto{display:flex;flex-direction:column;gap:16px;margin:10px 0;padding:0;list-style:none}
+.met-previsto li{overflow-wrap:anywhere}
+.met-barra{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px}
+.met-barra span{flex:0 0 130px}
+.met-barra .barra{flex:1 1 160px;margin:0}

@@ -1,0 +1,15 @@
+/* Ficha e tarefa nova: classes com prefixo .ficha- */
+.ficha-comecar{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:2px solid var(--divisa);border-radius:14px}
+.ficha-comecar h3{margin:0}
+.ficha-handoff{overflow-wrap:anywhere}
+.ficha-grupo{display:flex;flex-direction:column;gap:8px}
+.ficha-rotulo{font-weight:700}
+.acoes button.ficha-duas{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:6px 16px}
+.ficha-duas span{font-size:15px}
+.ficha-dias{gap:6px}
+.acoes.ficha-dias button{justify-content:center;min-width:44px;padding:0 10px}
+.ficha-numeros{display:flex;flex-wrap:wrap;gap:10px 16px}
+.ficha-numeros input{max-width:9em}
+.ficha details>.campos,.ficha details>label,.ficha details>.escolher,.ficha details>.ficha-grupo{margin-top:12px}
+.ficha-claude{padding:0;list-style:none}
+.ficha-claude li{padding:6px 0;border-bottom:1px solid var(--linha);overflow-wrap:anywhere}

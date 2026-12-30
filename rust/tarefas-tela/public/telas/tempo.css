@@ -1,0 +1,14 @@
+/* O tempo à vista, na tela Agora. */
+.tp-compromisso{margin-bottom:18px;font-size:18px}
+.tp-compromisso.tp-perto{align-self:flex-start;padding:8px 14px;border:2px solid currentColor;border-radius:12px;font-size:22px;font-weight:800}
+.tp-bloco{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.tp-disco{flex:none;width:112px;height:112px}
+.tp-aro{fill:none;stroke:currentColor;stroke-width:4}
+.tp-resta{fill:currentColor}
+.tp-fim{font-size:28px;font-weight:780;line-height:1.2}
+.tp-previsto{margin-top:4px;font-size:16px}
+.tp-avisar{min-height:44px;padding:0;border:0;background:none;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.tp-saidas,.tp-nota{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.tp-nota p{flex:1 0 100%}
+.tp-saidas button,.tp-nota button{min-height:48px;padding:0 18px;border:1px solid currentColor;border-radius:12px;background:none;font-size:17px}
+.tp-saidas button:hover,.tp-nota button:hover{background:var(--passo)}

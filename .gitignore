@@ -14,3 +14,6 @@ versões/
 .rust-frente/
 .next-estatico/
 .next-estatico-bom*/
+rust/target/
+rust/target-tela/
+.teste/

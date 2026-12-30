@@ -14,12 +14,18 @@ chrono = { version = "0.4", default-features = false, features = ["std", "clock"
 chrono-tz = "0.10.4"
 reqwest = { version = "0.12", default-features = false, features = ["native-tls", "gzip", "deflate"] }
 serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
 sqlx = { version = "0.8", default-features = false, features = ["sqlite"] }
+tarefas-api = { path = "../tarefas-api" }
 tarefas-dados = { path = "../tarefas-dados" }
+tarefas-icm = { path = "../tarefas-icm" }
 tarefas-nucleo = { path = "../tarefas-nucleo" }
 tarefas-transcripts = { path = "../tarefas-transcripts" }
 unicode-normalization = "0.1.26"
 tokio = { version = "1", features = ["macros", "process", "rt-multi-thread", "time"] }
+
+[dev-dependencies]
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite"] }
 
 [lints.clippy]
 all = { level = "warn", priority = -1 }

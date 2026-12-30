@@ -1,0 +1,22 @@
+/* Tela decidir: classes com prefixo .dec- */
+.dec{max-width:920px;margin:0 auto}
+.dec-conta{margin:0 0 12px;color:var(--suave);font-weight:700}
+.dec-cartao{padding:clamp(24px,4vw,48px);border-radius:24px;background:var(--branco);font-size:20px;overflow-wrap:anywhere}
+.dec-origem{font-weight:800;margin-bottom:12px}
+.dec-cartao h1{font-size:clamp(28px,3.6vw,44px);line-height:1.12}
+.dec-cartao h1:not(:last-child){margin-bottom:18px}
+.dec-cartao p+p{margin-top:12px}
+.dec-nota{font-size:17px;color:var(--suave)}
+.dec-porque{white-space:pre-line}
+.dec-passos{margin:16px 0 0;padding-left:1.4em}
+.dec-campos{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.dec-campos label{display:flex;flex-direction:column;gap:5px;font-weight:700}
+.dec-campos input,.dec-campos select,.dec-campos textarea{width:100%;font-weight:400}
+.dec-botoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.dec-botoes button,.dec-link{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border:2px solid currentColor;border-radius:14px;background:none;font-size:20px;font-weight:760;text-decoration:none}
+.dec-botoes button:hover{background:var(--destaque)}
+.dec-botoes .dec-principal,.dec-botoes .dec-principal:hover,.dec-link{border-color:var(--botao);background:var(--botao);color:var(--no-botao)}
+.dec-botoes .dec-depois{padding:0 16px;border-color:transparent;font-size:17px;font-weight:400;text-decoration:underline;text-underline-offset:4px}
+.dec-botoes button[aria-busy=true]{opacity:.55;transition:opacity .2s .6s}
+.dec-falta{margin-top:14px}
+.dec-vazio{display:flex;flex-direction:column;align-items:flex-start;gap:18px}

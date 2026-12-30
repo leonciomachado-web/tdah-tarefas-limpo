@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarefas</title>
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<script>try{if(localStorage.getItem("tarefas:tema")==="escuro")document.documentElement.setAttribute("data-tema","escuro")}catch(e){}</script>
+<link rel="preload" href="/agora/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/agora/agora.css">
+<link rel="stylesheet" href="/agora/telas/semana.css">
+<link rel="stylesheet" href="/agora/telas/decidir.css">
+<link rel="stylesheet" href="/agora/telas/historico.css">
+<link rel="stylesheet" href="/agora/telas/metricas.css">
+<link rel="stylesheet" href="/agora/telas/objetivos.css">
+<link rel="stylesheet" href="/agora/telas/email.css">
+<link rel="stylesheet" href="/agora/telas/sessoes.css">
+<link rel="stylesheet" href="/agora/telas/orquestrador.css">
+<link rel="stylesheet" href="/agora/telas/tempo.css">
+<link rel="stylesheet" href="/agora/telas/dia.css">
+<link rel="stylesheet" href="/agora/telas/caixa.css">
+<link rel="stylesheet" href="/agora/telas/pastas.css">
+<link rel="stylesheet" href="/agora/telas/perfil.css">
+<link rel="stylesheet" href="/agora/telas/ficha.css">
+</head>
+<body>
+<div id="app"><p class="espera">Loading...</p></div>
+<script type="module">
+import init from "/agora/pkg/agora.js";
+init({ module_or_path: "/agora/pkg/agora.wasm" }).catch((erro) => {
+  console.error(erro);
+  document.getElementById("app").innerHTML = '<p class="espera">The screen did not open. Reload the page or use the <a href="/agenda-antiga">old agenda</a>.</p>';
+});
+</script>
+</body>
+</html>

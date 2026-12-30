@@ -179,7 +179,7 @@ fn como_tarefa(e: &Evento, d: &str) -> Value {
     })
 }
 
-async fn montar(pool: &SqlitePool, query: Option<&str>) -> Result<Value, String> {
+pub(crate) async fn montar(pool: &SqlitePool, query: Option<&str>) -> Result<Value, String> {
     let par = |n: &str| param(query, n).map_or(Value::Null, Value::String);
     let janela = port::validar_janela_agenda(par("from"), par("to")).map_err(mensagem)?;
     let from = janela["from"].as_str().unwrap_or_default().to_string();
@@ -219,7 +219,13 @@ async fn montar(pool: &SqlitePool, query: Option<&str>) -> Result<Value, String>
         for t in &todas {
             if t.planned_for.as_deref().or(t.deadline.as_deref()) == Some(d.as_str()) {
                 ids.insert(t.id.as_str());
-                tarefas.push(valor(t)?);
+                let mut v = valor(t)?;
+                // Diferença do TS: sem a marca, o "feito" da tela mandava `complete` e encerrava a
+                // repetição para sempre.
+                if let Some(o) = v.as_object_mut().filter(|_| t.frequency.is_some()) {
+                    o.insert("recorrente".into(), Value::Bool(true));
+                }
+                tarefas.push(v);
             }
         }
         for t in &recorrentes {
@@ -291,6 +297,11 @@ async fn montar(pool: &SqlitePool, query: Option<&str>) -> Result<Value, String>
         "dias": dias,
         "lanes": { "atrasado": atrasado, "semData": sem_data, "estaSemana": esta_semana, "aguardando": aguardando },
     }))
+}
+
+/// O dia `d` da agenda, como em `dias[0]` de `from = to = d`.
+pub(crate) async fn dia(pool: &SqlitePool, d: &str) -> Result<Value, String> {
+    montar(pool, Some(&format!("from={d}&to={d}"))).await.map(|mut v| v["dias"][0].take())
 }
 
 pub async fn get(pool: &SqlitePool, query: Option<&str>) -> Response {

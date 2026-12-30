@@ -3,7 +3,7 @@
 use serde_json::{Value, json};
 use tarefas_dados::SqlitePool;
 
-use crate::goals::mudar_status;
+use crate::goals::{editar, mudar_status};
 
 async fn banco(nome: &str) -> SqlitePool {
     let caminho = std::env::temp_dir().join(format!("tarefas-goals-patch-{nome}-{}.db", std::process::id()));
@@ -88,4 +88,44 @@ async fn status_invalido_corpo_vazio_e_id_inexistente_dao_erro() {
 
     let intacto = json_do(&tarefas_dados::goals::buscar(&pool, &id).await.unwrap().unwrap());
     assert_eq!(intacto["status"], "ativo", "erros não gravam");
+}
+
+#[tokio::test]
+async fn editar_muda_titulo_e_descricao_e_nao_o_estado() {
+    let pool = banco("editar").await;
+    let id = novo_goal(&pool).await;
+    mudar_status(&pool, &id, &json!({"status": "pausado"})).await.unwrap();
+    let g = json_do(&editar(&pool, &id, &json!({"title": " novo ", "description": " texto "})).await.unwrap());
+    assert_eq!((&g["title"], &g["description"], &g["status"]), (&json!("novo"), &json!("texto"), &json!("pausado")));
+    let g = json_do(&editar(&pool, &id, &json!({"title": "novo", "description": null})).await.unwrap());
+    assert!(g["description"].is_null());
+    assert!(editar(&pool, &id, &json!({"title": "  ", "description": null})).await.is_err());
+    assert!(editar(&pool, "nao-existe", &json!({"title": "x", "description": null})).await.is_err());
+}
+
+#[tokio::test]
+async fn email_visto_volta_a_pendente() {
+    use tarefas_dados::email;
+    let pool = banco("email-volta").await;
+    let novo = email::ItemNovo {
+        account: "trabalho".into(),
+        message_id: "m1".into(),
+        remetente: "r".into(),
+        assunto: "a".into(),
+        recebido_em: tarefas_dados::tempo::Ms::agora(),
+        classificacao: "responder".into(),
+        resumo: "x".into(),
+        rascunho_id: None,
+    };
+    let id = email::propor(&pool, novo).await.unwrap().id;
+    for (status, espera) in [("revisado", 200), ("pendente", 200), ("outro", 400)] {
+        let req = axum::extract::Request::builder()
+            .method("PATCH")
+            .header("host", "localhost:3010")
+            .header("origin", "http://localhost:3010")
+            .body(axum::body::Body::from(json!({ "status": status }).to_string()))
+            .unwrap();
+        assert_eq!(crate::email_digest::patch(&pool, &id, req).await.status().as_u16(), espera, "{status}");
+    }
+    assert_eq!(email::listar(&pool, Some("pendente"), None).await.unwrap().len(), 1);
 }

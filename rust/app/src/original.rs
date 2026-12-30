@@ -1,7 +1,6 @@
 use std::ffi::OsString;
 use std::io::Write;
 use std::net::TcpListener;
-use std::path::Path;
 use std::process::{Child, Command, Stdio};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -11,10 +10,6 @@ use axum::extract::{Request, State};
 use axum::http::{StatusCode, header};
 use axum::response::{IntoResponse, Response};
 
-const ROOT: &str = match option_env!("RUST_ANYTHING_REPO") {
-    Some(root) => root,
-    None => concat!(env!("CARGO_MANIFEST_DIR"), "/../.."),
-};
 const RUN: &[&str] = &["node", "server.mjs", "-p", "{port}"];
 const FALLBACK_LOG: &str = "RUST_ANYTHING_FALLBACK_LOG";
 const READY: Option<&str> = Some("GET /api/goals");
@@ -24,7 +19,7 @@ fn resolve(word: &str, port: u16) -> OsString {
     if word.starts_with('-') {
         return word.into();
     }
-    let path = Path::new(ROOT).join(&word);
+    let path = tarefas_api::raiz_do_app().join(&word);
     let looks_like_path = word.contains('/') || word.contains('\\') || path.is_file();
     if looks_like_path && path.exists() {
         return std::path::absolute(&path).unwrap_or(path).into_os_string();
@@ -80,7 +75,7 @@ impl Original {
         let mut child = Command::new(resolve(program, port))
             .args(rest.iter().map(|w| resolve(w, port)))
             .args(std::env::args_os().skip(1))
-            .current_dir(ROOT)
+            .current_dir(tarefas_api::raiz_do_app())
             .env("PORT", port.to_string())
             .env_remove(FALLBACK_LOG)
             .stdin(Stdio::null())

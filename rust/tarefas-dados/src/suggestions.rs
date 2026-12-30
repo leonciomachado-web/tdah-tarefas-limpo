@@ -201,7 +201,7 @@ pub async fn aceitar_breakdown(pool: &SqlitePool, id: &str, titulos: &[String]) 
         .map_err(Erro::de_sqlx)?;
         sqlx::query(
             r#"INSERT INTO "TaskEvento" ("id", "taskId", "campo", "valorAntigo", "valorNovo", "origem", "createdAt")
-               VALUES (?, ?, 'criada', NULL, ?, 'ui', ?)"#,
+               VALUES (?, ?, 'criada', NULL, ?, 'sugestao', ?)"#,
         )
         .bind(cuid::novo())
         .bind(&nova.id)

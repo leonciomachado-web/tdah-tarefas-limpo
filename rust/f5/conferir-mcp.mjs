@@ -472,7 +472,10 @@ for (const c of cenarios.filter((x) => x.nome.includes(so))) {
       if (!vale) falha(`${onde}: verificação sobre o TS não bateu: ${ra.limpo.slice(0, 300)}`);
     }
     if (p.contrato) {
-      const contrato = JSON.parse(fs.readFileSync(path.join(aqui, "contrato-mcp.json"), "utf8"));
+      const contrato = JSON.parse(fs.readFileSync(path.join(aqui, "contrato-mcp.json"), "utf8")
+        .replaceAll("{{NOME}}", "the user")
+        .replaceAll("{{AREAS}}", " (financas/atelier/musica/produtos/comercial)")
+        .replaceAll("{{PASTAS}}", "um caso em financas/casos/, um projeto em produtos/, etc."));
       if (JSON.stringify(rb.cru.result?.tools) !== JSON.stringify(contrato.tools)) falha(`${onde}: tools/list de B difere do contrato-mcp.json`);
     }
     if (ra.limpo === rb.limpo) return;

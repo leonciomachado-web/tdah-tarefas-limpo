@@ -1,6 +1,8 @@
 import { execFileSync } from "node:child_process";
 
-const PYTHON_EXE = "E:\\ferramentas\\transcritor-reels\\venv\\Scripts\\python.exe";
+// `TAREFAS_TRANSCRITOR_DIR`: a pasta do transcritor (venv e `core.py`).
+const DIR_TRANSCRITOR = process.env.TAREFAS_TRANSCRITOR_DIR || "E:\\ferramentas\\transcritor-reels";
+const PYTHON_EXE = `${DIR_TRANSCRITOR}\\venv\\Scripts\\python.exe`;
 const SCRIPT_TRANSCREVER = "scripts/transcrever_audio.py";
 
 export type ExecutorTranscricao = (caminhoAudio: string) => string;

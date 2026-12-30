@@ -348,7 +348,7 @@ export function focoTarefa(titulo: string, descricao: string | null): string {
   const tituloLimpo = titulo.trim();
   const descricaoLimpa = descricao?.trim();
   if (descricaoLimpa) {
-    return `Voce esta retomando especificamente a tarefa "${tituloLimpo}". Descricao: ${descricaoLimpa}.`;
+    return `You are resuming this specific task: "${tituloLimpo}". Description: ${descricaoLimpa}.`;
   }
-  return `Voce esta retomando especificamente a tarefa "${tituloLimpo}".`;
+  return `You are resuming this specific task: "${tituloLimpo}".`;
 }

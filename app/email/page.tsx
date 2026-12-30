@@ -16,14 +16,23 @@ interface EmailDigestItemView {
 }
 
 const NOME_CONTA: Record<string, string> = {
-  trabalho: "Trabalho (trabalho@example.com)",
-  pessoal: "Pessoal (pessoal@example.com)",
+  trabalho: "Trabalho",
+  pessoal: "Pessoal",
 };
 
 export default function EmailDigestPage() {
   const [nivelZoom] = useZoomNivel();
   const [itens, setItens] = useState<EmailDigestItemView[] | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  // Os endereços vêm do servidor: não ficam no código da tela.
+  const [contas, setContas] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    fetch("/api/config")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body) => setContas(body?.contas ?? {}))
+      .catch(() => {});
+  }, []);
 
   async function carregar() {
     try {
@@ -82,6 +91,7 @@ export default function EmailDigestPage() {
         <section key={account} style={{ marginBottom: 24 }}>
           <h2 style={{ fontSize: 14, color: CORES.textoSecundario, marginBottom: 8 }}>
             {NOME_CONTA[account] ?? account}
+            {contas[account] ? ` (${contas[account]})` : ""}
           </h2>
           {lista.map((item) => (
             <div

@@ -18,15 +18,15 @@ const SEM_SINAL_MS = 10 * 60_000;
 
 // Ordem da secao 5 do plano.
 const COLUNAS: { id: string; rotulo: string; destaque?: boolean }[] = [
-  { id: "triagem", rotulo: "Triagem" },
-  { id: "fila", rotulo: "Fila" },
-  { id: "rodando", rotulo: "Rodando" },
-  { id: "verificando", rotulo: "Verificando" },
-  { id: "pacote", rotulo: "Pacote de ok", destaque: true },
-  { id: "so_dono", rotulo: "Só o usuário", destaque: true },
-  { id: "aguardando", rotulo: "Aguardando" },
-  { id: "bloqueado", rotulo: "Bloqueado" },
-  { id: "feito", rotulo: "Feito" },
+  { id: "triagem", rotulo: "Triage" },
+  { id: "fila", rotulo: "Queue" },
+  { id: "rodando", rotulo: "Running" },
+  { id: "verificando", rotulo: "Checking" },
+  { id: "pacote", rotulo: "Needs your ok", destaque: true },
+  { id: "so_dono", rotulo: "Only you", destaque: true },
+  { id: "aguardando", rotulo: "Waiting" },
+  { id: "bloqueado", rotulo: "Blocked" },
+  { id: "feito", rotulo: "Done" },
 ];
 
 interface Rodada {
@@ -58,14 +58,14 @@ interface Quadro {
 
 function hhmm(iso: string): string {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 }
 
 const ROTULO_FASE: Record<string, string> = {
-  triagem: "Triagem",
-  executando: "Executando",
-  conduzindo: "Conduzindo",
-  fechada: "Fechada",
+  triagem: "Triage",
+  executando: "Running",
+  conduzindo: "Coordinating",
+  fechada: "Closed",
 };
 
 const LINK: CSSProperties = { fontFamily: "var(--font-mono)", fontSize: 12, color: CORES.textoSecundario };
@@ -95,7 +95,7 @@ export default function PaginaOrquestrador() {
           fetch("/api/orquestrador/rodadas", { signal: controller.signal }),
         ]);
         if (!rq.ok) {
-          if (!cancelado) setErro("Não consegui carregar o quadro.");
+          if (!cancelado) setErro("I could not load the board.");
           return;
         }
         const corpo: Quadro = await rq.json();
@@ -109,7 +109,7 @@ export default function PaginaOrquestrador() {
       } catch (err) {
         if (cancelado) return;
         if (err instanceof DOMException && err.name === "AbortError") return;
-        setErro("Não consegui carregar o quadro.");
+        setErro("I could not load the board.");
       }
     }
 
@@ -139,7 +139,7 @@ export default function PaginaOrquestrador() {
 
   async function aoAbrirPasta(taskId: string) {
     const r = await abrirPasta(taskId);
-    setAvisoPasta(r.ok ? null : (r.error ?? "não consegui abrir a pasta"));
+    setAvisoPasta(r.ok ? null : (r.error ?? "I could not open the folder"));
   }
 
   return (
@@ -148,7 +148,7 @@ export default function PaginaOrquestrador() {
         <Link href="/" style={LINK}>
           ← Tarefas
         </Link>
-        <h1 style={{ fontSize: 18, margin: 0 }}>Orquestrador</h1>
+        <h1 style={{ fontSize: 18, margin: 0 }}>Orchestrator</h1>
         {rodada ? (
           <>
             <span style={LINK}>
@@ -164,16 +164,16 @@ export default function PaginaOrquestrador() {
             </span>
           </>
         ) : (
-          <span style={LINK}>nenhuma rodada ainda</span>
+          <span style={LINK}>no run yet</span>
         )}
         {rodadas.length > 1 && (
           <select
             value={rodadaEscolhida}
             onChange={(e) => setRodadaEscolhida(e.target.value)}
-            aria-label="rodada"
+            aria-label="run"
             style={{ fontFamily: "var(--font-mono)", fontSize: 12 }}
           >
-            <option value="">mais recente</option>
+            <option value="">most recent</option>
             {rodadas.map((r) => (
               <option key={r.id} value={r.id}>
                 {r.dia} · {ROTULO_FASE[r.fase] ?? r.fase}
@@ -276,18 +276,18 @@ export default function PaginaOrquestrador() {
           >
             <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
               <strong style={{ fontSize: 13, wordBreak: "break-word" }}>{itemAberto.titulo}</strong>
-              <button type="button" onClick={() => setAberto(null)} style={estiloBotao()} aria-label="fechar painel">
+              <button type="button" onClick={() => setAberto(null)} style={estiloBotao()} aria-label="close panel">
                 ×
               </button>
             </div>
             {itemAberto.acao && (
               <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>
-                <b>Ação:</b> {itemAberto.acao}
+                <b>Action:</b> {itemAberto.acao}
               </p>
             )}
             {itemAberto.decisao && (
               <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>
-                <b>Decisão:</b> {itemAberto.decisao}
+                <b>Decision:</b> {itemAberto.decisao}
               </p>
             )}
             {itemAberto.arquivo && (
@@ -296,7 +296,7 @@ export default function PaginaOrquestrador() {
             <h3 style={{ margin: "4px 0 0", fontSize: 12, textTransform: "uppercase", color: CORES.textoSecundario }}>
               Linha do tempo
             </h3>
-            {eventosDoItem.length === 0 && <span style={{ color: CORES.textoMuted }}>sem eventos recentes</span>}
+            {eventosDoItem.length === 0 && <span style={{ color: CORES.textoMuted }}>no recent events</span>}
             {eventosDoItem.map((e) => (
               <div key={e.id}>
                 <span style={{ fontFamily: "var(--font-mono)", color: CORES.textoMuted }}>{hhmm(e.criadoEm)}</span> {e.texto}

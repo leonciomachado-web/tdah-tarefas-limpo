@@ -7,7 +7,7 @@ use tarefas_dados::tempo::Ms;
 use tarefas_dados::{Resultado, SqlitePool, jobrun, perfil, settings};
 
 use crate::checkin_noite_envio::{Status, previstas_do_dia};
-use crate::comum::{com_retry, dia_logico, hora_local, proximo_dia};
+use crate::comum::{com_retry, dia_fechado, dia_logico, hora_local, proximo_dia};
 
 pub const NOME: &str = "checkin-noite-fechamento";
 
@@ -18,6 +18,9 @@ async fn tentar(pool: &SqlitePool, agora: Ms, hoje: &str) -> Result<(Status, Str
     let ja = com_retry(|| jobrun::algum_ok(pool, NOME, hoje)).await.map_err(|e| e.to_string())?;
     if ja.is_some() {
         return Ok((Status::Pulado, "já fechado hoje".to_string()));
+    }
+    if dia_fechado(pool, hoje).await {
+        return Ok((Status::Pulado, "o dia já foi fechado no app".to_string()));
     }
     let ajustes = com_retry(|| settings::get_settings(pool)).await.map_err(|e| e.to_string())?;
     if hora_local(agora) < ajustes.work_end {

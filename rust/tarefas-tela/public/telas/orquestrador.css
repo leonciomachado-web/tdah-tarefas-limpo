@@ -1,0 +1,26 @@
+/* Tela orquestrador: classes com prefixo .orq- */
+.orq,.orq-bloco{display:flex;flex-direction:column;gap:24px}
+.orq-bloco:empty{display:none}
+.orq-seletor{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.orq-precisa{font-size:28px;font-weight:780}
+.orq-precisa a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:14px;background:var(--cartao);color:var(--no-cartao)}
+.orq-alerta{padding:12px 18px;border:2px solid var(--alerta);border-radius:12px;color:var(--alerta);font-weight:700}
+.orq-lista{display:flex;flex-direction:column;gap:12px;margin:8px 0 0;padding:0;list-style:none}
+.orq-cartao{display:flex;flex-direction:column;gap:8px;padding:16px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--branco);overflow-wrap:anywhere}
+.orq-cartao h3{margin:0;font-size:20px;line-height:1.25}
+.orq-pacote .orq-cartao,.orq-so_dono .orq-cartao{border:2px solid var(--divisa);border-left-width:10px;background:var(--destaque)}
+.orq-pacote .orq-cartao h3,.orq-so_dono .orq-cartao h3{font-size:24px}
+/* Sobre o destaque, o texto suave perde contraste. */
+.orq-pacote .orq-cartao .miudo,.orq-so_dono .orq-cartao .miudo{color:inherit}
+.orq-linha{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.orq-selo{font-size:15px;padding:0 10px;border:1px solid currentColor;border-radius:12px}
+.orq-cartao .acoes button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:12px;background:none}
+.orq details>summary{min-height:44px;display:list-item;align-content:center}
+.orq-detalhe>summary{font-size:16px;font-weight:400}
+.orq-texto{white-space:pre-wrap;margin-bottom:8px}
+.orq-enviado{font-weight:700}
+.orq-cartao .acoes button:disabled{opacity:.5;cursor:not-allowed}
+.orq-nota{align-items:center}
+.orq-nota input{flex:1 1 220px;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--linha);border-radius:12px;background:var(--branco);color:inherit;font:inherit}
+.orq-tempo{margin:6px 0 0;padding:0;list-style:none}
+.orq-tempo li{padding:4px 0;border-bottom:1px solid var(--linha)}

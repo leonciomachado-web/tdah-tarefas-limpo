@@ -55,6 +55,8 @@ model Task {
   timeEntries   TimeEntry[]
   sessoesClaude SessaoClaude[]
   orqItens      OrqItem[]
+  foco          TaskFoco?
+  capturas      Captura[]
 
   @@index([goalId])
   @@index([status, order, createdAt])
@@ -377,4 +379,55 @@ model OrqAcao {
   resultado String?
 
   @@index([rodadaId, lidaEm])
+}
+
+// --- Foco, caixa de entrada, dia e avisos (29/12/2026) ---
+// Tabelas separadas de proposito: a Task, o MCP antigo e o conector remoto nao mudam de forma.
+// Datas em ms (Int no Prisma, 64 bits no SQLite), como no quadro do orquestrador.
+
+// O que ajuda a comecar e a voltar. `prazo fatal` continua sendo a marca #fatal na descricao.
+model TaskFoco {
+  taskId       String  @id
+  task         Task    @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  proximoPasso String? // uma linha: o primeiro movimento
+  ondeParei    String? // a nota de quem parou no meio
+  ondePareiEm  Int?
+  quemFaz      String? // "eu" | "claude" | "terceiro"; nulo = nao disse
+  prazoTipo    String? // "real" (de fora) | "meta" (data propria); nulo = nao disse
+  atualizadoEm Int
+}
+
+// Anotacao solta, sem prazo nem resumo. Vira tarefa depois, pela pessoa ou pelo Claude.
+model Captura {
+  id           String  @id @default(cuid())
+  texto        String
+  origem       String  @default("tela") // "tela" | "foco" | "celular" | "voz" | "claude" | "email"
+  estado       String  @default("aberta") // "aberta" | "claude" | "proposta" | "tarefa" | "descartada"
+  taskId       String?
+  task         Task?   @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  sugestaoId   String? // proposta (Suggestion) nascida daqui: recusada, a anotacao volta para a caixa
+  chaveExterna String? @unique // id da mensagem do celular: repetir a leitura nao duplica
+  criadaEm     Int
+  resolvidaEm  Int?
+
+  @@index([estado, criadaEm])
+  @@index([taskId])
+}
+
+// Comecar e fechar o dia. A linha de amanha pode nascer hoje, ao fechar o dia.
+model Dia {
+  data          String  @id // "AAAA-MM-DD"
+  modo          String  @default("normal") // "normal" | "leve" | "dificil"
+  escolhidas    String  @default("[]") // JSON com ate 3 ids de tarefa, em ordem
+  primeiroPasso String?
+  primeiraHora  String? // "HH:MM"
+  comecouEm     Int?
+  fechouEm      Int?
+  atualizadoEm  Int
+}
+
+// Um aviso por chave: impede repetir e permite teto por dia.
+model AvisoEnviado {
+  chave     String @id
+  enviadoEm Int
 }

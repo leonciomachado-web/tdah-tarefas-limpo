@@ -1,0 +1,23 @@
+/* Tela pastas: classes com prefixo .pas- */
+.pas{display:flex;flex-direction:column;gap:28px}
+.pas-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px;margin:8px 0 0;padding:0;list-style:none;align-items:start}
+.pas-cartao{display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px 20px;border:1px solid var(--linha);border-radius:16px;background:var(--branco);overflow-wrap:anywhere}
+.pas-cartao h3{margin:0;font-size:22px;line-height:1.25}
+.pas-topo{display:flex;margin:0}
+.pas-motivo{font-weight:700}
+.pas-passo{padding:12px 16px;border-radius:12px;background:var(--destaque)}
+.pas-passo p{margin:0}
+.pas-rotulo{font-size:15px}
+.pas-cartao ul{margin:0;padding:0;list-style:none}
+.pas-tarefas li{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;border-bottom:1px solid var(--linha)}
+.pas-cartao .pas-link{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;border:0;border-radius:0;background:none;text-align:left;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.pas-conversa{font-size:16px}
+.pas-confere>summary,.pas>details>summary{min-height:44px;display:list-item;align-content:center}
+.pas-confere>summary{margin:0;font-size:16px;font-weight:400}
+.pas-cartao .pas-confere ul{padding-left:20px;list-style:disc}
+.pas-cartao .acoes button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:12px;background:none;text-align:left}
+.pas-cartao .acoes button:hover{background:var(--destaque)}
+.pas-cartao .acoes .forte{border-color:var(--botao);background:var(--botao);color:var(--no-botao);font-weight:700}
+.pas-cartao .acoes [aria-disabled=true]{opacity:.55;cursor:default}
+.pas-caminho{margin:0;font-size:13px}
+.pas-mais{margin-top:12px}

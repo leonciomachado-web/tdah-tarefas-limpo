@@ -50,20 +50,25 @@ const TIME_BASE = z.string().regex(/^\d{2}:\d{2}$/, "use o formato HH:MM");
 const TIME_SHAPE = TIME_BASE.optional();
 const TIME_SHAPE_NULLABLE = TIME_BASE.nullable().optional();
 
+// Mesmas variáveis e mesmos padrões do MCP em Rust (`rust/tarefas-mcp/src/contrato.rs`).
+const NOME = process.env.TAREFAS_NOME_USUARIO || "the user";
+const AREAS = process.env.TAREFAS_CONTRATO_AREAS ?? " (financas/atelier/musica/produtos/comercial)";
+const PASTAS = process.env.TAREFAS_CONTRATO_PASTAS ?? "um caso em financas/casos/, um projeto em produtos/, etc.";
+
 server.tool(
   "create_task",
   "Cria uma tarefa pessoal. Infira `workspace` pelo diretório da sessão atual usando o " +
-    "roteamento do CLAUDE.md raiz (financas/atelier/musica/produtos/comercial); se a sessão " +
+    `roteamento do CLAUDE.md raiz${AREAS}; se a sessão ` +
     "não estiver em nenhum workspace conhecido, pergunte antes de criar — nunca assuma " +
     "`pessoal` como default silencioso. Preencha `sourcePath` com o caminho absoluto " +
-    "completo sempre que a tarefa estiver ligada a uma pasta real (um caso em " +
-    "financas/casos/, um projeto em produtos/, etc.) — isso liga o ícone de pasta e o " +
+    "completo sempre que a tarefa estiver ligada a uma pasta real (" +
+    `${PASTAS}) — isso liga o ícone de pasta e o ` +
     "botão 'retomar no Claude Code' no card; nunca deixe um caminho relativo ou parcial. " +
     "Use `parentId` para criar esta tarefa já como filha de outra na árvore de decomposição, " +
     "`dependsOnId` para já nascer dependente de outra tarefa, e `estimateMin` para estimar a " +
     "duração em minutos — útil para criar um caso completo (raiz + descendentes amarrados) " +
     "num só passo. Use `goalId` para vincular esta tarefa a um Goal existente (list_goals primeiro) " +
-    "APENAS quando isso for pedido explícito do usuário na conversa ou parte de uma decomposição de " +
+    "APENAS quando isso for pedido explícito do " + `${NOME} na conversa ou parte de uma decomposição de ` +
     "um Goal já aceito por ele (mesma norma de parentId/dependsOnId acima) — se a ideia de vincular " +
     "uma tarefa JÁ EXISTENTE a um Goal for iniciativa sua, sem pedido explícito, use " +
     "propose_link_goal em vez de goalId aqui, que exige aceite humano antes de aplicar.",
@@ -111,7 +116,7 @@ server.tool(
 server.tool(
   "update_task",
   "Atualiza campos parciais de uma tarefa existente pelo id. Use para edição " +
-    "pedida explicitamente pelo usuário na conversa (ex.: \"muda o prazo pra sexta\", " +
+    `pedida explicitamente pelo ${NOME} na conversa (ex.: "muda o prazo pra sexta", ` +
     "\"marca prioridade alta\", \"isso depende daquela outra\"). Para sugerir " +
     "plannedFor, deadline, parentId ou dependsOnId por iniciativa própria da IA " +
     "(sem pedido explícito), use propose_planned_for/propose_deadline/propose_parent/" +

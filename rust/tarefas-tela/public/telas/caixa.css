@@ -1,0 +1,30 @@
+/* Anotar (no topo de todas as telas): prefixo .an. Tela Caixa: prefixo .cx. */
+.an{position:relative}
+.an-botao{gap:8px}
+.an-caixa{position:absolute;z-index:22;top:calc(100% + 8px);right:0;width:min(440px,calc(100vw - 32px));padding:16px;border:1px solid var(--linha);border-radius:16px;background:var(--branco);box-shadow:0 12px 32px rgb(0 0 0/.22)}
+@media(max-width:900px){.topo{position:relative}.an{position:static}.an-caixa{top:100%;left:0;width:auto}}
+.an-form{display:flex;flex-direction:column;gap:10px}
+.an-form>label:first-child{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.an-form textarea{width:100%;font-weight:400;font-size:19px}
+.an-linhas{display:flex;align-items:center;gap:8px;min-height:44px}
+.an-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.an-guardar{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--botao);color:var(--no-botao);font-weight:700}
+.an-desfazer,.an-pe button{min-height:44px;padding:0 8px;border:0;background:none;text-decoration:underline}
+.an-pe{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 0}
+.an-pe a{display:inline-flex;align-items:center;min-height:44px}
+.cx{display:flex;flex-direction:column;gap:20px;max-width:760px;overflow-wrap:anywhere}
+.cx-cartao{display:flex;flex-direction:column;gap:14px}
+.cx-cartao h2,.cx-cartao p{margin:0}
+.cx-texto{white-space:pre-wrap;overflow-wrap:anywhere}
+.cx-cartao>.cx-texto{font-size:24px;line-height:1.35}
+.cx-form{display:flex;flex-direction:column;gap:16px}
+.cx-form label{display:flex;flex-direction:column;gap:5px;font-weight:700}
+.cx-form label>input{width:100%;font-weight:400}
+.cx-form label.cx-marcar{flex-direction:row;align-items:center;min-height:44px;gap:8px;font-weight:400}
+.cx-form label.cx-marcar input{width:22px}
+.cx-form fieldset{margin:0;padding:0;border:0;min-width:0}
+.cx-form legend{margin-bottom:6px;padding:0;font-weight:700}
+.cx-claude summary{display:flex;align-items:center;min-height:44px;margin:0}
+.cx-claude ul{margin:8px 0 14px;padding:0;list-style:none}
+.cx-claude li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 0;border-bottom:1px solid var(--linha)}
+.cx-claude li span{flex:1 1 260px;min-width:0}

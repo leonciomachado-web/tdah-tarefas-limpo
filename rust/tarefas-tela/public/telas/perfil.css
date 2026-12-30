@@ -1,0 +1,9 @@
+/* Tela perfil: classes com prefixo .perfil */
+.perfil{display:flex;flex-direction:column;gap:16px;max-width:780px}
+.perfil .painel{display:flex;flex-direction:column;gap:12px}
+.perfil label{display:flex;flex-direction:column;gap:5px;font-weight:700}
+.perfil input,.perfil textarea{width:100%;font-weight:400}
+.perfil-horario{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.perfil dl{margin:0}
+.perfil dt{font-weight:700}
+.perfil dd{margin:0 0 12px}

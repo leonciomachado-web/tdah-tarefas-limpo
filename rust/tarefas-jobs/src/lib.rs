@@ -4,15 +4,22 @@
 //! `tarefas-jobs` usa sempre a hora real e as pastas reais.
 
 pub mod arquivar_concluidas;
+pub mod aviso_contador;
 pub mod backstop;
+pub mod caixa_celular;
 pub mod calendario_diff;
 pub mod checkin_manha_envio;
 pub mod checkin_manha_leitura;
 pub mod checkin_noite_envio;
 pub mod checkin_noite_fechamento;
 pub mod comum;
+pub mod contexto;
 pub mod digest;
+pub mod email_limpar;
+pub mod icm_varredura;
+pub mod migrar;
 pub mod ntfy;
+pub mod pasta;
 pub mod sessoes_varredura;
 pub mod snapshot;
 pub mod timer_cutoff;
@@ -21,6 +28,9 @@ pub mod verificar_schema;
 pub mod vigia_coletar;
 pub mod vigia_prazo_fatal;
 pub mod vigia_waiting;
+
+#[cfg(test)]
+mod testes_rotinas;
 
 use tarefas_dados::tempo::Ms;
 use tarefas_dados::{SqlitePool, conectar};
@@ -40,6 +50,10 @@ pub const JOBS: &[&str] = &[
     arquivar_concluidas::NOME,
     verificar_schema::NOME,
     vigia_prazo_fatal::NOME,
+    aviso_contador::NOME,
+    caixa_celular::NOME,
+    icm_varredura::NOME,
+    email_limpar::NOME,
     NOME_CALENDARIO_DIFF,
 ];
 
@@ -58,7 +72,7 @@ pub struct Contexto {
 
 impl Contexto {
     pub fn real() -> Self {
-        Contexto { agora: Ms::agora(), raiz_projects: None, vigia: Some(vigia_prazo_fatal::Caminhos::reais()) }
+        Contexto { agora: Ms::agora(), raiz_projects: None, vigia: vigia_prazo_fatal::Caminhos::reais() }
     }
 }
 
@@ -75,7 +89,11 @@ pub async fn executar(nome: &str, ctx: &Contexto) -> i32 {
             codigo
         }
         backstop::NOME => {
-            let raiz = ctx.raiz_projects.as_deref().unwrap_or(backstop::RAIZ_PADRAO);
+            let Some(raiz) = ctx.raiz_projects.clone().or_else(backstop::raiz_projetos) else {
+                eprintln!("job-{nome}: desligado, defina TAREFAS_CLAUDE_PROJECTS_DIR ou TAREFAS_WORKSPACE_ROOT");
+                return 1;
+            };
+            let raiz = raiz.as_str();
             let codigo = rodar_e_imprimir(nome, |pool| async move {
                 backstop::rodar(&pool, raiz, ctx.agora).await.map(|s| (s.ok, s.linha()))
             })
@@ -159,6 +177,21 @@ pub async fn executar(nome: &str, ctx: &Contexto) -> i32 {
         // Sem monitor: a rotina antiga não tinha ping (o VPS vigia o sinal vivo).
         vigia_prazo_fatal::NOME => vigiar_prazos(ctx).await,
         NOME_CALENDARIO_DIFF => diff_calendario().await,
+        aviso_contador::NOME => {
+            rodar_e_imprimir(nome, |pool| async move { aviso_contador::executar(&pool, ctx.agora).await }).await
+        }
+        caixa_celular::NOME => {
+            rodar_e_imprimir(nome, |pool| async move { caixa_celular::rodar(&pool, ctx.agora).await }).await
+        }
+        icm_varredura::NOME => {
+            rodar_e_imprimir(nome, |pool| async move {
+                icm_varredura::rodar(&pool, &pasta::raiz(), ctx.agora).await
+            })
+            .await
+        }
+        email_limpar::NOME => {
+            rodar_e_imprimir(nome, |pool| async move { email_limpar::rodar(&pool, ctx.agora).await }).await
+        }
         _ => {
             eprintln!("job desconhecido: {nome} (aceitos: {})", JOBS.join(", "));
             2
@@ -253,10 +286,44 @@ async fn vigiar_prazos(ctx: &Contexto) -> i32 {
         Ok(true) => 0,
         Ok(false) => 1,
         Err(msg) => {
-            eprintln!("job-{}: {msg}", job::NOME);
+            // `eprintln!` derruba o processo com o log sem escrita.
+            let _ = std::io::Write::write_fmt(&mut std::io::stderr(), format_args!("job-{}: {msg}\n", job::NOME));
             1
         }
     }
+}
+
+const TENTATIVAS: usize = 3;
+
+/// `tarefas-jobs tem-caixa`: 0 se há anotação marcada para o Claude organizar, 3 se não há. Cada anotação
+/// justifica até 3 chamadas: a que o Claude não entendeu fica na caixa, sem gastar uma chamada por hora.
+pub async fn tem_caixa() -> i32 {
+    let rodada = async {
+        let pool = abrir().await?;
+        ha_para_organizar(&pool, Ms::agora()).await.map_err(|e| e.to_string())
+    };
+    match rodada.await {
+        Ok(true) => 0,
+        Ok(false) => 3,
+        Err(msg) => {
+            eprintln!("tem-caixa: {msg}");
+            1
+        }
+    }
+}
+
+async fn ha_para_organizar(pool: &SqlitePool, agora: Ms) -> tarefas_dados::Resultado<bool> {
+    use tarefas_dados::avisos::{TENTATIVAS_DA_CAIXA, marcar};
+    let mut ha = false;
+    for c in tarefas_dados::capturas::pendentes(pool).await?.iter().filter(|c| c.estado == "claude") {
+        for n in 1..=TENTATIVAS {
+            if marcar(pool, &format!("{TENTATIVAS_DA_CAIXA}{}:{n}", c.id), agora).await? {
+                ha = true;
+                break;
+            }
+        }
+    }
+    Ok(ha)
 }
 
 /// O pool pelo `DATABASE_URL`, obrigatório: sem ele o job não adivinha banco.

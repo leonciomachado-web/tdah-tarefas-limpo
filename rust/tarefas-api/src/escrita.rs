@@ -100,6 +100,9 @@ pub fn origem_autorizada(headers: &HeaderMap) -> bool {
 /// portaPublica)` saem 403 em texto puro. Os cabeçalhos crus do Node juntam `origin` repetido com
 /// `", "` e ficam com o primeiro `referer` (está na lista de duplicados descartados).
 pub fn portao(metodo: &str, headers: &HeaderMap) -> Option<Response> {
+    if !host_local(headers) {
+        return Some(recusa("Endereço não reconhecido."));
+    }
     if !matches!(metodo, "POST" | "PUT" | "PATCH") {
         return None;
     }
@@ -110,10 +113,23 @@ pub fn portao(metodo: &str, headers: &HeaderMap) -> Option<Response> {
     if origem_valida(origin.as_deref(), referer.as_deref()) {
         return None;
     }
-    let mut r = Response::new(Body::from("Origem não confiável."));
+    Some(recusa("Origem não confiável."))
+}
+
+fn recusa(texto: &'static str) -> Response {
+    let mut r = Response::new(Body::from(texto));
     *r.status_mut() = StatusCode::FORBIDDEN;
     r.headers_mut().insert(header::CONTENT_TYPE, HeaderValue::from_static("text/plain; charset=utf-8"));
-    Some(r)
+    r
+}
+
+/// Um site que aponta o próprio nome para 127.0.0.1 leria as respostas como se fossem dele: só vale o endereço
+/// deste computador. Sem `Host` (programa antigo) passa: navegador sempre manda.
+fn host_local(headers: &HeaderMap) -> bool {
+    let Some(h) = headers.get(header::HOST) else { return true };
+    let Ok(h) = h.to_str() else { return false };
+    let nome = h.rsplit_once(':').filter(|(_, p)| p.chars().all(|c| c.is_ascii_digit())).map_or(h, |(n, _)| n);
+    ["localhost", "127.0.0.1", "[::1]"].iter().any(|n| nome.eq_ignore_ascii_case(n))
 }
 
 #[derive(serde::Serialize)]
@@ -146,6 +162,22 @@ pub fn js_string(v: &Value) -> String {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn so_o_endereco_deste_computador() {
+        let com = |h: &str| {
+            let mut m = HeaderMap::new();
+            m.insert(header::HOST, h.parse().unwrap());
+            m
+        };
+        for bom in ["localhost:3010", "127.0.0.1:3010", "[::1]:3010", "LOCALHOST", "[::1]"] {
+            assert!(portao("GET", &com(bom)).is_none(), "{bom}");
+        }
+        for ruim in ["exemplo.com:3010", "localhost.exemplo.com", "127.0.0.1.nip.io:3010", "localhost:3010.exemplo.com", ""] {
+            assert!(portao("GET", &com(ruim)).is_some(), "{ruim}");
+        }
+        assert!(portao("GET", &HeaderMap::new()).is_none());
+    }
 
     #[test]
     fn origem() {
